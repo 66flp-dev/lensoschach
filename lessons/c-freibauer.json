@@ -1,0 +1,167 @@
+{
+ "id": "c-freibauer",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Der Freibauer",
+ "goals": [
+  "Freibauern erkennen und vorantreiben",
+  "Den entfernten Freibauern als Ablenkung nutzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein Freibauer hat vor sich auf der eigenen und den Nachbarlinien keinen gegnerischen Bauern mehr. Nur Figuren können ihn noch aufhalten.",
+    "Im Bild ist d5 der einzige weiße Freibauer."
+   ],
+   "fen": "8/p4pk1/1p4p1/1P1P4/P5P1/8/5K2/8 w - - 0 1",
+   "marks": [
+    "d5"
+   ]
+  },
+  {
+   "text": [
+    "Freibauern müssen laufen – je weiter vorn, desto mehr Kraft bindet er beim Gegner.",
+    "Der Gegner stellt sich ihm am besten mit einer Figur direkt in den Weg: Das heißt Blockade.",
+    "Besonders stark ist ein entfernter Freibauer weit weg vom übrigen Geschehen: Er lockt den gegnerischen König weg, während dein König auf der anderen Seite zugreift."
+   ],
+   "fen": "8/8/4k3/5p2/P4P2/4K3/8/8 w - - 0 1",
+   "marks": [
+    "a4"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der h-Bauer bindet den schwarzen König, der weiße König holt den Bauern c5.",
+  "fen": "8/8/3k4/2p5/2P4P/3K4/8/8 w - - 0 1",
+  "moves": [
+   {
+    "san": "Ke4",
+    "text": "Der König geht nach vorn."
+   },
+   {
+    "san": "Ke6",
+    "text": ""
+   },
+   {
+    "san": "h5",
+    "text": "Der entfernte Freibauer läuft. Der schwarze König muss ihm folgen."
+   },
+   {
+    "san": "Kf6",
+    "text": ""
+   },
+   {
+    "san": "Kd5",
+    "text": "Jetzt holt sich der weiße König den Bauern c5."
+   },
+   {
+    "san": "Kg5",
+    "text": ""
+   },
+   {
+    "san": "Kxc5",
+    "text": ""
+   },
+   {
+    "san": "Kxh5",
+    "text": "Schwarz hat den h-Bauern geschlagen – aber der weiße König ist am anderen Flügel schneller."
+   },
+   {
+    "san": "Kb6",
+    "text": ""
+   },
+   {
+    "san": "Kg5",
+    "text": ""
+   },
+   {
+    "san": "c5",
+    "text": ""
+   },
+   {
+    "san": "Kf5",
+    "text": ""
+   },
+   {
+    "san": "c6",
+    "text": ""
+   },
+   {
+    "san": "Ke6",
+    "text": ""
+   },
+   {
+    "san": "c7",
+    "text": ""
+   },
+   {
+    "san": "Kd7",
+    "text": ""
+   },
+   {
+    "san": "Kb7",
+    "text": "Der König bewacht das Umwandlungsfeld."
+   },
+   {
+    "san": "Ke7",
+    "text": ""
+   },
+   {
+    "san": "c8=Q",
+    "text": "Der Bauer wird zur Dame."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "8/p4pk1/1p4p1/1P1P4/P5P1/8/5K2/8 w - - 0 1",
+   "targets": [
+    "d5"
+   ],
+   "prompt": "Weiß am Zug. Welcher weiße Bauer ist ein Freibauer? Klicke ihn an.",
+   "success": "d5 – auf der c-, d- und e-Linie steht vor ihm kein schwarzer Bauer."
+  },
+  {
+   "type": "choice",
+   "fen": "8/8/4k3/5p2/P4P2/4K3/8/8 w - - 0 1",
+   "options": [
+    "Mit dem a-Bauern den schwarzen König weglocken, dann f5 holen",
+    "Den f-Bauern mit dem König schützen und abwarten",
+    "Den a-Bauern stehen lassen und nur mit dem König angreifen"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welcher Plan nutzt den Vorteil am klarsten?",
+   "success": "Der entfernte a-Bauer lockt den schwarzen König auf den Damenflügel. Währenddessen holt sich der weiße König den Bauern f5 – und dann läuft der f-Bauer."
+  },
+  {
+   "type": "play",
+   "fen": "8/8/4k3/5p2/P4P2/4K3/8/8 w - - 0 1",
+   "goal": "promote",
+   "limit": 20,
+   "prompt": "Weiß am Zug. Gewinne die Stellung: Mach einen Bauern zur Dame.",
+   "hints": [
+    "Erst lenkt der a-Bauer ab, dann holt dein König f5."
+   ]
+  },
+  {
+   "type": "choice",
+   "fen": "8/8/8/3k4/3P4/3K4/8/8 w - - 0 1",
+   "options": [
+    "Ja, Weiß gewinnt",
+    "Nein, es ist remis"
+   ],
+   "answer": 1,
+   "prompt": "Weiß am Zug. Kann Weiß den Bauern d4 durchbringen?",
+   "success": "Remis: Der schwarze König blockiert das Feld vor dem Bauern und hat die Opposition."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/8/3k4/2p5/2P4P/3K4/8/8 w - - 0 1",
+  "goal": "promote",
+  "limit": 24,
+  "text": "Weiß am Zug. Gewinne mit dem entfernten Freibauern: Mach einen Bauern zur Dame."
+ }
+}

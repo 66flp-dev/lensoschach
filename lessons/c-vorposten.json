@@ -1,0 +1,125 @@
+{
+ "id": "c-vorposten",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Vorposten",
+ "goals": [
+  "Vorposten erkennen",
+  "Einen Springer auf einen Vorposten bringen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein Vorposten ist ein Feld in der gegnerischen Hälfte, das ein eigener Bauer deckt und das kein gegnerischer Bauer mehr angreifen kann.",
+    "Im Bild ist d5 ein Vorposten für Weiß: Der Bauer e4 deckt ihn, und Schwarz hat keinen c- oder e-Bauern, der d5 je vertreiben könnte."
+   ],
+   "fen": "2r2rk1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/2KR3R b - - 0 1",
+   "marks": [
+    "d5"
+   ],
+   "arrows": [
+    [
+     "e4",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Am besten steht auf einem Vorposten ein Springer: Er braucht feste Felder, und von dort greift er tief in die gegnerische Stellung.",
+    "Vorposten entstehen oft durch einen rückständigen Bauern, hier d6: Er kann nicht mehr nach d5 vorrücken, ohne verloren zu gehen.",
+    "Wer den Vorposten gegen sich hat, tauscht den Springer ab oder lässt ihn gar nicht erst entstehen."
+   ],
+   "fen": "2r2rk1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/2KR3R b - - 0 1",
+   "marks": [
+    "d5",
+    "d6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Springer c3 ist einen Zug vom Vorposten d5 entfernt.",
+  "fen": "2r2rk1/1p2bppp/p2p4/4p3/4P3/2N5/PPP2PPP/2KR3R w - - 0 1",
+  "moves": [
+   {
+    "san": "Nd5",
+    "text": "Der Springer besetzt den Vorposten. Kein schwarzer Bauer kann ihn vertreiben.",
+    "arrows": [
+     [
+      "d5",
+      "e7"
+     ],
+     [
+      "d5",
+      "b6"
+     ],
+     [
+      "d5",
+      "c7"
+     ]
+    ]
+   },
+   {
+    "san": "Bg5+",
+    "text": "Schwarz gibt Schach – an der Lage auf d5 ändert das nichts."
+   },
+   {
+    "san": "Kb1",
+    "text": "Der Springer bleibt die beste Figur auf dem Brett. Schwarz kann ihn nur noch mit einer Figur abtauschen."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "2r2rk1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/2KR3R b - - 0 1",
+   "targets": [
+    "d5"
+   ],
+   "prompt": "Schwarz am Zug. Welcher weiße Springer steht auf einem Vorposten? Klicke ihn an.",
+   "success": "Der Springer d5 wird vom Bauern e4 gedeckt, und kein schwarzer Bauer kann ihn angreifen."
+  },
+  {
+   "type": "choice",
+   "fen": "2r2rk1/1p2bppp/p2p4/4p3/4P3/2N5/PPP2PPP/2KR3R w - - 0 1",
+   "options": [
+    "Sd5 – auf den Vorposten",
+    "Sb5 – greift d6 an",
+    "Sb1 – zurück auf die Grundreihe"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Wohin gehört der Springer?",
+   "success": "Sd5 – auf b5 schlägt ihn der Bauer a6, und auf b1 steht er passiv."
+  },
+  {
+   "type": "mark",
+   "fen": "2r2rk1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/2KR3R b - - 0 1",
+   "targets": [
+    "d6"
+   ],
+   "prompt": "Schwarz am Zug. Welcher schwarze Bauer ist rückständig und macht d5 zum Vorposten? Klicke ihn an.",
+   "hints": [
+    "Ein rückständiger Bauer hat keine Nachbarbauern neben oder hinter sich, und das Feld vor ihm wird von einem gegnerischen Bauern bewacht."
+   ],
+   "success": "Der Bauer d6: Der Nachbar e5 ist schon vorgerückt, und d5 wird vom Bauern e4 bewacht."
+  },
+  {
+   "type": "choice",
+   "fen": "2r2rk1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/2KR3R b - - 0 1",
+   "options": [
+    "Ein Springer",
+    "Ein Turm",
+    "Die Dame"
+   ],
+   "answer": 0,
+   "prompt": "Welche Figur steht nach der Schachlehre in der Regel am besten auf einem Vorposten?",
+   "success": "Der Springer: Er braucht feste Stützpunkte und wirkt von dort in alle Richtungen. Turm und Dame wollen offene Linien."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Suche Felder in der gegnerischen Hälfte, die dein Bauer deckt und kein gegnerischer Bauer angreifen kann."
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "id": "c-plan",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Einen Plan finden",
+ "goals": [
+  "Aus einem Stellungsmerkmal einen Plan ableiten",
+  "Die schlechteste Figur verbessern"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Wenn keine Taktik in der Luft liegt, hilft ein Plan. Drei Fragen führen dorthin:",
+    "1. Welches Merkmal der Stellung ist am wichtigsten – eine offene Linie, ein Vorposten, eine Schwäche, ein schlechter Läufer?",
+    "2. Welche meiner Figuren steht am schlechtesten?",
+    "3. Was will der Gegner?"
+   ],
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6"
+  },
+  {
+   "text": [
+    "Typische Paare von Merkmal und Plan:",
+    "Offene Linie → Turm dorthin, später auf die siebte Reihe.",
+    "Vorposten → Springer dorthin.",
+    "Schwäche des Gegners → blockieren und mit Figuren angreifen.",
+    "Bauernkette → ihre Basis angreifen.",
+    "Schlechte Figur → auf ein besseres Feld umleiten."
+   ],
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6"
+  }
+ ],
+ "demo": {
+  "intro": "Französisch, Vorstoßvariante: Schwarz greift die Basis der weißen Bauernkette an.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e6",
+    "text": ""
+   },
+   {
+    "san": "d4",
+    "text": ""
+   },
+   {
+    "san": "d5",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": "Weiß baut eine Bauernkette d4–e5. Ihre Basis ist d4."
+   },
+   {
+    "san": "c5",
+    "text": "Schwarz greift die Basis an.",
+    "arrows": [
+     [
+      "c5",
+      "d4"
+     ]
+    ]
+   },
+   {
+    "san": "c3",
+    "text": "Weiß stützt d4."
+   },
+   {
+    "san": "Nc6",
+    "text": "Noch eine Figur gegen d4.",
+    "arrows": [
+     [
+      "c6",
+      "d4"
+     ]
+    ]
+   },
+   {
+    "san": "Nf3",
+    "text": "Weiß deckt d4 ein drittes Mal."
+   },
+   {
+    "san": "Qb6",
+    "text": "Die Dame greift b2 an und verstärkt den Druck gegen d4. Alle schwarzen Figuren folgen demselben Plan.",
+    "arrows": [
+     [
+      "b6",
+      "b2"
+     ]
+    ]
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r4rk1/pp3ppp/4pn2/8/3P4/5N2/PP3PPP/R4RK1 b - - 0 1",
+   "options": [
+    "Den Isolani blockieren und über die offenen Linien Druck machen",
+    "Mit h5 und g5 den König angreifen",
+    "Die Dame früh nach h4 bringen"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Weiß hat einen Isolani auf d4. Welcher Plan passt dazu?",
+   "success": "Gegen den Isolani: blockieren, etwa mit einer Figur auf d5, und mit den Türmen über die offene c-Linie und die d-Linie Druck machen. Ein Bauernsturm vor dem eigenen König würde nur Schwächen schaffen."
+  },
+  {
+   "type": "choice",
+   "fen": "2r2rk1/1p2bppp/p2p4/4p3/4P3/2N5/PPP2PPP/2KR3R w - - 0 1",
+   "options": [
+    "Der Springer c3 gehört auf den Vorposten d5",
+    "Die Türme auf die h-Linie",
+    "Den König nach e3 bringen"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welcher Plan nutzt das wichtigste Merkmal?",
+   "success": "d5 ist ein Vorposten, den kein schwarzer Bauer mehr angreifen kann – der Springer gehört dorthin."
+  },
+  {
+   "type": "choice",
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+   "options": [
+    "Die Basis der Bauernkette, d4, angreifen",
+    "Die Spitze e5 mit dem König angreifen",
+    "Am Damenflügel die Bauern a7 und b7 vorziehen"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz hat in dieser Stellung gerade Ld7 gespielt. Welcher Plan ist gegen die Bauernkette d4–e5 üblich?",
+   "success": "Gegen eine Bauernkette greift man die Basis an – hier d4, mit c5, Sc6 und Db6."
+  },
+  {
+   "type": "choice",
+   "fen": "r4rk1/ppp2ppp/2nb4/8/3P3q/2P5/PP1N1PPP/R1BQ1RK1 w - - 0 1",
+   "options": [
+    "Sf3",
+    "Te1",
+    "b3"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Was will der Gegner – und welcher Zug verhindert es?",
+   "success": "Schwarz will Dxh2 matt spielen. Sf3 bringt den fehlenden Verteidiger und greift die Dame an."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Wenn keine Taktik ansteht, stell dir die drei Fragen: wichtigstes Merkmal, schlechteste Figur, Plan des Gegners."
+ }
+}

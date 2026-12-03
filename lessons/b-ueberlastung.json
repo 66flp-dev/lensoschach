@@ -1,0 +1,133 @@
+{
+ "id": "b-ueberlastung",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Überlastung",
+ "goals": [
+  "Figuren mit zwei Aufgaben erkennen",
+  "Eine überlastete Figur ausnutzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Figur ist überlastet, wenn sie zwei Aufgaben zugleich erfüllen muss – etwa zwei Figuren decken oder eine Figur und ein wichtiges Feld.",
+    "Sobald sie die eine Aufgabe erfüllt, vernachlässigt sie die andere."
+   ],
+   "fen": "3r2k1/pp3ppp/q7/8/3b4/8/PP3PPP/3QR1K1 w - - 0 1",
+   "arrows": [
+    [
+     "d8",
+     "d4"
+    ],
+    [
+     "d8",
+     "e8"
+    ]
+   ],
+   "marks": [
+    "d8"
+   ]
+  },
+  {
+   "text": [
+    "Im Bild deckt der Turm d8 den Läufer d4 und zugleich die Grundreihe. Schlägt Weiß auf d4, darf der Turm nicht zurückschlagen: Dann setzt Te8 matt.",
+    "Suche also Figuren, die gleichzeitig zwei Dinge schützen – und greife eines davon an."
+   ],
+   "fen": "3r2k1/pp3ppp/q7/8/3b4/8/PP3PPP/3QR1K1 w - - 0 1",
+   "arrows": [
+    [
+     "d1",
+     "d4"
+    ],
+    [
+     "e1",
+     "e8"
+    ]
+   ],
+   "marks": [
+    "d8"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Turm d8 hat zwei Aufgaben.",
+  "fen": "3r2k1/pp3ppp/q7/8/3b4/8/PP3PPP/3QR1K1 w - - 0 1",
+  "moves": [
+   {
+    "san": "Qxd4",
+    "text": "Die Dame schlägt den Läufer – scheinbar ein Fehler, denn der Turm d8 deckt ihn.",
+    "arrows": [
+     [
+      "d8",
+      "d4"
+     ]
+    ]
+   },
+   {
+    "san": "Rxd4",
+    "text": "Schwarz schlägt zurück und vergisst die zweite Aufgabe des Turms."
+   },
+   {
+    "san": "Re8#",
+    "text": "Matt: Der Turm hat die Grundreihe verlassen. Schwarz hätte den Läufer also nicht zurückschlagen dürfen – und ist eine Figur los."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "2r3k1/pp3ppp/4q3/4n3/8/1P5P/PQ3PP1/2R3K1 w - - 0 1",
+   "targets": [
+    "e6"
+   ],
+   "prompt": "Weiß am Zug. Eine schwarze Figur deckt zwei angegriffene Figuren zugleich. Klicke sie an.",
+   "hints": [
+    "Welche schwarzen Figuren werden angegriffen? Und wer deckt sie?"
+   ],
+   "success": "Die Dame e6 deckt den Turm c8 und den Springer e5 – sie ist überlastet."
+  },
+  {
+   "type": "move",
+   "fen": "2r3k1/pp3ppp/4q3/4n3/8/1P5P/PQ3PP1/2R3K1 w - - 0 1",
+   "solutions": [
+    "c1c8"
+   ],
+   "prompt": "Weiß am Zug. Nutze die überlastete Dame und gewinne eine Figur.",
+   "hints": [
+    "Zwinge die Dame, eine ihrer Aufgaben zu erfüllen.",
+    "Fang mit einem Schach an."
+   ],
+   "success": "Txc8+ Dxc8 – jetzt deckt die Dame den Springer e5 nicht mehr, und Dxe5 gewinnt ihn."
+  },
+  {
+   "type": "move",
+   "fen": "3r2k1/pp3ppp/q7/8/3b4/8/PP3PPP/3QR1K1 w - - 0 1",
+   "solutions": [
+    "d1d4"
+   ],
+   "prompt": "Weiß am Zug. Gewinne eine Figur.",
+   "hints": [
+    "Der Turm d8 deckt zwei Dinge."
+   ],
+   "success": "Dxd4 – Txd4 geht nicht wegen Te8 matt."
+  },
+  {
+   "type": "move",
+   "fen": "4r1k1/pp3ppp/1q6/8/3B4/8/PPQ2PPP/3R2K1 b - - 0 1",
+   "solutions": [
+    "b6d4"
+   ],
+   "prompt": "Schwarz am Zug. Nutze die Überlastung des Turms d1.",
+   "hints": [
+    "Der Turm d1 deckt den Läufer d4 – und noch etwas."
+   ],
+   "success": "Dxd4 – schlägt der Turm zurück, setzt Te1 matt."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Suche Figuren des Gegners, die zwei Dinge gleichzeitig decken müssen."
+ }
+}

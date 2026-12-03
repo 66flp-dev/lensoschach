@@ -1,0 +1,218 @@
+{
+ "id": "b-kandidatenzuege",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "M",
+ "title": "Kandidatenzüge: Matt in zwei und drei",
+ "goals": [
+  "Erzwingende Züge systematisch prüfen: Schach, Schlagen, Drohung",
+  "Matt in zwei und drei Zügen zu Ende rechnen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Wer Kombinationen finden will, braucht eine Reihenfolge. Prüfe zuerst die erzwingenden Züge, sie heißen Kandidatenzüge:",
+    "1. Schachs – auch die, die nach einem Opfer aussehen.",
+    "2. Schlagzüge.",
+    "3. Drohungen.",
+    "Rechne jeden Kandidaten zu Ende, bis keine Schachs und Schlagzüge mehr folgen. Erst dann entscheidest du."
+   ],
+   "fen": "2r2rk1/p4q1p/b1nNR1p1/P2Q4/1P6/2P5/5PPP/R5K1 b - - 2 25"
+  },
+  {
+   "text": [
+    "Im Bild hat Schwarz mehrere Schachs. Das unscheinbarste ist ein Damenopfer auf f2 – und genau das setzt in drei Zügen matt.",
+    "Wer nur „sichere“ Züge prüft, findet so etwas nie. Wer alle Schachs der Reihe nach durchgeht, schon."
+   ],
+   "fen": "2r2rk1/p4q1p/b1nNR1p1/P2Q4/1P6/2P5/5PPP/R5K1 b - - 2 25",
+   "arrows": [
+    [
+     "f7",
+     "f2"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Prüfe alle Schachs.",
+  "fen": "2r2rk1/p4q1p/b1nNR1p1/P2Q4/1P6/2P5/5PPP/R5K1 b - - 2 25",
+  "moves": [
+   {
+    "san": "Qxf2+",
+    "text": "Das Damenopfer mit Schach. Der König hat nur ein Feld."
+   },
+   {
+    "san": "Kh1",
+    "text": "Der König muss nach h1."
+   },
+   {
+    "san": "Qf1+",
+    "text": "Wieder Schach – die Dame opfert sich ein zweites Mal."
+   },
+   {
+    "san": "Rxf1",
+    "text": "Der Turm muss schlagen."
+   },
+   {
+    "san": "Rxf1#",
+    "text": "Matt: Der Turm f8 schlägt zurück, und der König hat kein Feld."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "2r5/pq3pk1/1p4p1/3R3p/4pQ2/1P2P3/PR3PPP/6K1 b - - 0 26",
+   "pre": {
+    "fen": "2r5/pq3pk1/1p4p1/3r3p/4pQ2/1P2P3/PR3PPP/3R2K1 w - - 0 26",
+    "from": "d1",
+    "to": "d5"
+   },
+   "line": [
+    "c8c1",
+    "d5d1",
+    "c1d1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "V7duF",
+    "rating": 786,
+    "themes": [
+     "backRankMate",
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Die weiße Grundreihe ist schwach."
+   ],
+   "success": "Tc1+ Td1 Txd1# – ein Grundreihenmatt in zwei Zügen."
+  },
+  {
+   "type": "line",
+   "fen": "1b2rNk1/1b2n1pp/p2q4/1ppp4/3P4/1BN4P/PP1QRPP1/4R1K1 b - - 0 22",
+   "pre": {
+    "fen": "1b2rrk1/1b1Nn1pp/p2q4/1ppp4/3P4/1BN4P/PP1QRPP1/4R1K1 w - - 2 22",
+    "from": "d7",
+    "to": "f8"
+   },
+   "line": [
+    "d6h2",
+    "g1f1",
+    "h2h1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "ujVct",
+    "rating": 783,
+    "themes": [
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Zwei Damenzüge mit Schach."
+   ],
+   "success": "Dh2+ Kf1 Dh1# – matt in zwei."
+  },
+  {
+   "type": "line",
+   "fen": "r2q1rk1/pp2npp1/3p1n1p/3P4/2P1N1b1/3Q1N2/PPB2PPP/R1B1b1K1 w - - 0 15",
+   "pre": {
+    "fen": "r2q1rk1/pp2npp1/3p1n1p/3P4/1bP1N1b1/3Q1N2/PPB2PPP/R1B1R1K1 b - - 0 14",
+    "from": "b4",
+    "to": "e1"
+   },
+   "line": [
+    "e4f6",
+    "g7f6",
+    "d3h7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "RejBm",
+    "rating": 777,
+    "themes": [
+     "clearance",
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Welches Schach öffnet der Dame den Weg nach h7?"
+   ],
+   "success": "Sxf6+ beseitigt den Springer, der h7 gedeckt hat, und räumt zugleich die Diagonale der Dame. Nach gxf6 setzt Dh7 matt."
+  },
+  {
+   "type": "choice",
+   "fen": "r4r1k/ppP3pp/2n1R3/3B4/3p4/1Qb2qP1/P4P1P/1RB3K1 b - - 3 19",
+   "options": [
+    "Df1",
+    "Dg1",
+    "Dxh2"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Rechne im Kopf, ohne zu ziehen: Nach 1… Dxf2+ 2. Kh1 – welcher Damenzug setzt dann matt?",
+   "success": "Df1 ist matt: Der Turm f8 deckt die Dame, der Turm b1 kommt wegen des eigenen Läufers c1 nicht nach f1, und g1 und g2 bewacht die Dame."
+  },
+  {
+   "type": "line",
+   "fen": "3r2k1/p1p3pp/2p5/8/8/4Q1P1/PPq4P/4R1K1 w - - 0 26",
+   "pre": {
+    "fen": "3r2k1/p1p3pp/2p5/2q5/8/4Q1P1/PPP4P/4R1K1 b - - 0 25",
+    "from": "c5",
+    "to": "c2"
+   },
+   "line": [
+    "e3e6",
+    "g8h8",
+    "e6e8",
+    "d8e8",
+    "e1e8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "XJqIv",
+    "rating": 1175,
+    "themes": [
+     "backRankMate",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Drei Schachs bis zum Matt."
+   ],
+   "success": "De6+ Kh8 De8+ Txe8 Txe8# – matt in drei auf der Grundreihe."
+  },
+  {
+   "type": "line",
+   "fen": "2k5/pbpnr2p/qp2p3/8/3Q4/2N5/2P2PPP/3R2K1 w - - 3 21",
+   "pre": {
+    "fen": "2k1r3/pbpn3p/qp2p3/8/3Q4/2N5/2P2PPP/3R2K1 b - - 2 20",
+    "from": "e8",
+    "to": "e7"
+   },
+   "line": [
+    "d4h8",
+    "d7f8",
+    "h8f8",
+    "e7e8",
+    "f8e8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "aV8g8",
+    "rating": 1093,
+    "themes": [
+     "fork"
+    ]
+   },
+   "hints": [
+    "Fang mit einem Damenschach an."
+   ],
+   "success": "Dh8+ Sf8 Dxf8+ Te8 Dxe8# – matt in drei."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Geh vor jedem Zug die Kandidaten durch: Schachs, Schlagzüge, Drohungen – für dich und für den Gegner."
+ }
+}

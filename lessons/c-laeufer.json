@@ -1,0 +1,179 @@
+{
+ "id": "c-laeufer",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Guter und schlechter Läufer",
+ "goals": [
+  "Gute und schlechte Läufer an der Bauernstellung erkennen",
+  "Wege kennen, einen schlechten Läufer zu verbessern"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein Läufer wirkt nur auf Feldern einer Farbe. Stehen die eigenen Bauern fest auf dieser Farbe, versperren sie ihm den Weg: Er ist ein schlechter Läufer.",
+    "Im Bild stehen die schwarzen Bauern d5, e6 und f7 auf hellen Feldern – genau wie der Läufer d7. Er ist der schlechte Läufer von Schwarz."
+   ],
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+   "marks": [
+    "d5",
+    "e6",
+    "f7",
+    "d7"
+   ]
+  },
+  {
+   "text": [
+    "Ein Läufer ist gut, wenn die eigenen Bauern auf der anderen Farbe stehen. Der weiße Läufer f1 hat freie Bahn auf den hellen Feldern.",
+    "Für den weißen Läufer c1 gilt das Gegenteil: Die Bauern c3, d4 und e5 stehen auf dunklen Feldern. Er ist der schlechtere weiße Läufer."
+   ],
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+   "marks": [
+    "c3",
+    "d4",
+    "e5",
+    "c1"
+   ]
+  },
+  {
+   "text": [
+    "Was tun mit einem schlechten Läufer?",
+    "1. Vor die eigenen Bauern bringen, wo er wieder wirken kann.",
+    "2. Gegen einen guten Läufer oder einen Springer des Gegners tauschen.",
+    "3. Die Bauernstruktur ändern, etwa mit einem Hebel wie … f6 oder … c5.",
+    "Faustregel: Stell deine Bauern auf die andere Farbe als deinen Läufer."
+   ],
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6"
+  }
+ ],
+ "demo": {
+  "intro": "Im abgelehnten Damengambit ist der Läufer c8 das Sorgenkind von Schwarz: e6 und d5 stehen auf hellen Feldern. Ein bewährter Weg, ihn zu befreien:",
+  "moves": [
+   {
+    "san": "d4",
+    "text": ""
+   },
+   {
+    "san": "d5",
+    "text": ""
+   },
+   {
+    "san": "c4",
+    "text": ""
+   },
+   {
+    "san": "e6",
+    "text": "Der Bauer e6 sperrt die Diagonale des Läufers c8."
+   },
+   {
+    "san": "Nc3",
+    "text": ""
+   },
+   {
+    "san": "Nf6",
+    "text": ""
+   },
+   {
+    "san": "Bg5",
+    "text": ""
+   },
+   {
+    "san": "Be7",
+    "text": ""
+   },
+   {
+    "san": "e3",
+    "text": ""
+   },
+   {
+    "san": "O-O",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "h6",
+    "text": ""
+   },
+   {
+    "san": "Bh4",
+    "text": ""
+   },
+   {
+    "san": "b6",
+    "text": "Schwarz bereitet die Entwicklung des Läufers nach b7 vor."
+   },
+   {
+    "san": "Be2",
+    "text": ""
+   },
+   {
+    "san": "Bb7",
+    "text": "Der Läufer steht jetzt vor der Bauernkette auf der langen Diagonale und wirkt mit.",
+    "arrows": [
+     [
+      "b7",
+      "e4"
+     ]
+    ]
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+   "targets": [
+    "d7"
+   ],
+   "prompt": "Schwarz am Zug. Welcher schwarze Läufer ist der schlechte? Klicke ihn an.",
+   "hints": [
+    "Auf welcher Feldfarbe stehen die schwarzen Mittelbauern?"
+   ],
+   "success": "Der Läufer d7 steht wie die Bauern d5, e6 und f7 auf hellen Feldern."
+  },
+  {
+   "type": "mark",
+   "fen": "r1bq1rk1/pppn1pbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 8",
+   "targets": [
+    "e2"
+   ],
+   "prompt": "Schwarz am Zug. Welcher weiße Läufer ist nach der Bauernstellung der schlechte? Klicke ihn an.",
+   "hints": [
+    "Die weißen Bauern c4, d5 und e4 stehen auf hellen Feldern."
+   ],
+   "success": "Der Läufer e2 steht hinter den hellfeldrigen Bauern c4, d5 und e4."
+  },
+  {
+   "type": "choice",
+   "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7",
+   "options": [
+    "b6 – bereitet Lb7 vor",
+    "Ld7 – entwickelt den Läufer hinter die Bauern",
+    "g5 – vertreibt den Läufer h4"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Welcher Zug hilft dem Läufer c8 am meisten?",
+   "success": "Nach b6 und Lb7 steht der Läufer vor der Bauernkette. Auf d7 bliebe er eingesperrt, und g5 schwächt den eigenen König."
+  },
+  {
+   "type": "choice",
+   "fen": "r2qkbnr/pp1b1ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+   "options": [
+    "Der Läufer f1",
+    "Der Läufer c1"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welcher weiße Läufer ist der gute?",
+   "success": "Der Läufer f1: Die weißen Bauern c3, d4 und e5 stehen auf dunklen Feldern, seine hellen Diagonalen sind frei."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Achte darauf, deine Mittelbauern auf die andere Farbe als deinen Läufer zu stellen."
+ }
+}

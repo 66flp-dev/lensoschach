@@ -1,0 +1,175 @@
+{
+ "id": "c-koenigssicherheit",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Königssicherheit",
+ "goals": [
+  "Die Bauernstellung vor dem König schonen",
+  "Gefahrenzeichen erkennen und Verteidiger richtig einsetzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Nach der Rochade schützen die Bauern f2, g2 und h2 den König. Jeder Zug dieser Bauern schafft Felder, die der Gegner nutzen kann – zieh sie nur mit gutem Grund.",
+    "Wichtigster Verteidiger ist oft der Springer f3: Er deckt h2 und h4."
+   ],
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+   "marks": [
+    "f2",
+    "g2",
+    "h2",
+    "f3"
+   ]
+  },
+  {
+   "text": [
+    "Gefahrenzeichen: Gegnerische Figuren zielen auf deinen König, Linien vor dem König öffnen sich, ein Verteidiger wird abgetauscht oder vertrieben.",
+    "Im Bild drohen Dame h4 und Läufer d6 Dxh2 matt."
+   ],
+   "fen": "r4rk1/ppp2ppp/2nb4/8/3P3q/2P5/PP1N1PPP/R1BQ1RK1 w - - 0 1",
+   "arrows": [
+    [
+     "d6",
+     "h2"
+    ],
+    [
+     "h4",
+     "h2"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Ein Zug wie h3 kann trotzdem sinnvoll sein: Er gibt dem König ein Luftloch gegen Grundreihenmatt. Wichtig ist, dass dabei keine Figur des Gegners das geschwächte Feld nutzen kann."
+   ],
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Dame d3 und Läufer c2 zielen auf h7 – nur der eigene Springer e4 steht im Weg.",
+  "fen": "rn1q1rk1/4bpp1/b1p1p2p/p7/1p1PN3/2PQ4/PPB1NPPP/R4RK1 w - - 2 16",
+  "moves": [
+   {
+    "san": "Nf6+",
+    "text": "Der Springer räumt mit Schach die Diagonale: Jetzt zielen Dame und Läufer auf h7.",
+    "arrows": [
+     [
+      "d3",
+      "h7"
+     ]
+    ]
+   },
+   {
+    "san": "Bxf6",
+    "text": "Schwarz muss das Schach beantworten."
+   },
+   {
+    "san": "Qh7#",
+    "text": "Matt: Die Dame steht auf h7, gedeckt vom Läufer c2. Am schwarzen Königsflügel fehlte ein Verteidiger – etwa ein Springer auf f6."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r4rk1/ppp2ppp/2nb4/8/3P3q/2P5/PP1N1PPP/R1BQ1RK1 w - - 0 1",
+   "options": [
+    "Sf3 – deckt h2 und greift die Dame an",
+    "f3 – macht dem König Platz",
+    "Te1 – bringt den Turm ins Spiel"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Schwarz droht Dxh2 matt. Was spielst du?",
+   "success": "Sf3 stellt den wichtigsten Verteidiger hin und greift die Dame an. Nach f3 setzt Schwarz dagegen bald matt, und Te1 übersieht die Drohung."
+  },
+  {
+   "type": "line",
+   "fen": "rnbq1rk1/pp2bpp1/2pp1n1p/4p1N1/2P1N3/6P1/PPQPPPBP/R1B1K2R w KQ - 0 9",
+   "pre": {
+    "fen": "rnbq1rk1/pp2bppp/2pp1n2/4p1N1/2P1N3/6P1/PPQPPPBP/R1B1K2R b KQ - 1 8",
+    "from": "h7",
+    "to": "h6"
+   },
+   "line": [
+    "e4f6",
+    "e7f6",
+    "c2h7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "fuMq1",
+    "rating": 885,
+    "themes": [
+     "clearance",
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Welche schwarze Figur deckt h7?"
+   ],
+   "success": "Sxf6+ beseitigt den Verteidiger f6, und Dh7 ist matt."
+  },
+  {
+   "type": "line",
+   "fen": "r2q2rk/pp3p1p/3p1Pn1/2p2R1Q/3pP2P/1P1P4/P1P3B1/R5K1 w - - 3 24",
+   "pre": {
+    "fen": "r2q1r1k/pp3p1p/3p1Pn1/2p2R1Q/3pP2P/1P1P4/P1P3B1/R5K1 b - - 2 23",
+    "from": "f8",
+    "to": "g8"
+   },
+   "line": [
+    "h5h7",
+    "h8h7",
+    "f5h5"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "hlQMm",
+    "rating": 973,
+    "themes": [
+     "attraction",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Opfere auf h7."
+   ],
+   "success": "Dxh7+ lenkt den König nach h7, dann setzt Th5 matt."
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/2RQ1Np1/4p3/p2p3p/3Pn3/8/P4qPP/2R4K w - - 0 30",
+   "pre": {
+    "fen": "r4rk1/2RQ1Npp/4p3/p2p4/3Pn3/8/P4qPP/2R4K b - - 3 29",
+    "from": "h7",
+    "to": "h5"
+   },
+   "line": [
+    "f7h6",
+    "g7h6",
+    "d7h7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "q2Oby",
+    "rating": 1024,
+    "themes": [
+     "clearance",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Ein Springerschach öffnet den Weg nach h7."
+   ],
+   "success": "Sh6+ gxh6 und Dh7 ist matt."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Zieh die Bauern vor deinem rochierten König nur mit gutem Grund, und behalte die Figuren im Auge, die auf deinen König zielen."
+ }
+}

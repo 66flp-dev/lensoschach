@@ -1,0 +1,138 @@
+{
+ "id": "c-bauernschwaechen",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Bauernschwächen",
+ "goals": [
+  "Isolani, Doppelbauer und rückständigen Bauern erkennen",
+  "Wissen, wie man gegen eine Schwäche spielt"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein isolierter Bauer hat keinen eigenen Bauern auf den Nachbarlinien. Kein Bauer kann ihn decken; Figuren müssen das übernehmen.",
+    "Der isolierte d-Bauer heißt Isolani. Im Bild ist d4 ein Isolani. Das Feld vor ihm, d5, ist ideal für eine schwarze Figur, die ihn blockiert.",
+    "Der Isolani hat auch Vorteile: Er gibt Raum und offene Linien für Angriffe."
+   ],
+   "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
+   "marks": [
+    "d4",
+    "d5"
+   ]
+  },
+  {
+   "text": [
+    "Ein Doppelbauer: zwei eigene Bauern auf einer Linie. Sie decken sich nicht gegenseitig und kommen schwer voran.",
+    "Im Bild hat Schwarz nach dem Abtausch auf c6 einen Doppelbauern auf der c-Linie – dafür aber das Läuferpaar."
+   ],
+   "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+   "marks": [
+    "c6",
+    "c7"
+   ]
+  },
+  {
+   "text": [
+    "Ein rückständiger Bauer steht hinter seinen Nachbarn und kann nicht mehr gefahrlos vorrücken, weil ein gegnerischer Bauer das Feld vor ihm bewacht.",
+    "Gegen jede Schwäche gilt: erst blockieren, dann mit Figuren angreifen."
+   ],
+   "fen": "2r2rk1/1p2bppp/p2p4/3Np3/4P3/8/PPP2PPP/2KR3R b - - 0 1",
+   "marks": [
+    "d6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Wie ein Doppelbauer entsteht: die Abtauschvariante der Spanischen Partie.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "Nc6",
+    "text": ""
+   },
+   {
+    "san": "Bb5",
+    "text": ""
+   },
+   {
+    "san": "a6",
+    "text": ""
+   },
+   {
+    "san": "Bxc6",
+    "text": "Weiß gibt den Läufer für den Springer."
+   },
+   {
+    "san": "dxc6",
+    "text": "Schwarz schlägt mit dem d-Bauern zurück und öffnet seinem Läufer c8 den Weg. Der Preis: ein Doppelbauer auf der c-Linie."
+   },
+   {
+    "san": "O-O",
+    "text": "Weiß spielt auf ein Endspiel, in dem die gesunde Bauernmehrheit am Königsflügel zählt. Schwarz hat dafür das Läuferpaar."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
+   "targets": [
+    "d4"
+   ],
+   "prompt": "Schwarz am Zug. Welcher weiße Bauer ist isoliert? Klicke ihn an.",
+   "success": "Der Bauer d4 hat keine Nachbarn auf der c- und e-Linie – ein Isolani."
+  },
+  {
+   "type": "mark",
+   "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+   "targets": [
+    "c6",
+    "c7"
+   ],
+   "prompt": "Weiß am Zug. Klicke beide Bauern des schwarzen Doppelbauern an.",
+   "success": "c6 und c7 stehen auf derselben Linie."
+  },
+  {
+   "type": "mark",
+   "fen": "2r2rk1/1p2bppp/p2p4/4p3/4P3/2N5/PPP2PPP/2KR3R w - - 0 1",
+   "targets": [
+    "d6"
+   ],
+   "prompt": "Weiß am Zug. Welcher schwarze Bauer ist rückständig? Klicke ihn an.",
+   "hints": [
+    "Welcher Bauer kann nicht vorrücken, ohne geschlagen zu werden?"
+   ],
+   "success": "Der Bauer d6: e5 ist schon vorgerückt, und d5 wird vom Bauern e4 bewacht."
+  },
+  {
+   "type": "choice",
+   "fen": "r4rk1/pp3ppp/4pn2/8/3P4/5N2/PP3PPP/R4RK1 b - - 0 1",
+   "options": [
+    "d5 – direkt vor dem Bauern",
+    "e4 – neben dem Bauern",
+    "c4 – neben dem Bauern"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Weiß hat einen Isolani auf d4. Welches Feld ist für Schwarz am wichtigsten?",
+   "success": "d5: Eine schwarze Figur auf dem Blockadefeld hält den Bauern auf und kann von keinem weißen Bauern vertrieben werden."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Achte auf Bauernschwächen – beim Gegner als Ziel, bei dir als etwas, das du vermeiden willst."
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "id": "b-hinlenkung",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Hinlenkung",
+ "goals": [
+  "Eine Figur, meist den König, auf ein ungünstiges Feld zwingen",
+  "Hinlenkung mit Gabel und Matt verbinden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Die Hinlenkung ist das Gegenstück zur Ablenkung: Du zwingst eine gegnerische Figur auf ein bestimmtes Feld – dorthin, wo sie einer Gabel, einem Spieß oder einem Matt zum Opfer fällt.",
+    "Meist geschieht das mit einem Opfer, das geschlagen werden muss."
+   ],
+   "fen": "2NRrk2/pp4p1/2p2p1p/P1P2b2/5P2/6KP/6P1/8 w - - 12 36",
+   "arrows": [
+    [
+     "d8",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Im Bild steht der schwarze König auf f8. Schlägt er nach Txe8+ auf e8, steht er genau dort, wo der Springer mit Sd6+ König und Läufer f5 zugleich angreift.",
+    "Frag dich: Auf welchem Feld wäre der König verwundbar – und kann ich ihn dorthin zwingen?"
+   ],
+   "fen": "2NRrk2/pp4p1/2p2p1p/P1P2b2/5P2/6KP/6P1/8 w - - 12 36",
+   "arrows": [
+    [
+     "d8",
+     "e8"
+    ],
+    [
+     "c8",
+     "d6"
+    ],
+    [
+     "d6",
+     "f5"
+    ]
+   ],
+   "marks": [
+    "e8"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Turmtausch lenkt den König auf e8.",
+  "fen": "2NRrk2/pp4p1/2p2p1p/P1P2b2/5P2/6KP/6P1/8 w - - 12 36",
+  "moves": [
+   {
+    "san": "Rxe8+",
+    "text": "Weiß schlägt den Turm e8 mit Schach."
+   },
+   {
+    "san": "Kxe8",
+    "text": "Der König muss zurückschlagen – und steht jetzt auf e8."
+   },
+   {
+    "san": "Nd6+",
+    "text": "Springergabel: Schach und Angriff auf den Läufer f5.",
+    "arrows": [
+     [
+      "d6",
+      "e8"
+     ],
+     [
+      "d6",
+      "f5"
+     ]
+    ]
+   },
+   {
+    "san": "Kd7",
+    "text": "Der König weicht aus."
+   },
+   {
+    "san": "Nxf5",
+    "text": "Der Läufer fällt."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r1b1Qbk1/pp3ppp/8/2n2q2/8/2P5/PP4PP/2KRR3 w - - 4 23",
+   "pre": {
+    "fen": "r1b1Qbk1/pp1n1ppp/8/5q2/8/2P5/PP4PP/2KRR3 b - - 3 22",
+    "from": "d7",
+    "to": "c5"
+   },
+   "line": [
+    "e8f8",
+    "g8f8",
+    "d1d8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "h3bTK",
+    "rating": 1088,
+    "themes": [
+     "attraction",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Ein Damenopfer lenkt den König auf f8."
+   ],
+   "success": "Dxf8+ Kxf8 lenkt den König auf f8, dann setzt Td8 matt."
+  },
+  {
+   "type": "line",
+   "fen": "2knR3/ppp2rpp/3b4/5q2/3p4/7P/PPP1QPP1/4R1K1 w - - 4 19",
+   "pre": {
+    "fen": "2knR3/ppp2rpp/3b4/3q4/3p4/7P/PPP1QPP1/4R1K1 b - - 3 18",
+    "from": "d5",
+    "to": "f5"
+   },
+   "line": [
+    "e8d8",
+    "c8d8",
+    "e2e8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "IfnJ6",
+    "rating": 972,
+    "themes": [
+     "attraction",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Welcher Schlagzug zwingt den König auf ein bestimmtes Feld?"
+   ],
+   "success": "Txd8+ Kxd8 – jetzt setzt De8 matt."
+  },
+  {
+   "type": "line",
+   "fen": "5r1k/4nBpp/p2qP3/3p4/3Pp2R/1p2P1P1/4Q2K/8 w - - 0 34",
+   "pre": {
+    "fen": "5r1k/4nBpp/p2qP3/3p4/1p1Pp2R/4P1P1/4Q2K/8 b - - 1 33",
+    "from": "b4",
+    "to": "b3"
+   },
+   "line": [
+    "h4h7",
+    "h8h7",
+    "e2h5"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "J0SN3",
+    "rating": 1082,
+    "themes": [
+     "attraction",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Opfere auf h7."
+   ],
+   "success": "Txh7+ Kxh7 lenkt den König auf h7, und Dh5 ist matt."
+  },
+  {
+   "type": "line",
+   "fen": "2r2k2/2P1R2p/6p1/3r4/p7/6P1/8/4R2K w - - 2 43",
+   "pre": {
+    "fen": "2r3k1/2P1R2p/6p1/3r4/p7/6P1/8/4R2K b - - 1 42",
+    "from": "g8",
+    "to": "f8"
+   },
+   "line": [
+    "e7e8",
+    "c8e8",
+    "e1e8",
+    "f8e8",
+    "c7c8q"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "UV4zu",
+    "rating": 877,
+    "themes": [
+     "attraction"
+    ]
+   },
+   "hints": [
+    "Der Bauer c7 will sich umwandeln. Wer bewacht c8?"
+   ],
+   "success": "Te8+ zwingt den Turm von c8 weg, nach Txe8+ Kxe8 ist c8 frei: Der Bauer wird mit Schach zur Dame."
+  },
+  {
+   "type": "line",
+   "fen": "6k1/7p/p4ppq/1p2p3/1P6/P2pP1Q1/3R1PP1/2r2NK1 b - - 1 36",
+   "pre": {
+    "fen": "6k1/7p/p4ppq/1p2p3/1P6/P2pP1Q1/4RPP1/2r2NK1 w - - 0 36",
+    "from": "e2",
+    "to": "d2"
+   },
+   "line": [
+    "c1f1",
+    "g1f1",
+    "h6h1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "goFT7",
+    "rating": 834,
+    "themes": [
+     "attraction",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Ein Turmopfer mit Schach."
+   ],
+   "success": "Txf1+ Kxf1 lenkt den König auf f1, und Dh1 ist matt."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Achte auf Felder, auf denen der gegnerische König einer Gabel oder einem Matt ausgesetzt wäre."
+ }
+}

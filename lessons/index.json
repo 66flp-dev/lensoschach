@@ -154,6 +154,61 @@
   ]
  },
  {
+  "id": "b-beseitigung",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Beseitigung des Verteidigers",
+  "goals": [
+   "Erkennen, welche Figur eine andere deckt",
+   "Den Verteidiger schlagen oder abtauschen und dann zugreifen"
+  ]
+ },
+ {
+  "id": "b-hinlenkung",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Hinlenkung",
+  "goals": [
+   "Eine Figur, meist den König, auf ein ungünstiges Feld zwingen",
+   "Hinlenkung mit Gabel und Matt verbinden"
+  ]
+ },
+ {
+  "id": "b-ueberlastung",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Überlastung",
+  "goals": [
+   "Figuren mit zwei Aufgaben erkennen",
+   "Eine überlastete Figur ausnutzen"
+  ]
+ },
+ {
+  "id": "b-zwischenzug",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Der Zwischenzug",
+  "goals": [
+   "Vor dem selbstverständlichen Zug nach einem stärkeren Zwischenzug suchen",
+   "Mit Schach oder Drohung die Reihenfolge der Züge ändern"
+  ]
+ },
+ {
+  "id": "b-kandidatenzuege",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "M",
+  "title": "Kandidatenzüge: Matt in zwei und drei",
+  "goals": [
+   "Erzwingende Züge systematisch prüfen: Schach, Schlagen, Drohung",
+   "Matt in zwei und drei Zügen zu Ende rechnen"
+  ]
+ },
+ {
   "id": "c-offene-linie",
   "block": "C",
   "stage": "aufbau",
@@ -162,6 +217,72 @@
   "goals": [
    "Offene und halboffene Linien erkennen",
    "Türme dorthin bringen und die 7. Reihe anstreben"
+  ]
+ },
+ {
+  "id": "c-laeufer",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Guter und schlechter Läufer",
+  "goals": [
+   "Gute und schlechte Läufer an der Bauernstellung erkennen",
+   "Wege kennen, einen schlechten Läufer zu verbessern"
+  ]
+ },
+ {
+  "id": "c-vorposten",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Vorposten",
+  "goals": [
+   "Vorposten erkennen",
+   "Einen Springer auf einen Vorposten bringen"
+  ]
+ },
+ {
+  "id": "c-bauernschwaechen",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Bauernschwächen",
+  "goals": [
+   "Isolani, Doppelbauer und rückständigen Bauern erkennen",
+   "Wissen, wie man gegen eine Schwäche spielt"
+  ]
+ },
+ {
+  "id": "c-freibauer",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Der Freibauer",
+  "goals": [
+   "Freibauern erkennen und vorantreiben",
+   "Den entfernten Freibauern als Ablenkung nutzen"
+  ]
+ },
+ {
+  "id": "c-koenigssicherheit",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Königssicherheit",
+  "goals": [
+   "Die Bauernstellung vor dem König schonen",
+   "Gefahrenzeichen erkennen und Verteidiger richtig einsetzen"
+  ]
+ },
+ {
+  "id": "c-plan",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Einen Plan finden",
+  "goals": [
+   "Aus einem Stellungsmerkmal einen Plan ableiten",
+   "Die schlechteste Figur verbessern"
   ]
  }
 ]

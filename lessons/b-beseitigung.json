@@ -1,0 +1,206 @@
+{
+ "id": "b-beseitigung",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Beseitigung des Verteidigers",
+ "goals": [
+  "Erkennen, welche Figur eine andere deckt",
+  "Den Verteidiger schlagen oder abtauschen und dann zugreifen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Oft ist eine Figur nur deshalb sicher, weil eine andere sie deckt. Fällt dieser Verteidiger weg, ist die Figur ungedeckt.",
+    "Die Beseitigung des Verteidigers schlägt oder tauscht genau diese deckende Figur – meist mit Tempo – und holt sich danach das, was sie gedeckt hat."
+   ],
+   "fen": "rnbqk2r/pp4pp/5pn1/3Bp2Q/1b6/2N5/PPPB1PPP/R3K1NR b KQkq - 6 10",
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ],
+    [
+     "h5",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Im Bild wird der weiße Läufer d5 von der schwarzen Dame angegriffen. Gedeckt wird er nur vom Springer c3.",
+    "Frag dich also: Wer deckt was? Und kann ich den Verteidiger schlagen, ohne dabei mehr zu verlieren?"
+   ],
+   "fen": "rnbqk2r/pp4pp/5pn1/3Bp2Q/1b6/2N5/PPPB1PPP/R3K1NR b KQkq - 6 10",
+   "arrows": [
+    [
+     "d8",
+     "d5"
+    ],
+    [
+     "c3",
+     "d5"
+    ]
+   ],
+   "marks": [
+    "c3"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Der Läufer d5 wird nur vom Springer c3 gedeckt.",
+  "fen": "rnbqk2r/pp4pp/5pn1/3Bp2Q/1b6/2N5/PPPB1PPP/R3K1NR b KQkq - 6 10",
+  "moves": [
+   {
+    "san": "Bxc3",
+    "text": "Der Läufer b4 schlägt den Verteidiger."
+   },
+   {
+    "san": "Bxc3",
+    "text": "Weiß nimmt zurück. Jetzt deckt niemand mehr den Läufer d5."
+   },
+   {
+    "san": "Qxd5",
+    "text": "Die Dame schlägt den Läufer. Schwarz hat eine Figur gewonnen."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r1b2k2/3nnpb1/p2N4/1pp5/4PP2/2P3P1/PPK5/3RR3 w - - 0 32",
+   "pre": {
+    "fen": "r1b2k2/1p1nnpb1/p2N4/2p5/4PP2/2P3P1/PPK5/3RR3 b - - 6 31",
+    "from": "b7",
+    "to": "b5"
+   },
+   "line": [
+    "d6c8",
+    "a8c8",
+    "d1d7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "O1hxk",
+    "rating": 814,
+    "themes": [
+     "capturingDefender",
+     "discoveredAttack"
+    ]
+   },
+   "hints": [
+    "Der schwarze Springer d7 wird nur vom Läufer c8 gedeckt."
+   ],
+   "success": "Sxc8 beseitigt den Verteidiger; nach Txc8 fällt der Springer d7."
+  },
+  {
+   "type": "line",
+   "fen": "r1b1r1k1/pppn1pP1/5q2/2bP2N1/2P1p3/2N1B2P/PPP2P2/R2QK2R b KQ - 4 14",
+   "pre": {
+    "fen": "r1b1r1k1/pppn1pP1/5q2/2bP2N1/2P1p3/2N4P/PPP2P2/R1BQK2R w KQ - 3 14",
+    "from": "c1",
+    "to": "e3"
+   },
+   "line": [
+    "c5e3",
+    "f2e3",
+    "f6g5"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "YXsfe",
+    "rating": 1077,
+    "themes": [
+     "capturingDefender"
+    ]
+   },
+   "hints": [
+    "Was deckt den weißen Springer g5?"
+   ],
+   "success": "Lxe3 schlägt den Läufer, der den Springer g5 gedeckt hat. Nach fxe3 fällt g5."
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/2q2ppp/4p3/p1bpQ1B1/Pp1N4/3P3P/1PP2PP1/3RR1K1 b - - 0 21",
+   "pre": {
+    "fen": "r4rk1/2q2ppp/4p3/p1bpn1B1/Pp1N4/3PQ2P/1PP2PP1/3RR1K1 w - - 2 21",
+    "from": "e3",
+    "to": "e5"
+   },
+   "line": [
+    "c7e5",
+    "e1e5",
+    "c5d4"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "AypHE",
+    "rating": 940,
+    "themes": [
+     "capturingDefender"
+    ]
+   },
+   "hints": [
+    "Die weiße Dame deckt den Springer d4."
+   ],
+   "success": "Nach dem Damentausch ist der Springer d4 ungedeckt, und der Läufer schlägt ihn."
+  },
+  {
+   "type": "line",
+   "fen": "r5r1/1p1qk3/n2p1n2/p2PpQNp/8/P6P/1PB2PP1/R3R1K1 b - - 0 27",
+   "pre": {
+    "fen": "r5r1/1p1qk3/n2p1n2/p2ppQNp/2P5/P6P/1PB2PP1/R3R1K1 w - - 4 27",
+    "from": "c4",
+    "to": "d5"
+   },
+   "line": [
+    "d7f5",
+    "c2f5",
+    "g8g5"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "TxA8i",
+    "rating": 1045,
+    "themes": [
+     "capturingDefender"
+    ]
+   },
+   "hints": [
+    "Welche weiße Figur deckt den Springer g5?"
+   ],
+   "success": "Der Damentausch beseitigt den Verteidiger des Springers g5."
+  },
+  {
+   "type": "line",
+   "fen": "r4r1k/1b3p1p/5p2/p4N2/Pb2B2R/1P3qPP/4RP2/3Q2K1 b - - 6 33",
+   "pre": {
+    "fen": "r4r1k/1b3p1p/5p2/p4N2/Pb5R/1P1B1qPP/4RP2/3Q2K1 w - - 5 33",
+    "from": "d3",
+    "to": "e4"
+   },
+   "line": [
+    "b7e4",
+    "h4e4",
+    "f3f5"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "ZPQu2",
+    "rating": 1069,
+    "themes": [
+     "capturingDefender"
+    ]
+   },
+   "hints": [
+    "Der weiße Springer f5 wird vom Läufer e4 gedeckt."
+   ],
+   "success": "Lxe4 beseitigt den Verteidiger; danach schlägt die Dame den Springer f5."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Frag dich bei jeder gegnerischen Figur: Wer deckt sie – und kann ich den Verteidiger beseitigen?"
+ }
+}

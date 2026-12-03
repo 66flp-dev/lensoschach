@@ -1,0 +1,199 @@
+{
+ "id": "b-zwischenzug",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Der Zwischenzug",
+ "goals": [
+  "Vor dem selbstverständlichen Zug nach einem stärkeren Zwischenzug suchen",
+  "Mit Schach oder Drohung die Reihenfolge der Züge ändern"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Nach einem Schlagzug des Gegners scheint das Zurückschlagen selbstverständlich. Oft gibt es aber vorher einen Zwischenzug – meist ein Schach oder eine starke Drohung –, nach dem die Lage besser für dich ist.",
+    "Der Zurückschlagzug läuft nicht weg: Er kommt einfach einen Zug später."
+   ],
+   "fen": "r2qk2r/p4ppp/2n2b2/2pQ4/8/2N1PN2/PP3PPP/2R1K2R b Kkq - 0 13",
+   "arrows": [
+    [
+     "d8",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Im Bild hat Weiß gerade auf d5 geschlagen. Sofort 13… Dxd5 14. Sxd5 lässt Schwarz eine Figur weniger.",
+    "Mit dem Zwischenzug 13… Lxc3+ schlägt Schwarz zuerst den Springer – mit Schach. Erst danach nimmt die Dame auf d5."
+   ],
+   "fen": "r2qk2r/p4ppp/2n2b2/2pQ4/8/2N1PN2/PP3PPP/2R1K2R b Kkq - 0 13",
+   "arrows": [
+    [
+     "f6",
+     "c3"
+    ],
+    [
+     "d8",
+     "d5"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Weiß hat gerade auf d5 geschlagen.",
+  "fen": "r2qk2r/p4ppp/2n2b2/2pQ4/8/2N1PN2/PP3PPP/2R1K2R b Kkq - 0 13",
+  "moves": [
+   {
+    "san": "Bxc3+",
+    "text": "Zwischenzug: Der Läufer schlägt den Springer mit Schach."
+   },
+   {
+    "san": "Rxc3",
+    "text": "Weiß muss das Schach abwehren."
+   },
+   {
+    "san": "Qxd5",
+    "text": "Erst jetzt schlägt die Dame zurück – der Springer c3, der d5 gedeckt hätte, ist weg."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "6k1/2R5/2r1r3/3p2N1/3P4/P6P/2P2PP1/6K1 b - - 0 30",
+   "pre": {
+    "fen": "6k1/2p4R/2r1r3/3p2N1/3P4/P6P/2P2PP1/6K1 w - - 1 30",
+    "from": "h7",
+    "to": "c7"
+   },
+   "line": [
+    "e6e1",
+    "g1h2",
+    "c6c7"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "zlTNJ",
+    "rating": 891,
+    "themes": [
+     "intermezzo"
+    ]
+   },
+   "hints": [
+    "Erst ein Schach, dann zurückschlagen."
+   ],
+   "success": "Te1+ zuerst, dann schlägt der Turm auf c7."
+  },
+  {
+   "type": "line",
+   "fen": "r1b2rk1/pp3ppp/2n1p3/3Q4/3b1P2/2P1B3/PP4PP/RN3RK1 b - - 0 13",
+   "pre": {
+    "fen": "r1b2rk1/pp3ppp/2n1p3/3q4/3b1P2/2P1BQ2/PP4PP/RN3RK1 w - - 0 13",
+    "from": "f3",
+    "to": "d5"
+   },
+   "line": [
+    "d4e3",
+    "g1h1",
+    "e6d5"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "2RbCo",
+    "rating": 1070,
+    "themes": [
+     "hangingPiece",
+     "intermezzo"
+    ]
+   },
+   "hints": [
+    "Die Dame d5 läuft nicht weg. Gibt es vorher ein Schach?"
+   ],
+   "success": "Lxe3+ gewinnt mit Schach einen Läufer, danach schlägt Schwarz die Dame zurück."
+  },
+  {
+   "type": "line",
+   "fen": "r3kb1r/ppp2ppp/2n2n2/8/3q4/P4B2/1P3PPP/RNBQK2R w KQkq - 0 10",
+   "pre": {
+    "fen": "r3kb1r/ppp2ppp/2n2n2/3q4/3P4/P4B2/1P3PPP/RNBQK2R b KQkq - 0 9",
+    "from": "d5",
+    "to": "d4"
+   },
+   "line": [
+    "f3c6",
+    "b7c6",
+    "d1d4"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "XD87l",
+    "rating": 856,
+    "themes": [
+     "intermezzo"
+    ]
+   },
+   "hints": [
+    "Die schwarze Dame hat d4 geschlagen. Gibt es zuerst ein Schach?"
+   ],
+   "success": "Lxc6+ zuerst – danach schlägt die Dame auf d4 zurück, und Weiß hat eine Figur gewonnen."
+  },
+  {
+   "type": "line",
+   "fen": "6k1/5pp1/rq4p1/R1Q3P1/2p1P2P/1p2P3/1K6/8 w - - 0 39",
+   "pre": {
+    "fen": "r5k1/5pp1/Pq4p1/R1Q3P1/2p1P2P/1p2P3/1K6/8 b - - 2 38",
+    "from": "a8",
+    "to": "a6"
+   },
+   "line": [
+    "c5c8",
+    "g8h7",
+    "a5a6"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "3RKYF",
+    "rating": 1078,
+    "themes": [
+     "intermezzo"
+    ]
+   },
+   "hints": [
+    "Zurückschlagen geht auch später. Erst ein Schach."
+   ],
+   "success": "Dc8+ zuerst, danach Txa6."
+  },
+  {
+   "type": "line",
+   "fen": "rn1qk2r/1p3pp1/p4b1p/3Q1b2/8/2N1PN2/PP3PPP/2R1KB1R b Kkq - 0 13",
+   "pre": {
+    "fen": "rn1qk2r/1p3pp1/p4b1p/3p1b2/3Q4/2N1PN2/PP3PPP/2R1KB1R w Kkq - 0 13",
+    "from": "d4",
+    "to": "d5"
+   },
+   "line": [
+    "f6c3",
+    "c1c3",
+    "d8d5"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "E1mFD",
+    "rating": 871,
+    "themes": [
+     "intermezzo"
+    ]
+   },
+   "hints": [
+    "Wie im Beispiel: zuerst ein Schlagzug mit Schach."
+   ],
+   "success": "Lxc3+ und erst dann Dxd5 – der Springer c3 kann d5 nicht mehr zurückerobern."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Bevor du zurückschlägst, prüfe kurz: Gibt es vorher ein Schach oder eine stärkere Drohung?"
+ }
+}
