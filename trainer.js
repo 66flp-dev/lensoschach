@@ -1,13 +1,22 @@
 // LensoSchach – Trainer in der Partie (Abschnitt 6.2 und 6.3)
-// Stufen: aus | anfrage (Hinweisknopf mit drei Stufen) | aktiv (zusätzlich Rückfrage vor einem Patzer,
-// Kommentar nach Fehlern, Hinweis auf verpasste Chancen, Eröffnungstipps, Lektionslinks).
+// Stufen: aus | anfrage (Hinweisknopf mit drei Stufen) | rueckmeldung (zusätzlich Bewertung jedes eigenen Zuges
+// direkt danach, mit besserem Zug, Motiv, verpasster Chance, Eröffnungstipp und Lektionslink; ohne Warnung)
+// | aktiv (wie rueckmeldung, zusätzlich Rückfrage vor einem Patzer).
+
+export const LEVELS = {
+  aus: 'Keine Hinweise während der Partie.',
+  anfrage: 'Hilfe nur über den Knopf „Hinweis“: erst das Thema, dann die Figur, dann der Zug.',
+  rueckmeldung: 'Nach jedem deiner Züge sagt der Trainer sofort, wie gut er war – ohne dich vorher zu warnen.',
+  aktiv: 'Wie „Rückmeldung“; zusätzlich fragt der Trainer vor einem Patzer nach, ob du den Zug zurücknehmen willst.',
+};
 // Urteile kommen allein aus Engine-Daten und festen Regeln; kein Sprachmodell wählt Züge.
 
 import { Chess } from './lib/chess.js';
 import { detectMotifs } from './motifs.js';
-import { judge, whiteValue, winPct, lineText, terminalValue, isMateV, mateIn } from './analysis.js';
+import { judge, whiteValue, winPct, lineText, terminalValue, isMateV, mateIn, fmtEval } from './analysis.js';
 
 const LABEL = { ungenau: 'Ungenauigkeit', fehler: 'Fehler', patzer: 'Patzer' };
+const GLYPH = { ungenau: '?!', fehler: '?', patzer: '??' };
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const pov = (v, c) => (c === 'w' ? v : -v);
 
@@ -117,7 +126,8 @@ export class Trainer {
     const token = this.token;
     const before = await this.analyse(prevFen, 14);
     const after = await this.analyse(fen, 12, 700);
-    if (token !== this.token || !before || !after) return { verdict: null };
+    if (token !== this.token) return { verdict: null, stale: true };
+    if (!before || !after) return { verdict: null };
     const j = judge(before.v, after.v, color);
     const best = before.pv[0];
     const isBest = best === m.from + m.to + (m.promotion || '');
@@ -139,15 +149,24 @@ export class Trainer {
   }
 
   // Kommentar nach Fehlern, verpassten Chancen und Eröffnungstipps (nach der Antwort des Computers gezeigt)
-  comment(r, prevFen) {
+  // Rückmeldung zum eigenen Zug (Stufen „Rückmeldung“ und „Aktiv“)
+  feedback(r, prevFen, m, tally) {
+    const name = esc(lineText(prevFen, [m.from + m.to + (m.promotion || '')], 1));
+    if (!r.best) return `<p class="tr-head">${name}</p><p class="tr-small">Für die Bewertung wird Stockfish gebraucht.</p>`;
+    const v = r.keptPatzer ? 'patzer' : r.verdict;
     const parts = [];
-    if (r.missed) parts.push(`<p class="tr-head j-fehler">Verpasste Chance</p><p>Der Computer hatte mit ${esc(r.missed.san)} einen Fehler gemacht. ${esc(lineText(r.missed.fen, [r.missed.best], 1))} hätte ${r.missed.motif ? esc(r.missed.motif.label) + ' genutzt' : 'ihn bestraft'}.</p>${this.lessonBtn(r.missed.motif)}`);
-    if (r.verdict && r.verdict !== 'patzer' || r.keptPatzer) {
-      const v = r.keptPatzer ? 'patzer' : r.verdict;
-      const better = r.best ? esc(lineText(prevFen, [r.best], 1)) : '';
-      parts.push(`<p class="tr-head j-${v}">${LABEL[v]}</p><p>${better ? `Besser war ${better}.` : ''} ${r.missedMotif ? esc(r.missedMotif.text) : ''}</p>${this.lessonBtn(r.missedMotif || r.refute)}`);
+    if (v) {
+      const better = esc(lineText(prevFen, [r.best], 1));
+      const eval2 = `<span class="tr-small">(${fmtEval(r.before.v)} → ${fmtEval(r.after.v)})</span>`;
+      const why = r.missedMotif && r.missedMotif.id !== 'matt' ? ` ${esc(r.missedMotif.text)}` : r.refute ? ` Die Widerlegung – ${esc(r.refute.text)}` : '';
+      parts.push(`<p class="tr-head j-${v}"><span class="glyph">${GLYPH[v]}</span> ${LABEL[v]}: ${name} ${eval2}</p><p>Besser war ${better}.${why}</p>`);
+      const chip = this.lessonBtn(r.missedMotif) || this.lessonBtn(r.refute);
+      if (chip) parts.push(chip);
       if (r.opening) parts.push(`<p class="tr-small"><b>Eröffnungstipp:</b> ${esc(r.opening)}</p>`);
-    }
+    } else if (r.isBest) parts.push(`<p class="tr-head j-best">✓ Bester Zug: ${name}</p>`);
+    else parts.push(`<p class="tr-head j-good">✓ Guter Zug: ${name}</p><p class="tr-small">Die Engine bevorzugt knapp ${esc(lineText(prevFen, [r.best], 1))}.</p>`);
+    if (r.missed) parts.push(`<p class="tr-head j-fehler">Verpasste Chance</p><p>Der Computer hatte mit ${esc(r.missed.san)} einen Fehler gemacht. ${esc(lineText(r.missed.fen, [r.missed.best], 1))} hätte ${r.missed.motif ? esc(r.missed.motif.label) + ' genutzt' : 'ihn bestraft'}.</p>${this.lessonBtn(r.missed.motif)}`);
+    if (tally) parts.push(`<p class="tr-tally">Bisher: ${tally.best} × bester Zug · ${tally.gut} × gut · ${tally.ungenau} × ?! · ${tally.fehler} × ? · ${tally.patzer} × ??</p>`);
     return parts.join('');
   }
 

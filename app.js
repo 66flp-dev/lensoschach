@@ -7,7 +7,7 @@ import { Learn } from './learn.js';
 import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
 import { EvalBar } from './evalbar.js';
 import { setupBackup } from './backup.js';
-import { Trainer, cachePut } from './trainer.js';
+import { Trainer, cachePut, LEVELS as TRAINER_LEVELS } from './trainer.js';
 import { Rewards, BADGES, DAILY_GOAL, celebrate } from './reward.js';
 import { THEME_DE } from './tasks.js';
 
@@ -150,13 +150,31 @@ import { THEME_DE } from './tasks.js';
   });
   let trChoice = null; // wartet auf „Zurücknehmen“ oder „Trotzdem spielen“
   async function userMoved(prevFen, m) {
-    const game = G;
-    if (settings.trainer !== 'aktiv' || G.result) { trainer.ui.clear(); maybeEngineMove(); return; }
+    const game = G; const lvl = settings.trainer;
+    const seq = game.moveSeq = (game.moveSeq || 0) + 1;
+    if ((lvl !== 'aktiv' && lvl !== 'rueckmeldung') || G.result) { trainer.ui.clear(); maybeEngineMove(); return; }
+    const history = game.chess.history({ verbose: true });
+    const tallyAdd = (r) => {
+      if (!r.best) return null;
+      const t = game.tally = game.tally || { best: 0, gut: 0, ungenau: 0, fehler: 0, patzer: 0 };
+      t[r.keptPatzer ? 'patzer' : r.verdict || (r.isBest ? 'best' : 'gut')]++;
+      return t;
+    };
+    if (lvl === 'rueckmeldung') {
+      // Rückmeldung ohne Warnung: Der Computer antwortet sofort, die Bewertung erscheint, sobald sie da ist
+      trainer.ui.show('<p class="tr-wait">Der Trainer bewertet deinen Zug …</p>', 'wait');
+      maybeEngineMove();
+      let r = { verdict: null };
+      try { r = await trainer.checkMove({ prevFen, fen: history[history.length - 1].after, m, color: game.color, history }); } catch (e) { console.error(e); }
+      if (game !== G || seq !== game.moveSeq || r.stale) return;
+      trainer.ui.show(trainer.feedback(r, prevFen, m, tallyAdd(r)), r.verdict ? 'note' : 'good');
+      return;
+    }
     game.checking = true; renderGame(false);
     trainer.ui.show('<p class="tr-wait">Der Trainer prüft deinen Zug …</p>', 'wait');
     let r = { verdict: null };
     try { r = await trainer.checkMove({ prevFen, fen: game.chess.fen(), m, color: game.color, history: game.chess.history({ verbose: true }) }); } catch (e) { console.error(e); }
-    if (game !== G) return;
+    if (game !== G || r.stale) return;
     if (r.verdict === 'patzer' && !game.result) {
       trainer.ui.show(trainer.patzerPrompt(r), 'warn');
       const choice = await new Promise((res) => { trChoice = res; });
@@ -170,8 +188,7 @@ import { THEME_DE } from './tasks.js';
       r.keptPatzer = true;
     }
     game.checking = false;
-    game.trComment = trainer.comment(r, prevFen);
-    if (game.trComment) trainer.ui.show(game.trComment, 'note'); else trainer.ui.clear();
+    trainer.ui.show(trainer.feedback(r, prevFen, m, tallyAdd(r)), r.verdict || r.keptPatzer ? 'note' : 'good');
     renderGame(false);
     maybeEngineMove();
   }
@@ -192,6 +209,7 @@ import { THEME_DE } from './tasks.js';
     settings.trainer = l; store.set('lenso.settings', settings);
     document.querySelectorAll('#trainer [data-tl]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tl === l)));
     $('#btn-hint').hidden = l === 'aus';
+    $('#trainer-desc').textContent = TRAINER_LEVELS[l] || '';
     if (l === 'aus') trainer.ui.clear();
   }
   document.querySelectorAll('#trainer [data-tl]').forEach((b) => { b.onclick = () => setTrainerLevel(b.dataset.tl); });
@@ -284,13 +302,13 @@ import { THEME_DE } from './tasks.js';
     }
     afterMove();
     const last = game.chess.history({ verbose: true }).pop();
-    if (settings.trainer === 'aktiv' && last && !game.result) trainer.watchComputer({ prevFen: fen, fen: game.chess.fen(), san: germanSan(last.san), color: game.color });
+    if ((settings.trainer === 'aktiv' || settings.trainer === 'rueckmeldung') && last && !game.result) trainer.watchComputer({ prevFen: fen, fen: game.chess.fen(), san: germanSan(last.san), color: game.color });
   }
 
   function takeBack() {
     if (!G.chess.history().length && !G.result) return;
     G.token++; G.thinking = false; engine.stop();
-    trainer.reset(); G.hintMarks = null; G.checking = false; if (trChoice) trChoice('keep');
+    trainer.reset(); G.hintMarks = null; G.checking = false; G.moveSeq = (G.moveSeq || 0) + 1; if (trChoice) trChoice('keep');
     if (G.result) { unrecord(); }
     if (G.reason === 'Aufgegeben') { G.result = null; G.reason = ''; saveGame(); renderGame(false); return; }
     G.result = null; G.reason = '';

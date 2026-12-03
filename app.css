@@ -463,3 +463,8 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
 .checklist li.ok span { color: var(--good); }
 .checklist li.no span { color: var(--bad); }
 .trainer-msg .chip.motif { margin: 2px 0 8px; display: inline-flex; }
+.tr-desc { margin: 0; font-size: 14px; color: var(--muted); }
+.trainer-msg.good { border-left-color: var(--good); }
+.j-good { color: var(--good); }
+.tr-tally { margin: 6px 0 0 !important; padding-top: 6px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr-head .glyph { font-family: var(--body); font-weight: 700; }
