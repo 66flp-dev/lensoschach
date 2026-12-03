@@ -1,0 +1,32 @@
+{
+ "name": "LensoSchach",
+ "short_name": "LensoSchach",
+ "lang": "de",
+ "dir": "ltr",
+ "description": "Schach auffrischen und vertiefen: Lektionen, Taktik, Partien gegen Stockfish mit Auswertung.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f6f5f2",
+ "theme_color": "#f6f5f2",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

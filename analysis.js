@@ -1,0 +1,427 @@
+// LensoSchach – Nachanalyse einer Partie (Abschnitt 6.3)
+// Bewertung nach dem Verfahren von Lichess (Quelltext lila/scalachess, Stand Dez. 2026):
+// Gewinnchance aus der Stockfish-Bewertung, Ungenauigkeit/Fehler/Patzer ab einem Verlust
+// von 0,1/0,2/0,3 auf der Skala −1 … +1 (= 5/10/15 Prozentpunkte Gewinnwahrscheinlichkeit).
+
+import { Chess } from './lib/chess.js';
+import { germanSan } from './board.js';
+import { material } from './tasks.js';
+import { EvalBar } from './evalbar.js';
+
+const MATE = 100000;
+const CEIL = 1000;
+export const DEPTH = 15;
+export const MOVETIME = 1200;
+
+// ---------- Rechenkern (ohne Oberfläche, testbar) ----------
+export const isMateV = (v) => Math.abs(v) > MATE - 1000;
+export const mateIn = (v) => MATE - Math.abs(v);
+const toCp = (v) => (isMateV(v) ? Math.sign(v) * CEIL : Math.max(-CEIL, Math.min(CEIL, v)));
+export const winningChances = (v) => 2 / (1 + Math.exp(-0.00368208 * toCp(v))) - 1;
+export const winPct = (v) => 50 + 50 * winningChances(v);
+const pov = (v, c) => (c === 'w' ? v : -v);
+
+// Stockfish-Ergebnis (aus Sicht der Seite am Zug) -> Wert aus Sicht von Weiß
+export function whiteValue(res, turn) {
+  const v = 'mate' in res ? (res.mate > 0 ? MATE - res.mate : -MATE - res.mate) : res.cp;
+  return turn === 'w' ? v : -v;
+}
+
+// Urteil über einen Zug der Farbe c: Werte vor und nach dem Zug (Sicht Weiß)
+export function judge(prev, next, c) {
+  const p = pov(prev, c); const n = pov(next, c);
+  const pm = isMateV(p); const nm = isMateV(n);
+  if (!pm && !nm) {
+    const d = winningChances(p) - winningChances(n);
+    return d >= 0.3 ? 'patzer' : d >= 0.2 ? 'fehler' : d >= 0.1 ? 'ungenau' : null;
+  }
+  if (!pm && nm && n < 0) return p < -999 ? 'ungenau' : p < -700 ? 'fehler' : 'patzer'; // Matt zugelassen
+  if (pm && p > 0 && !(nm && n > 0)) { const c2 = nm ? 0 : n; return c2 > 999 ? 'ungenau' : c2 > 700 ? 'fehler' : 'patzer'; } // Matt verpasst
+  return null;
+}
+
+// Genauigkeit eines Zuges aus der Gewinnwahrscheinlichkeit davor und danach (Sicht des Ziehenden)
+export function moveAccuracy(before, after) {
+  if (after >= before) return 100;
+  const raw = 103.1668100711649 * Math.exp(-0.04354415386753951 * (before - after)) - 3.166924740191411;
+  return Math.max(0, Math.min(100, raw + 1));
+}
+
+// Genauigkeit je Seite: Mittel aus volatilitätsgewichtetem und harmonischem Mittel (wie Lichess)
+export function gameAccuracy(vals, startTurn) {
+  const wps = vals.map(winPct); const n = wps.length;
+  if (n < 2) return null;
+  const ws = Math.max(2, Math.min(8, Math.floor((n - 1) / 10)));
+  const windows = [];
+  for (let k = 0; k < Math.min(ws, n) - 2; k++) windows.push(wps.slice(0, ws));
+  if (n <= ws) windows.push(wps.slice()); else for (let i = 0; i + ws <= n; i++) windows.push(wps.slice(i, i + ws));
+  const std = (a) => { const m = a.reduce((x, y) => x + y, 0) / a.length; return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length); };
+  const weights = windows.map((w) => Math.max(0.5, Math.min(12, std(w))));
+  const per = { w: [], b: [] };
+  for (let i = 0; i < n - 1; i++) {
+    const color = (i % 2 === 0) === (startTurn === 'w') ? 'w' : 'b';
+    const a = color === 'w' ? moveAccuracy(wps[i], wps[i + 1]) : moveAccuracy(100 - wps[i], 100 - wps[i + 1]);
+    per[color].push([a, weights[i] ?? 1]);
+  }
+  const res = {};
+  for (const c of ['w', 'b']) {
+    const L = per[c]; if (!L.length) { res[c] = null; continue; }
+    const wm = L.reduce((s, [a, w]) => s + a * w, 0) / L.reduce((s, [, w]) => s + w, 0);
+    const hm = L.length / L.reduce((s, [a]) => s + 1 / Math.max(1, a), 0);
+    res[c] = (wm + hm) / 2;
+  }
+  return res;
+}
+
+// Wert einer Endstellung (Matt, Patt, Remis nach Regel) oder null
+export function terminalValue(c) {
+  if (c.isCheckmate()) return c.turn() === 'w' ? -MATE : MATE;
+  if (c.isStalemate() || c.isInsufficientMaterial() || c.isThreefoldRepetition() || c.isDrawByFiftyMoves()) return 0;
+  return null;
+}
+
+// Partie in Stellungen zerlegen
+export function gamePositions(game) {
+  const c = new Chess(game.startFen);
+  const fens = [c.fen()]; const moves = [];
+  for (const san of game.moves) {
+    let m; try { m = c.move(san); } catch (_) { break; }
+    moves.push({ san: m.san, uci: m.from + m.to + (m.promotion || ''), color: m.color, from: m.from, to: m.to });
+    fens.push(c.fen());
+  }
+  // Endstellung ohne Engine bewerten, wenn die Partie dort regelgerecht endet
+  let terminal = null;
+  if (c.isCheckmate()) terminal = c.turn() === 'w' ? -MATE : MATE;
+  else if (c.isStalemate() || c.isInsufficientMaterial() || c.isThreefoldRepetition() || c.isDrawByFiftyMoves()) terminal = 0;
+  return { fens, moves, terminal };
+}
+
+// Analyse aller Stellungen; ruft onStep nach jeder Stellung auf. Liefert false bei Abbruch.
+export async function runAnalysis(engine, P, rec, { onStep = () => {}, isCancelled = () => false } = {}) {
+  const n = P.fens.length;
+  for (let i = 0; i < n; i++) {
+    if (rec.vals[i] !== undefined && rec.vals[i] !== null) continue;
+    if (i === n - 1 && P.terminal !== null) { rec.vals[i] = P.terminal; rec.pv[i] = []; onStep(i); continue; }
+    const res = await engine.analyse(P.fens[i], { depth: DEPTH, movetime: MOVETIME });
+    if (isCancelled()) return false;
+    if (!res) return null;
+    const turn = P.fens[i].split(' ')[1];
+    rec.vals[i] = whiteValue(res, turn);
+    rec.pv[i] = res.pv || [];
+    rec.depthMin = Math.min(rec.depthMin ?? 99, res.depth || 0);
+    onStep(i);
+  }
+  rec.done = true;
+  return true;
+}
+
+// ---------- Texte ----------
+const GLYPH = { ungenau: '?!', fehler: '?', patzer: '??' };
+const LABEL = { ungenau: 'Ungenauigkeit', fehler: 'Fehler', patzer: 'Patzer' };
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+export function fmtEval(v) {
+  if (isMateV(v)) { const n = mateIn(v); return n === 0 ? 'Matt' : (v > 0 ? 'M' : '−M') + n; } // M3 = Weiß setzt in 3 Zügen matt
+  const x = v / 100; const s = Math.abs(x).toFixed(1).replace('.', ',');
+  return x >= 0.05 ? '+' + s : x <= -0.05 ? '−' + s : '0,0';
+}
+export function evalWords(v) {
+  if (isMateV(v)) {
+    const n = mateIn(v);
+    if (n === 0) return v > 0 ? 'Schwarz ist mattgesetzt' : 'Weiß ist mattgesetzt';
+    return `${v > 0 ? 'Weiß' : 'Schwarz'} setzt in ${n} ${n === 1 ? 'Zug' : 'Zügen'} matt`;
+  }
+  const t = Math.round(Math.abs(v) / 10); const side = v > 0 ? 'Weiß' : 'Schwarz'; // in Zehnteln, passend zur angezeigten Zahl
+  if (t <= 4) return 'ausgeglichen';
+  if (t <= 14) return `${side} steht etwas besser`;
+  if (t <= 29) return `${side} steht deutlich besser`;
+  return `${side} steht auf Gewinn`;
+}
+
+// Zugfolge ab einer Stellung in deutscher Notation, mit Zugnummern
+export function lineText(fen, ucis, max = 6) {
+  const c = new Chess(fen); let no = Number(fen.split(' ')[5]) || 1; const out = [];
+  for (const u of ucis.slice(0, max)) {
+    let m; try { m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch (_) { break; }
+    if (m.color === 'w') out.push(`${no}. ${germanSan(m.san)}`);
+    else { out.push((out.length ? '' : `${no}. … `) + germanSan(m.san)); no++; }
+  }
+  return out.join(' ');
+}
+const lossWords = (d) => (d >= 8 ? 'die Dame' : d >= 5 ? 'einen Turm' : d >= 3 ? 'eine Figur' : d >= 2 ? 'zwei Bauerneinheiten' : 'einen Bauern');
+
+// Materialverlust des Ziehenden nach der besten Antwort (höchstens sechs Halbzüge, endet nach eigenem Zug)
+// Liefert den Verlust und die Zahl der Halbzüge, nach denen er feststeht.
+function materialLoss(fen, pv, color) {
+  if (!pv?.length) return { lost: 0, plies: 0 };
+  const c = new Chess(fen); const start = material(c, color);
+  let res = { lost: 0, plies: 0 }; let len = 0;
+  for (const u of pv.slice(0, 6)) {
+    try { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch (_) { break; }
+    len++;
+    if (len % 2 === 0 || len === pv.length) res = { lost: Math.max(0, start - material(c, color)), plies: len };
+  }
+  return res;
+}
+
+// ---------- Oberfläche ----------
+export class Analysis {
+  constructor({ store, newBoard, getEngine }) {
+    Object.assign(this, { store, getEngine });
+    this.$ = (s) => document.querySelector(s);
+    this.board = newBoard(this.$('#an-board'), {});
+    this.board.setInteractive(false);
+    this.bar = new EvalBar(this.$('#an-evalbar'));
+    this.ply = 0; this.alt = false; this.token = 0;
+    this.showArrow = store.get('lenso.anArrow', true);
+    this.showBar = store.get('lenso.anBar', true);
+    this.bind();
+  }
+
+  bind() {
+    const $ = this.$;
+    $('#an-sheet').addEventListener('click', (e) => { const b = e.target.closest('[data-ply]'); if (b) this.go(Number(b.dataset.ply)); });
+    $('#an-moments').addEventListener('click', (e) => { const b = e.target.closest('[data-ply]'); if (b) { this.go(Number(b.dataset.ply)); this.$('#an-board').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
+    $('#an-graph').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect(); const n = this.P.fens.length - 1;
+      this.go(Math.round(((e.clientX - r.left) / r.width) * n));
+    });
+    document.querySelector('#view-analyse .navbtns').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-an]'); if (!b) return;
+      const n = this.P.fens.length - 1;
+      this.go({ first: 0, prev: this.ply - 1, next: this.ply + 1, last: n }[b.dataset.an]);
+    });
+    $('#an-comment').addEventListener('click', (e) => { if (e.target.closest('[data-alt]')) { this.alt = !this.alt; this.renderPly(); } });
+    $('#an-arrow').checked = this.showArrow;
+    $('#an-arrow').onchange = (e) => { this.showArrow = e.target.checked; this.store.set('lenso.anArrow', this.showArrow); this.renderPly(); };
+    $('#an-flip').onclick = () => { this.board.flip(); this.renderBar(); };
+    $('#an-bar-switch').onclick = () => this.setBar(!this.showBar);
+    this.setBar(this.showBar);
+  }
+
+  // Bewertungsleiste in der Auswertung ein- und ausblenden (eigene Einstellung, unabhängig von der Partie)
+  setBar(on) {
+    this.showBar = on;
+    this.store.set('lenso.anBar', on);
+    this.$('#an-bar-switch').setAttribute('aria-checked', String(on));
+    this.$('#view-analyse .an-boardrow').classList.toggle('no-eval', !on);
+  }
+
+  key(game) { return game.startFen + '|' + game.moves.join(' '); }
+
+  open(game) {
+    this.token++;
+    this.game = game;
+    this.P = gamePositions(game);
+    const cache = this.store.get('lenso.analysis', {});
+    const c = cache[game.id];
+    this.rec = c && c.key === this.key(game) ? c : { key: this.key(game), vals: [], pv: [], done: false, date: Date.now() };
+    this.store.set('lenso.analysis.open', game);
+    this.ply = this.P.fens.length - 1; this.alt = false;
+    this.board.setOrientation(game.color);
+    const lv = ['', 'Einstieg', 'Fortgeschritten', 'Stark'][game.level] || '';
+    const res = { sieg: 'gewonnen', niederlage: 'verloren', remis: 'remis' }[game.outcome] || '';
+    this.$('#an-kicker').textContent = `${new Date(game.date || game.id).toLocaleDateString('de-DE')} · Du mit ${game.color === 'w' ? 'Weiß' : 'Schwarz'} gegen Stufe ${game.level}${lv ? ' (' + lv + ')' : ''}`;
+    this.$('#an-result').textContent = `${game.result}${res ? ' – ' + res : ''}${game.reason ? ' (' + game.reason + ')' : ''} · ${Math.ceil(this.P.moves.length / 2)} Züge`;
+    this.renderAll();
+    if (!this.rec.done) this.run();
+  }
+
+  async run() {
+    const token = this.token; const n = this.P.fens.length;
+    const engine = this.getEngine();
+    this.$('#an-status').textContent = 'Stockfish wird geladen …';
+    await engine.ready;
+    if (token !== this.token) return;
+    let pending = false;
+    const ok = await runAnalysis(engine, this.P, this.rec, {
+      isCancelled: () => token !== this.token,
+      onStep: () => {
+        const k = this.rec.vals.filter((v) => v !== undefined && v !== null).length;
+        this.$('#an-progress').style.width = `${(k / n) * 100}%`;
+        this.$('#an-status').textContent = `Stockfish wertet aus … Stellung ${k} von ${n}`;
+        if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; if (token === this.token) this.renderAll(); }); }
+      },
+    });
+    if (token !== this.token) return;
+    if (ok === null) { this.$('#an-status').textContent = 'Für die Auswertung wird Stockfish gebraucht; die Engine konnte nicht geladen werden.'; return; }
+    if (ok) {
+      const cache = this.store.get('lenso.analysis', {});
+      cache[this.game.id] = this.rec;
+      const ids = Object.keys(cache).sort((a, b) => (cache[b].date || 0) - (cache[a].date || 0)).slice(0, 20);
+      this.store.set('lenso.analysis', Object.fromEntries(ids.map((i) => [i, cache[i]])));
+      this.renderAll();
+    }
+  }
+
+  stop() { this.token++; }
+
+  // ---------- Auswertung der Daten ----------
+  info(k) { // Zug k (1 … n): Urteil und Werte, sofern ausgewertet
+    const m = this.P.moves[k - 1]; const v = this.rec.vals;
+    if (!m || v[k - 1] == null || v[k] == null) return { m, ready: false };
+    const prev = v[k - 1]; const next = v[k];
+    const best = this.rec.pv[k - 1]?.[0];
+    const j = judge(prev, next, m.color);
+    const wb = winPct(pov(prev, m.color)); const wa = winPct(pov(next, m.color));
+    return { m, ready: true, prev, next, best, j, isBest: best === m.uci, loss: Math.max(0, wb - wa), acc: moveAccuracy(wb, wa) };
+  }
+
+  moveNo(k) { const f = this.P.fens[k - 1].split(' '); return `${f[5]}.${f[1] === 'b' ? ' …' : ''}`; }
+  moveName(k) { return `${this.moveNo(k)} ${germanSan(this.P.moves[k - 1].san)}`; }
+
+  summary() {
+    const out = { w: { ungenau: 0, fehler: 0, patzer: 0 }, b: { ungenau: 0, fehler: 0, patzer: 0 } };
+    for (let k = 1; k <= this.P.moves.length; k++) { const I = this.info(k); if (I.ready && I.j) out[I.m.color][I.j]++; }
+    return out;
+  }
+
+  // ---------- Darstellung ----------
+  renderAll() { this.renderSummary(); this.renderMoments(); this.renderSheet(); this.renderGraph(); this.renderPly(); }
+
+  renderSummary() {
+    const done = this.rec.done; const s = this.summary(); const me = this.game.color; const opp = me === 'w' ? 'b' : 'w';
+    const acc = done ? gameAccuracy(this.rec.vals, this.P.fens[0].split(' ')[1]) : null;
+    const row = (label, c) => `<tr><th scope="row">${label}</th><td class="num">${acc && acc[c] != null ? Math.round(acc[c]) + ' %' : '…'}</td><td class="num j-ungenau">${s[c].ungenau}</td><td class="num j-fehler">${s[c].fehler}</td><td class="num j-patzer">${s[c].patzer}</td></tr>`;
+    this.$('#an-summary').innerHTML = `<thead><tr><th></th><th class="num">Genauigkeit</th><th class="num" title="Ungenauigkeiten">?!</th><th class="num" title="Fehler">?</th><th class="num" title="Patzer">??</th></tr></thead>
+      <tbody>${row('Du', me)}${row('Computer', opp)}</tbody>`;
+    if (done) {
+      this.$('#an-progress').style.width = '100%';
+      this.$('#an-status').textContent = `Ausgewertet mit Stockfish 19, Suchtiefe bis ${DEPTH} Halbzüge.`;
+    }
+  }
+
+  renderMoments() {
+    const me = this.game.color; const list = [];
+    for (let k = 1; k <= this.P.moves.length; k++) {
+      const I = this.info(k);
+      if (I.ready && I.j && I.m.color === me) list.push({ k, j: I.j, loss: I.loss + (I.j === 'patzer' ? 100 : I.j === 'fehler' ? 50 : 0) });
+    }
+    const top = list.sort((a, b) => b.loss - a.loss).slice(0, 5).sort((a, b) => a.k - b.k);
+    const el = this.$('#an-moments');
+    if (!this.rec.done && !top.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<h2 class="sub">Deine Schlüsselmomente</h2>` + (top.length
+      ? `<ul class="moments">${top.map(({ k, j }) => `<li><button type="button" class="moment j-${j}" data-ply="${k}"><span class="glyph">${GLYPH[j]}</span><span><b>${esc(this.moveName(k))}</b> ${LABEL[j]}</span></button></li>`).join('')}</ul>`
+      : '<p class="empty">Keine Ungenauigkeit, kein Fehler, kein Patzer – stark gespielt!</p>');
+  }
+
+  renderSheet() {
+    const P = this.P; const startBlack = P.fens[0].split(' ')[1] === 'b';
+    let no = Number(P.fens[0].split(' ')[5]) || 1; const rows = [];
+    let k = 1;
+    if (startBlack && P.moves.length) { rows.push([no, null, 1]); k = 2; no++; }
+    for (; k <= P.moves.length; k += 2, no++) rows.push([no, k, k + 1 <= P.moves.length ? k + 1 : null]);
+    const cell = (k2) => {
+      if (k2 === null) return '<td></td>';
+      const I = this.info(k2);
+      const cls = I.ready && I.j ? 'j-' + I.j : I.ready && I.isBest ? 'j-best' : '';
+      return `<td><button type="button" data-ply="${k2}" class="${cls} ${k2 === this.ply ? 'cur' : ''}">${esc(germanSan(P.moves[k2 - 1].san))}${I.ready && I.j ? `<sup>${GLYPH[I.j]}</sup>` : ''}</button></td>`;
+    };
+    this.$('#an-sheet').innerHTML = rows.map(([n, a, b]) => `<tr><td>${n}.</td>${a === null ? '<td>…</td>' : cell(a)}${cell(b)}</tr>`).join('')
+      + `<tr class="res"><td colspan="3">${esc(this.game.result)}</td></tr>`;
+  }
+
+  renderGraph() {
+    const v = this.rec.vals; const n = this.P.fens.length - 1; const W = Math.max(n, 1); const H = 100;
+    const pts = []; for (let i = 0; i <= n; i++) if (v[i] != null) pts.push([i, 100 - winPct(v[i])]);
+    const x = (i) => (i / W) * 100;
+    let s = `<rect x="0" y="0" width="100" height="${H}" class="g-bg"/>`;
+    if (pts.length) {
+      const line = pts.map(([i, y]) => `${x(i).toFixed(2)},${y.toFixed(2)}`).join(' ');
+      s += `<polygon class="g-area" points="${x(pts[0][0]).toFixed(2)},${H} ${line} ${x(pts[pts.length - 1][0]).toFixed(2)},${H}"/>`;
+      s += `<polyline class="g-line" points="${line}"/>`;
+    }
+    s += `<line x1="0" y1="50" x2="100" y2="50" class="g-mid"/>`;
+    for (let k = 1; k <= n; k++) {
+      const I = this.info(k);
+      if (I.ready && I.j && I.j !== 'ungenau') s += `<line x1="${x(k)}" y1="0" x2="${x(k)}" y2="${H}" class="g-mark j-${I.j}"/>`;
+    }
+    s += `<line x1="${x(this.ply)}" y1="0" x2="${x(this.ply)}" y2="${H}" class="g-cur"/>`;
+    const g = this.$('#an-graph');
+    g.innerHTML = s;
+    g.setAttribute('aria-label', 'Bewertungskurve: oben Vorteil Weiß, unten Vorteil Schwarz. Klicken springt zum Zug.');
+  }
+
+  renderBar() {
+    const v = this.rec.vals[this.alt ? this.ply - 1 : this.ply];
+    this.bar.set(v ?? null, { orientation: this.board.opts.orientation });
+    this.$('#an-evaltext').textContent = v == null ? '…' : fmtEval(v);
+  }
+
+  go(k) {
+    const n = this.P.fens.length - 1;
+    this.ply = Math.max(0, Math.min(n, k)); this.alt = false;
+    this.renderPly();
+    this.$('#an-sheet .cur')?.classList.remove('cur');
+    const b = this.$(`#an-sheet [data-ply="${this.ply}"]`);
+    if (b) {
+      b.classList.add('cur');
+      const wrap = b.closest('.sheet-wrap'); const wr = wrap.getBoundingClientRect(); const br = b.getBoundingClientRect();
+      if (br.top < wr.top + 34 || br.bottom > wr.bottom) wrap.scrollTop += br.top - wr.top - wrap.clientHeight / 2;
+    }
+    this.renderGraph();
+  }
+
+  renderPly() {
+    const P = this.P; const k = this.ply; const b = this.board;
+    const I = k > 0 ? this.info(k) : null;
+    const alt = this.alt && I && I.ready && I.j && I.best;
+    const fen = alt ? P.fens[k - 1] : P.fens[k];
+    b.setPosition(fen, { animate: true });
+    const c = new Chess(fen);
+    const check = c.inCheck() ? c.findPiece({ type: 'k', color: c.turn() })[0] : null;
+    if (alt) {
+      b.setHighlights({ check });
+      b.setArrows([[I.m.from, I.m.to, 'bad'], [I.best.slice(0, 2), I.best.slice(2, 4)]]);
+    } else {
+      const m = k > 0 ? P.moves[k - 1] : null;
+      b.setHighlights({ last: m ? [m.from, m.to] : null, check, ...(I?.ready && I.j ? { bad: m.to } : {}) });
+      const nb = this.rec.pv[k]?.[0];
+      b.setArrows(this.showArrow && nb && k < P.fens.length ? [[nb.slice(0, 2), nb.slice(2, 4)]] : []);
+    }
+    this.renderBar();
+    this.$('#an-comment').innerHTML = this.comment(k, I, alt);
+  }
+
+  comment(k, I, alt) {
+    const P = this.P; const me = this.game.color;
+    if (k === 0) {
+      const v = this.rec.vals[0];
+      return `<p class="an-judge">Ausgangsstellung</p><p>Mit › oder der Pfeiltaste gehst du Zug für Zug durch die Partie. Grüner Pfeil: der beste Zug laut Engine in der gezeigten Stellung.</p>${v != null ? `<p class="an-eval">Bewertung ${fmtEval(v)} · ${evalWords(v)}</p>` : ''}`;
+    }
+    const name = esc(this.moveName(k));
+    if (!I.ready) return `<p class="an-judge">${name}</p><p class="empty">Wird noch ausgewertet …</p>`;
+    const mine = I.m.color === me;
+    const parts = [];
+    let head;
+    if (I.j) head = `<p class="an-judge j-${I.j}"><span class="glyph">${GLYPH[I.j]}</span> ${LABEL[I.j]}${mine ? '' : ' des Computers'}</p>`;
+    else if (I.isBest) head = '<p class="an-judge j-best">Bester Zug</p>';
+    else head = `<p class="an-judge">Guter Zug</p>`;
+    const nextIsMateAgainst = isMateV(pov(I.next, I.m.color)) && pov(I.next, I.m.color) < 0 && mateIn(I.next) > 0;
+    if (mateIn(I.next) === 0 && isMateV(I.next)) parts.push('Schachmatt.');
+    if (I.j) {
+      const bestName = I.best ? lineText(P.fens[k - 1], [I.best], 1) : '';
+      const prevMate = isMateV(pov(I.prev, I.m.color)) && pov(I.prev, I.m.color) > 0;
+      if (prevMate) parts.push(`Hier gab es ein Matt in ${mateIn(I.prev)}: ${esc(lineText(P.fens[k - 1], this.rec.pv[k - 1], 2 * mateIn(I.prev) - 1))}.`);
+      else if (bestName) parts.push(`Besser war ${esc(bestName)} (Bewertung ${fmtEval(I.prev)} statt ${fmtEval(I.next)}).`);
+      const reply = this.rec.pv[k];
+      if (reply?.length) {
+        const ml = materialLoss(P.fens[k], reply, I.m.color); const lost = ml.lost;
+        const line = esc(lineText(P.fens[k], reply, nextIsMateAgainst ? 2 * mateIn(I.next) - 1 : lost >= 1 ? ml.plies : 4));
+        if (nextIsMateAgainst) parts.push(`${mine ? 'Danach kann dich der Computer' : 'Danach konntest du'} in ${mateIn(I.next)} ${mateIn(I.next) === 1 ? 'Zug' : 'Zügen'} mattsetzen: ${line}.`);
+        else if (lost >= 1) parts.push(mine ? `Die beste Antwort ${line} kostet dich ${lossWords(lost)}.` : `Hier konntest du zuschlagen: ${line} gewinnt ${lossWords(lost)}.`);
+        else parts.push(mine ? `Die beste Antwort des Computers wäre ${line}.` : `Die beste Antwort darauf: ${line}.`);
+      }
+      if (mine && k >= 2) { const Ip = this.info(k - 1); if (Ip.ready && (Ip.j === 'fehler' || Ip.j === 'patzer')) parts.push(`Der Computer hatte zuvor ${Ip.j === 'patzer' ? 'gepatzt' : 'einen Fehler gemacht'} – diese Chance ist ungenutzt geblieben.`); }
+    } else if (I.isBest) {
+      parts.push(mine ? 'Genau den Zug hätte auch die Engine gespielt.' : '');
+    } else if (I.best) {
+      parts.push(`Die Engine bevorzugt ${esc(lineText(P.fens[k - 1], [I.best], 1))}; der Unterschied ist gering.`);
+    }
+    const altBtn = I.j && I.best ? `<button class="btn small" type="button" data-alt>${alt ? 'Zurück zur Stellung nach dem Zug' : 'Besseren Zug am Brett zeigen'}</button>` : '';
+    const altNote = alt ? '<p class="fine">Rot: gespielter Zug · Grün: besserer Zug</p>' : '';
+    const body = parts.filter(Boolean).join(' ');
+    return `${head}<p><strong>${name}</strong> <span class="who">${mine ? 'dein Zug' : 'Computer'}</span></p>${body ? `<p>${body}</p>` : ''}
+      <p class="an-eval">Bewertung danach ${fmtEval(I.next)} · ${evalWords(I.next)}</p>${altNote}${altBtn}`;
+  }
+}

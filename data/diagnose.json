@@ -1,0 +1,447 @@
+{
+ "areas": {
+  "K": {
+   "name": "Kontrollblick",
+   "lesson": "a-kontrollblick"
+  },
+  "T": {
+   "name": "Grundtaktik",
+   "lesson": "a-gabel"
+  },
+  "M": {
+   "name": "Mattbilder",
+   "lesson": "b-grundreihe"
+  },
+  "E": {
+   "name": "Eröffnungsgrundsätze",
+   "lesson": null
+  },
+  "B": {
+   "name": "Bauernendspiele",
+   "lesson": null
+  },
+  "S": {
+   "name": "Strategie-Grundlagen",
+   "lesson": "c-offene-linie"
+  }
+ },
+ "tasks": [
+  {
+   "area": "K",
+   "type": "mark",
+   "fen": "r2q1rk1/pbp1bppp/1pnp4/4p3/2B1P1n1/2NP1N1P/PPP2PP1/R1BQ1RK1 w - - 0 10",
+   "targets": [
+    "g4"
+   ],
+   "prompt": "Weiß am Zug. Eine schwarze Figur wird angegriffen und ist nicht gedeckt. Klicke sie an.",
+   "key": "K1"
+  },
+  {
+   "type": "line",
+   "fen": "r3r1k1/p4pb1/2pp2pp/1p1Pp3/1PP1P1nq/P1N1BQ2/5P2/RB2RK2 b - - 6 22",
+   "pre": {
+    "fen": "r3r1k1/p4pb1/2pp2pp/1p1Pp3/1PP1P1nq/P1N1BQ2/5P2/RB2R1K1 w - - 5 22",
+    "from": "g1",
+    "to": "f1"
+   },
+   "line": [
+    "g4h2",
+    "f1g2",
+    "h2f3"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "KMCUb",
+    "rating": 1110,
+    "themes": [
+     "fork"
+    ]
+   },
+   "area": "T",
+   "key": "T1"
+  },
+  {
+   "area": "B",
+   "type": "move",
+   "fen": "8/8/8/6k1/1P6/8/8/7K b - - 0 1",
+   "solutions": [
+    "g5f4",
+    "g5f5",
+    "g5f6"
+   ],
+   "prompt": "Schwarz am Zug. Finde einen Zug, mit dem der König den Bauern noch einholt.",
+   "explain": "Quadratregel: Kann der König in das Quadrat zwischen Bauer und Umwandlungsfeld treten, holt er den Bauern ein.",
+   "key": "B1"
+  },
+  {
+   "type": "line",
+   "fen": "rn1qr2k/pp2bR1p/2p2p1B/8/3P4/5P1P/PPP2P2/R2QKB2 b Q - 0 12",
+   "pre": {
+    "fen": "rn1qr2k/pp2bpRp/2p2p1B/8/3P4/5P1P/PPP2P2/R2QKB2 w Q - 1 12",
+    "from": "g7",
+    "to": "f7"
+   },
+   "line": [
+    "e7b4"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "HZeKS",
+    "rating": 800,
+    "themes": [
+     "doubleCheck",
+     "mateIn1"
+    ]
+   },
+   "area": "M",
+   "key": "M1"
+  },
+  {
+   "area": "E",
+   "type": "choice",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "prompt": "Weiß am Zug. Welcher Zug folgt den Eröffnungsgrundsätzen am besten?",
+   "options": [
+    "3. Lc4",
+    "3. h3",
+    "3. a4",
+    "3. Sg1"
+   ],
+   "answer": 0,
+   "explain": "3. Lc4 entwickelt eine Figur, nimmt f7 ins Visier und bereitet die kurze Rochade vor.",
+   "key": "E1"
+  },
+  {
+   "area": "K",
+   "type": "mark",
+   "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+   "targets": [
+    "c4"
+   ],
+   "prompt": "Weiß am Zug. Schwarz hat gerade 4… d5 gespielt. Welche weiße Figur ist jetzt angegriffen und ungedeckt?",
+   "key": "K2"
+  },
+  {
+   "type": "line",
+   "fen": "6k1/4rpp1/pQp4p/Pq1p4/8/2P4P/1P3PP1/R5K1 w - - 3 29",
+   "pre": {
+    "fen": "6k1/4rpp1/pQp4p/P2p4/8/2P4P/1P2qPP1/R5K1 b - - 2 28",
+    "from": "e2",
+    "to": "b5"
+   },
+   "line": [
+    "b6d8",
+    "g8h7",
+    "d8e7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "6lW1M",
+    "rating": 851,
+    "themes": [
+     "fork"
+    ]
+   },
+   "area": "T",
+   "key": "T2"
+  },
+  {
+   "area": "S",
+   "type": "mark",
+   "fen": "2rqr1k1/pb2bppp/1p2pn2/3n2B1/3P4/2NQ1N2/PP3PPP/2R1R1K1 w - - 0 15",
+   "targets": [
+    "d4"
+   ],
+   "prompt": "Klicke den isolierten Bauern an.",
+   "explain": "d4 ist isoliert: Auf der c- und der e-Linie steht kein weißer Bauer, der ihn decken könnte.",
+   "key": "S1"
+  },
+  {
+   "type": "line",
+   "fen": "3r2k1/1p3ppp/1B6/p7/P3b1q1/1B4Q1/1PPR1P1P/3R2K1 b - - 2 26",
+   "pre": {
+    "fen": "3r2k1/1p3ppp/1B1Q4/p7/P3b1q1/1B6/1PPR1P1P/3R2K1 w - - 1 26",
+    "from": "d6",
+    "to": "g3"
+   },
+   "line": [
+    "g4d1",
+    "d2d1",
+    "d8d1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "yBVkJ",
+    "rating": 997,
+    "themes": [
+     "mateIn2",
+     "xRayAttack"
+    ]
+   },
+   "area": "M",
+   "key": "M2"
+  },
+  {
+   "area": "E",
+   "type": "choice",
+   "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+   "prompt": "Was spricht vor allem gegen den frühen Damenzug 2. Dh5?",
+   "options": [
+    "Die Dame kann mit Tempogewinn angegriffen werden.",
+    "Der Zug ist regelwidrig.",
+    "Weiß verliert sofort Material.",
+    "Weiß kann danach nicht mehr rochieren."
+   ],
+   "answer": 0,
+   "explain": "Schwarz deckt e5 mit … Sc6 und greift die Dame später etwa mit … Sf6 an. So entwickelt Schwarz seine Figuren mit Zeitgewinn.",
+   "key": "E2"
+  },
+  {
+   "area": "B",
+   "type": "move",
+   "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+   "solutions": [
+    "e8e7"
+   ],
+   "prompt": "Schwarz am Zug. Nur ein Zug hält remis. Welcher?",
+   "explain": "… Ke7 nimmt die Opposition: Die Könige stehen sich mit einem Feld Abstand gegenüber, und Weiß ist am Zug.",
+   "key": "B2"
+  },
+  {
+   "type": "line",
+   "fen": "2r2rk1/pp1nb1pp/6p1/3pP1P1/3P2p1/8/PP5N/RNB2R1K b - - 1 21",
+   "pre": {
+    "fen": "2r2rk1/pp1nb1pp/6p1/3pP1P1/3P2p1/5N2/PP6/RNB2R1K w - - 0 21",
+    "from": "f3",
+    "to": "h2"
+   },
+   "line": [
+    "f8f1",
+    "h2f1",
+    "c8c1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "ZQM21",
+    "rating": 1022,
+    "themes": [
+     "pin"
+    ]
+   },
+   "area": "T",
+   "key": "T3"
+  },
+  {
+   "area": "K",
+   "type": "move",
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/4p3/3PP2b/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+   "solutions": [
+    "f3h4",
+    "d4d5"
+   ],
+   "prompt": "Weiß am Zug. Eine schwarze Figur steht ungedeckt im Angriff. Gewinne Material.",
+   "key": "K3"
+  },
+  {
+   "type": "line",
+   "fen": "2r2k2/R6R/8/6P1/7P/2p5/PP3r2/2K5 b - - 0 29",
+   "pre": {
+    "fen": "2r2k2/R5Rp/8/6P1/7P/2p5/PP3r2/2K5 w - - 1 29",
+    "from": "g7",
+    "to": "h7"
+   },
+   "line": [
+    "c3b2",
+    "c1b1",
+    "c8c1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "SSkBy",
+    "rating": 1253,
+    "themes": [
+     "doubleCheck",
+     "mateIn2"
+    ]
+   },
+   "area": "M",
+   "key": "M3"
+  },
+  {
+   "area": "E",
+   "type": "choice",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "prompt": "Schwarz am Zug. Welcher Zug folgt den Eröffnungsgrundsätzen am besten?",
+   "options": [
+    "3… Lc5",
+    "3… a6",
+    "3… h6",
+    "3… Dh4"
+   ],
+   "answer": 0,
+   "explain": "3… Lc5 entwickelt eine Leichtfigur auf ein aktives Feld. 3… Dh4 würde die Dame verlieren: 4. Sxh4.",
+   "key": "E3"
+  },
+  {
+   "type": "line",
+   "fen": "3b4/5pp1/k3p2p/1pp1P3/4PP2/1PK3P1/6P1/4N3 b - - 6 39",
+   "pre": {
+    "fen": "3b4/5pp1/k3p2p/1pp1P3/4PP2/1PK2NP1/6P1/8 w - - 5 39",
+    "from": "f3",
+    "to": "e1"
+   },
+   "line": [
+    "d8a5",
+    "c3c2",
+    "a5e1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "5aaZY",
+    "rating": 1049,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "area": "T",
+   "key": "T4"
+  },
+  {
+   "area": "B",
+   "type": "move",
+   "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+   "solutions": [
+    "d5e5"
+   ],
+   "prompt": "Weiß am Zug. Nur ein Zug gewinnt. Welcher?",
+   "explain": "Ke5 nimmt die Opposition vor dem eigenen Bauern; so drängt der weiße König den schwarzen zur Seite.",
+   "key": "B3"
+  },
+  {
+   "area": "S",
+   "type": "mark",
+   "fen": "2r2rk1/1pq1bppp/p2p1n2/4p1B1/2P1P3/2N5/PP2QPPP/3R1RK1 w - - 0 16",
+   "targets": [
+    "d6"
+   ],
+   "prompt": "Klicke den rückständigen schwarzen Bauern an.",
+   "explain": "d6 ist rückständig: Seine Nachbarbauern stehen schon weiter vorn, und das Feld d5 vor ihm kontrollieren die weißen Bauern c4 und e4.",
+   "key": "S2"
+  },
+  {
+   "area": "K",
+   "type": "move",
+   "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+   "prompt": "Weiß am Zug. Schwarz hat 3… a6 gespielt. Finde einen Zug, der kein Material verliert.",
+   "key": "K4",
+   "solutions": [
+    "b5a4",
+    "b5c4",
+    "b5c6",
+    "b5e2",
+    "b5f1",
+    "b5d3"
+   ]
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/pbp2ppp/1p2p3/3nP3/3q4/P1NB4/1P3PPP/R2Q1RK1 w - - 1 14",
+   "pre": {
+    "fen": "r4rk1/pbp1nppp/1p2p3/4P3/3q4/P1NB4/1P3PPP/R2Q1RK1 b - - 0 13",
+    "from": "e7",
+    "to": "d5"
+   },
+   "line": [
+    "d3h7",
+    "g8h7",
+    "d1d4"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "UbR11",
+    "rating": 1084,
+    "themes": [
+     "discoveredAttack"
+    ]
+   },
+   "area": "T",
+   "key": "T5"
+  },
+  {
+   "type": "line",
+   "fen": "2rr2k1/1p3ppp/p1Nqpn2/8/1P3Q2/PB2P3/2R2PPP/2R3K1 b - - 0 23",
+   "pre": {
+    "fen": "2rr2k1/1p3ppp/p1bqpn2/4N3/1P3Q2/PB2P3/2R2PPP/2R3K1 w - - 8 23",
+    "from": "e5",
+    "to": "c6"
+   },
+   "line": [
+    "d6d1",
+    "c1d1",
+    "d8d1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "i2UVc",
+    "rating": 1099,
+    "themes": [
+     "backRankMate",
+     "mateIn2",
+     "sacrifice"
+    ]
+   },
+   "area": "M",
+   "key": "M4"
+  },
+  {
+   "area": "E",
+   "type": "choice",
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+   "prompt": "Was ist der Hauptzweck von 2. c4 im Damengambit?",
+   "options": [
+    "Weiß greift den Zentrumsbauern d5 an.",
+    "Weiß bereitet die kurze Rochade vor.",
+    "Weiß deckt den Bauern d4.",
+    "Weiß droht, sofort eine Figur zu gewinnen."
+   ],
+   "answer": 0,
+   "explain": "Weiß bietet den c-Bauern an, um Schwarz vom Zentrum abzulenken. Nimmt Schwarz auf c4, kann Weiß das Zentrum mit e4 besetzen.",
+   "key": "E4"
+  },
+  {
+   "area": "B",
+   "type": "move",
+   "fen": "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
+   "solutions": [
+    "b5b6"
+   ],
+   "prompt": "Weiß am Zug. Die Könige sind weit weg. Finde den Gewinnzug.",
+   "explain": "b6! ist der klassische Durchbruch: Nach jedem Schlagzug kommt ein weißer Bauer durch.",
+   "key": "B4"
+  },
+  {
+   "type": "line",
+   "fen": "r1b2r1k/pp2pp1p/2np1n2/q7/3N4/4B2P/PPPQBPP1/R4RK1 b - - 2 15",
+   "pre": {
+    "fen": "r1b2r1k/pp2pp1p/2np1n2/q7/3N4/4B2P/PPP1BPP1/R1Q2RK1 w - - 1 15",
+    "from": "c1",
+    "to": "d2"
+   },
+   "line": [
+    "a5d2",
+    "e3d2",
+    "c6d4"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "G47rR",
+    "rating": 1202,
+    "themes": [
+     "capturingDefender"
+    ]
+   },
+   "area": "T",
+   "key": "T6"
+  }
+ ]
+}

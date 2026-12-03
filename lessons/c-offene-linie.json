@@ -1,0 +1,166 @@
+{
+ "id": "c-offene-linie",
+ "block": "C",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Türme auf offene Linien",
+ "goals": [
+  "Offene und halboffene Linien erkennen",
+  "Türme dorthin bringen und die 7. Reihe anstreben"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Linie ist offen, wenn auf ihr kein Bauer steht – weder ein eigener noch ein gegnerischer.",
+    "Halboffen ist sie, wenn dort nur ein gegnerischer Bauer steht."
+   ],
+   "fen": "r4rk1/ppp1bppp/2n5/4p3/4P3/5N2/PPP1BPPP/R4RK1 w - - 0 14",
+   "arrows": [
+    [
+     "d1",
+     "d8"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Türme brauchen offene Linien: Nur dort wirken sie weit ins gegnerische Lager. Wer die offene Linie zuerst besetzt, gewinnt oft einen Vorteil."
+   ],
+   "fen": "r4rk1/ppp1bppp/2n5/4p3/4P3/5N2/PPP1BPPP/R4RK1 w - - 0 14",
+   "arrows": [
+    [
+     "a1",
+     "d1"
+    ],
+    [
+     "f1",
+     "d1"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Ein häufiges Ziel ist die 7. Reihe: Dort stehen gegnerische Bauern oft noch auf ihren Ausgangsfeldern, und der König wird eingeengt."
+   ],
+   "fen": "1r3rk1/pppR1pbp/2n3p1/4p3/4P3/5N2/PPP1BPPP/5RK1 b - - 1 18",
+   "arrows": [
+    [
+     "d7",
+     "c7"
+    ],
+    [
+     "d7",
+     "f7"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß hat die offene d-Linie besetzt.",
+  "fen": "1r3rk1/ppp2pbp/2n3p1/4p3/4P3/5N2/PPP1BPPP/3R1RK1 w - - 0 18",
+  "moves": [
+   {
+    "san": "Rd7",
+    "text": "Der Turm dringt auf die 7. Reihe ein und greift den Bauern c7 an.",
+    "arrows": [
+     [
+      "d7",
+      "c7"
+     ]
+    ]
+   },
+   {
+    "san": "Rbc8",
+    "text": "Schwarz muss c7 mit dem Turm decken – der Turm steht nun passiv."
+   },
+   {
+    "san": "Bc4",
+    "text": "Der Läufer nimmt f7 zusätzlich ins Visier. Schwarz ist an die Verteidigung gebunden.",
+    "arrows": [
+     [
+      "c4",
+      "f7"
+     ],
+     [
+      "d7",
+      "f7"
+     ]
+    ]
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "r4rk1/ppp1bppp/2n5/4p3/4P3/5N2/PPP1BPPP/R4RK1 w - - 0 14",
+   "rule": {
+    "kind": "openfile",
+    "file": "d"
+   },
+   "targets": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8"
+   ],
+   "any": true,
+   "prompt": "Welche Linie ist offen? Klicke ein beliebiges Feld dieser Linie an.",
+   "success": "Auf der d-Linie steht kein Bauer – sie ist offen."
+  },
+  {
+   "type": "move",
+   "fen": "r4rk1/ppp1bppp/2n5/4p3/4P3/5N2/PPP1BPPP/R4RK1 w - - 0 14",
+   "solutions": [
+    "a1d1",
+    "f1d1"
+   ],
+   "prompt": "Weiß am Zug. Bringe einen Turm auf die offene Linie.",
+   "success": "Der Turm steht jetzt auf der offenen d-Linie."
+  },
+  {
+   "type": "choice",
+   "fen": "1r3rk1/pppR1pbp/2n3p1/4p3/4P3/5N2/PPP1BPPP/5RK1 b - - 1 18",
+   "showArrows": [
+    [
+     "d7",
+     "c7"
+    ],
+    [
+     "d7",
+     "f7"
+    ]
+   ],
+   "prompt": "Warum ist der weiße Turm auf der 7. Reihe so stark?",
+   "options": [
+    "Er greift Bauern an, die noch auf ihren Ausgangsfeldern stehen, und engt den König ein.",
+    "Dort kann er nicht angegriffen werden.",
+    "Er schützt den eigenen König.",
+    "Er bereitet die Rochade vor."
+   ],
+   "answer": 0,
+   "explain": "Auf der 7. Reihe trifft der Turm die schwarzen Bauern von der Seite, wo sie sich gegenseitig nicht decken können."
+  },
+  {
+   "type": "choice",
+   "fen": "r4rk1/ppp1bppp/2n5/4p3/4P3/5N2/PPP1BPPP/R4RK1 w - - 0 14",
+   "prompt": "Was ist eine halboffene Linie?",
+   "options": [
+    "Eine Linie, auf der nur ein gegnerischer Bauer steht",
+    "Eine Linie ganz ohne Bauern",
+    "Eine Linie, auf der beide Türme stehen",
+    "Die Linie, auf der der König steht"
+   ],
+   "answer": 0,
+   "explain": "Halboffen heißt: kein eigener Bauer, aber ein gegnerischer. Ein Turm dort greift diesen Bauern an."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": 2,
+  "text": "Spiele eine Partie gegen Stufe 2 und bring mindestens einen Turm auf eine offene oder halboffene Linie."
+ }
+}

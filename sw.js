@@ -1,0 +1,97 @@
+// LensoSchach – Service Worker: hält alle Dateien für den Offline-Betrieb vor.
+// Version 63c2d4f38b97 (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
+const CACHE = 'lensoschach-63c2d4f38b97';
+const FILES = [
+ "./",
+ "analysis.js",
+ "app.css",
+ "app.js",
+ "backup.js",
+ "board.js",
+ "engine.js",
+ "evalbar.js",
+ "index.html",
+ "learn.js",
+ "levels.js",
+ "manifest.webmanifest",
+ "pwa.js",
+ "reward.js",
+ "tasks.js",
+ "data/diagnose.json",
+ "data/puzzles.json",
+ "engine/COPYING-GPL3.txt",
+ "engine/stockfish-19-asm.js",
+ "engine/stockfish-19-lite-single.js",
+ "engine/stockfish-19-lite-single.wasm",
+ "fonts/LICENSE-inter-tight.txt",
+ "fonts/LICENSE-inter.txt",
+ "fonts/LICENSE-source-sans-3.txt",
+ "fonts/LICENSE-spectral.txt",
+ "fonts/fonts.css",
+ "fonts/inter-latin-400-normal.woff2",
+ "fonts/inter-latin-500-normal.woff2",
+ "fonts/inter-latin-600-normal.woff2",
+ "fonts/inter-tight-latin-500-normal.woff2",
+ "fonts/inter-tight-latin-600-normal.woff2",
+ "fonts/inter-tight-latin-700-normal.woff2",
+ "fonts/source-sans-3-latin-400-normal.woff2",
+ "fonts/source-sans-3-latin-600-normal.woff2",
+ "fonts/spectral-latin-500-normal.woff2",
+ "fonts/spectral-latin-600-normal.woff2",
+ "icons/apple-touch-icon.png",
+ "icons/icon-192.png",
+ "icons/icon-512.png",
+ "icons/icon-maskable-512.png",
+ "lessons/a-gabel.json",
+ "lessons/a-kontrollblick.json",
+ "lessons/b-ablenkung.json",
+ "lessons/b-grundreihe.json",
+ "lessons/c-offene-linie.json",
+ "lessons/index.json",
+ "lib/LICENSE-chess.js.txt",
+ "lib/chess.js",
+ "pieces/bB.svg",
+ "pieces/bK.svg",
+ "pieces/bN.svg",
+ "pieces/bP.svg",
+ "pieces/bQ.svg",
+ "pieces/bR.svg",
+ "pieces/wB.svg",
+ "pieces/wK.svg",
+ "pieces/wN.svg",
+ "pieces/wP.svg",
+ "pieces/wQ.svg",
+ "pieces/wR.svg"
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('lensoschach-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('message', (e) => { if (e.data === 'skipWaiting') self.skipWaiting(); });
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      return await fetch(req);
+    } catch (err) {
+      if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+      throw err;
+    }
+  })());
+});

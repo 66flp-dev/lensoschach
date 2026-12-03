@@ -1,0 +1,57 @@
+[
+ {
+  "id": "a-kontrollblick",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "K",
+  "title": "Kontrollblick vor jedem Zug",
+  "goals": [
+   "Drohungen des Gegners erkennen",
+   "Hängende Figuren sehen – eigene und gegnerische"
+  ]
+ },
+ {
+  "id": "a-gabel",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Die Gabel",
+  "goals": [
+   "Gabeln mit Springer, Bauer und Dame erkennen",
+   "Gabeln mit Schach nutzen"
+  ]
+ },
+ {
+  "id": "b-grundreihe",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "M",
+  "title": "Grundreihenmatt",
+  "goals": [
+   "Grundreihenmatt erkennen und ausführen",
+   "Die eigene Grundreihe absichern"
+  ]
+ },
+ {
+  "id": "b-ablenkung",
+  "block": "B",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Ablenkung",
+  "goals": [
+   "Verteidiger und ihre Aufgaben erkennen",
+   "Einen Verteidiger mit Schach, Schlagen oder Opfer weglocken"
+  ]
+ },
+ {
+  "id": "c-offene-linie",
+  "block": "C",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Türme auf offene Linien",
+  "goals": [
+   "Offene und halboffene Linien erkennen",
+   "Türme dorthin bringen und die 7. Reihe anstreben"
+  ]
+ }
+]

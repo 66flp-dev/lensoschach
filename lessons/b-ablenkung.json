@@ -1,0 +1,173 @@
+{
+ "id": "b-ablenkung",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Ablenkung",
+ "goals": [
+  "Verteidiger und ihre Aufgaben erkennen",
+  "Einen Verteidiger mit Schach, Schlagen oder Opfer weglocken"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Viele Figuren haben eine Aufgabe: Sie decken ein Feld oder eine andere Figur.",
+    "Bei der Ablenkung zwingst du einen Verteidiger, seinen Posten zu verlassen – meist mit einem Schach, einem Schlagzug oder einem Opfer."
+   ],
+   "fen": "r3k1r1/pp1q1pbp/2nppQp1/1N6/4P3/2N1P3/PPP3PP/R4RK1 w q - 4 14",
+   "arrows": [
+    [
+     "d7",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Frag dich bei jeder gegnerischen Figur: Was deckt sie? Und kann ich sie mit Tempo weglocken?",
+    "Im Bild deckt die schwarze Dame den Bauern f7 entlang der 7. Reihe."
+   ],
+   "fen": "r3k1r1/pp1q1pbp/2nppQp1/1N6/4P3/2N1P3/PPP3PP/R4RK1 w q - 4 14",
+   "arrows": [
+    [
+     "d7",
+     "f7"
+    ],
+    [
+     "b5",
+     "d6"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Die schwarze Dame d7 deckt den Bauern f7.",
+  "fen": "r3k1r1/pp1q1pbp/2nppQp1/1N6/4P3/2N1P3/PPP3PP/R4RK1 w q - 4 14",
+  "moves": [
+   {
+    "san": "Nxd6+",
+    "text": "Der Springer schlägt auf d6 und gibt Schach."
+   },
+   {
+    "san": "Qxd6",
+    "text": "Schwarz nimmt mit der Dame zurück – und die Dame verlässt die 7. Reihe, auf der sie f7 gedeckt hat."
+   },
+   {
+    "san": "Qxf7+",
+    "text": "Jetzt fällt f7 mit Schach. Der König darf nicht schlagen, weil der Turm f1 die Dame deckt. Die Dame greift außerdem Turm g8 und Läufer g7 an.",
+    "arrows": [
+     [
+      "f7",
+      "g8"
+     ],
+     [
+      "f7",
+      "g7"
+     ]
+    ]
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "5r1k/2p5/1pP5/p2P2Np/2P5/P1n5/6PP/5RK1 b - - 1 28",
+   "pre": {
+    "fen": "5r1k/2p5/1pP5/p2P3p/2P5/P1n2N2/6PP/5RK1 w - - 0 28",
+    "from": "f3",
+    "to": "g5"
+   },
+   "line": [
+    "c3e2",
+    "g1h1",
+    "f8f1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "kZSBr",
+    "rating": 883,
+    "themes": [
+     "backRankMate",
+     "deflection",
+     "mateIn2"
+    ]
+   }
+  },
+  {
+   "type": "line",
+   "fen": "5k2/6pp/PR3p2/8/6PK/5r1P/8/8 b - - 0 40",
+   "pre": {
+    "fen": "5k2/6pp/1R3p2/P7/6PK/5r1P/8/8 w - - 1 40",
+    "from": "a5",
+    "to": "a6"
+   },
+   "line": [
+    "g7g5",
+    "h4h5",
+    "f3h3"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "mbsP3",
+    "rating": 933,
+    "themes": [
+     "deflection",
+     "mateIn2"
+    ]
+   }
+  },
+  {
+   "type": "line",
+   "fen": "8/PB6/2RB4/6pk/3n2np/6Pb/4PP1P/R5K1 b - - 0 36",
+   "pre": {
+    "fen": "8/1B6/P1RB4/6pk/3n2np/6Pb/4PP1P/R5K1 w - - 0 36",
+    "from": "a6",
+    "to": "a7"
+   },
+   "line": [
+    "d4e2",
+    "g1h1",
+    "g4f2"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "XgfR9",
+    "rating": 964,
+    "themes": [
+     "deflection",
+     "mateIn2"
+    ]
+   }
+  },
+  {
+   "type": "line",
+   "fen": "8/8/3K4/4r3/4k3/8/R7/8 w - - 6 58",
+   "pre": {
+    "fen": "8/8/3K4/4r3/5k2/8/R7/8 b - - 5 57",
+    "from": "f4",
+    "to": "e4"
+   },
+   "line": [
+    "a2e2",
+    "e4d3",
+    "e2e5"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "vSHSm",
+    "rating": 1100,
+    "themes": [
+     "deflection",
+     "skewer"
+    ]
+   }
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "5brk/1p6/p1nN2Qn/P1p4p/3p1p1q/3P1P2/1PPB3N/6RK w - - 1 33",
+  "goal": "mate",
+  "limit": 2,
+  "text": "Weiß am Zug: Lenke einen Verteidiger ab und setze in höchstens zwei Zügen matt."
+ }
+}

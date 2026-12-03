@@ -1,0 +1,196 @@
+{
+ "id": "a-kontrollblick",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "K",
+ "title": "Kontrollblick vor jedem Zug",
+ "goals": [
+  "Drohungen des Gegners erkennen",
+  "Hängende Figuren sehen – eigene und gegnerische"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Auf deinem Niveau entscheiden selten große Pläne eine Partie, sondern übersehene Figuren und Drohungen.",
+    "Der Kontrollblick dauert wenige Sekunden und verhindert viele dieser Fehler."
+   ],
+   "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "arrows": [
+    [
+     "g5",
+     "g2"
+    ],
+    [
+     "g5",
+     "e5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Stell dir vor jedem Zug drei Fragen:",
+    "1. Was will der Gegner mit seinem letzten Zug – was greift er an?",
+    "2. Hängt eine meiner Figuren, ist sie also angegriffen und nicht gedeckt?",
+    "3. Habe ich selbst ein Schach, ein Schlagen oder eine Drohung?"
+   ],
+   "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "arrows": [
+    [
+     "g5",
+     "g2"
+    ],
+    [
+     "g5",
+     "e5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Und wenn du deinen Zug gewählt hast, noch einmal: Was hängt danach? Lässt mein Zug eine Figur oder ein Feld ungedeckt?",
+    "Im Bild greift die schwarze Dame nach 4… Dg5 zugleich den Springer e5 und den Bauern g2 an. Wer jetzt nur an den eigenen Angriff denkt, läuft in eine Falle."
+   ],
+   "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "arrows": [
+    [
+     "g5",
+     "g2"
+    ],
+    [
+     "g5",
+     "e5"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Eine bekannte Eröffnungsfalle: Weiß vergisst den Kontrollblick.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": "Weiß eröffnet mit dem Königsbauern."
+   },
+   {
+    "san": "e5",
+    "text": "Schwarz antwortet symmetrisch."
+   },
+   {
+    "san": "Nf3",
+    "text": "Der Springer greift e5 an."
+   },
+   {
+    "san": "Nc6",
+    "text": "Schwarz deckt e5."
+   },
+   {
+    "san": "Bc4",
+    "text": "Der Läufer zielt auf f7."
+   },
+   {
+    "san": "Nd4",
+    "text": "Ein fragwürdiger Zug: Er gibt den Bauern e5 auf. Aber er stellt eine Falle."
+   },
+   {
+    "san": "Nxe5",
+    "text": "Weiß nimmt den Bauern – schon das ist ungenau. Besser war 4. Sxd4."
+   },
+   {
+    "san": "Qg5",
+    "text": "Die Dame greift den Springer e5 und den Bauern g2 an.",
+    "arrows": [
+     [
+      "g5",
+      "e5"
+     ],
+     [
+      "g5",
+      "g2"
+     ]
+    ]
+   },
+   {
+    "san": "Nxf7",
+    "text": "Weiß übersieht die Drohung gegen g2. Nötig war 5. 0-0 oder 5. Lxf7+."
+   },
+   {
+    "san": "Qxg2",
+    "text": "Die Dame schlägt g2 und greift den Turm h1 an.",
+    "arrows": [
+     [
+      "g2",
+      "h1"
+     ]
+    ]
+   },
+   {
+    "san": "Rf1",
+    "text": "Der Turm weicht aus."
+   },
+   {
+    "san": "Qxe4+",
+    "text": "Schach – die Dame schlägt dabei den Bauern e4."
+   },
+   {
+    "san": "Be2",
+    "text": "Weiß stellt den Läufer dazwischen."
+   },
+   {
+    "san": "Nf3#",
+    "text": "Matt: Der Läufer e2 kann den Springer nicht schlagen, weil er gefesselt ist, und alle Fluchtfelder des Königs sind von eigenen Figuren besetzt."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "r4rk1/pppnqppp/3p1n2/4p3/1bB1P1b1/P1NP1N2/1P2QPPP/R4RK1 w - - 0 10",
+   "targets": [
+    "b4"
+   ],
+   "prompt": "Weiß am Zug. Eine schwarze Figur wird angegriffen und ist nicht gedeckt. Klicke sie an.",
+   "success": "Der Läufer b4 wird vom Bauern a3 angegriffen und von keiner schwarzen Figur gedeckt."
+  },
+  {
+   "type": "move",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+   "solutions": [
+    "d7d5"
+   ],
+   "prompt": "Schwarz am Zug. Weiß hat 4. Sg5 gespielt. Was droht – und wie verteidigst du dich am besten?",
+   "hints": [
+    "Der Springer g5 und der Läufer c4 zielen beide auf f7.",
+    "Kannst du die Linie des Läufers sperren?"
+   ],
+   "success": "4… d5 sperrt die Diagonale des Läufers c4. Andere Verteidigungen kosten mehr Material."
+  },
+  {
+   "type": "move",
+   "fen": "r1bq1rk1/ppp1bppp/5n2/3pn3/3P4/2NB1N2/PPP1QPPP/R1B2RK1 w - - 0 9",
+   "solutions": [
+    "d4e5",
+    "f3e5",
+    "e2e5"
+   ],
+   "prompt": "Weiß am Zug. Schwarz hat eine Figur ungedeckt stehen lassen. Gewinne sie.",
+   "hints": [
+    "Welche schwarze Figur wird angegriffen?"
+   ],
+   "success": "Der Springer e5 war von keiner schwarzen Figur gedeckt."
+  },
+  {
+   "type": "mark",
+   "fen": "r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/2B1P3/2N2N2/PPPP1PPP/R1BQ1RK1 w kq - 0 6",
+   "targets": [
+    "c4"
+   ],
+   "prompt": "Weiß am Zug. Schwarz hat gerade … b5 gespielt. Welche deiner Figuren ist jetzt angegriffen und ungedeckt?",
+   "success": "Der Läufer c4 wird vom Bauern b5 angegriffen und ist nicht gedeckt. Er muss ziehen."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": 1,
+  "text": "Spiele eine Partie gegen Stufe 1. Mach vor jedem Zug den Kontrollblick: Was droht? Was hängt?"
+ }
+}

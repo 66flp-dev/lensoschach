@@ -1,0 +1,141 @@
+{
+ "id": "b-grundreihe",
+ "block": "B",
+ "stage": "aufbau",
+ "area": "M",
+ "title": "Grundreihenmatt",
+ "goals": [
+  "Grundreihenmatt erkennen und ausführen",
+  "Die eigene Grundreihe absichern"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Steht der König auf der Grundreihe hinter seinen unbewegten Bauern, kann ihn ein Turm oder eine Dame dort mattsetzen: Die eigenen Bauern versperren die Flucht."
+   ],
+   "fen": "3R2k1/p4ppp/q7/8/8/8/P4PPP/6K1 b - - 1 1"
+  },
+  {
+   "text": [
+    "Vorbeugen ist einfach: Ein Luftloch – etwa h3 für Weiß oder … h6 für Schwarz – gibt dem König ein Fluchtfeld.",
+    "Im Bild kann der König nach h7 ausweichen."
+   ],
+   "fen": "3R2k1/p4pp1/q6p/8/8/8/P4PPP/6K1 b - - 0 1",
+   "arrows": [
+    [
+     "g8",
+     "h7"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Oft deckt eine Figur die Grundreihe. Dann wird sie mit einem Opfer abgelenkt oder abgetauscht – danach ist die Reihe ungeschützt."
+   ],
+   "fen": "4r1k1/pbpq1ppp/8/8/8/8/PP2QPPP/4R1K1 w - - 0 1",
+   "arrows": [
+    [
+     "d7",
+     "e8"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Die schwarze Dame d7 ist der einzige Verteidiger von e8.",
+  "fen": "4r1k1/pbpq1ppp/8/8/8/8/PP2QPPP/4R1K1 w - - 0 1",
+  "moves": [
+   {
+    "san": "Qxe8+",
+    "text": "Weiß schlägt den Turm mit Schach."
+   },
+   {
+    "san": "Qxe8",
+    "text": "Die Dame muss zurückschlagen – sie war der einzige Verteidiger der Grundreihe."
+   },
+   {
+    "san": "Rxe8#",
+    "text": "Der Turm setzt auf e8 matt. Die Bauern f7, g7 und h7 versperren dem König die Flucht."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "6k1/p4ppp/q7/8/8/8/P4PPP/3R2K1 w - - 0 1",
+   "solutions": [
+    "d1d8"
+   ],
+   "prompt": "Weiß am Zug. Setze matt.",
+   "hints": [
+    "Der schwarze König kann die Grundreihe nicht verlassen."
+   ],
+   "success": "Td8 ist matt."
+  },
+  {
+   "type": "line",
+   "fen": "2r1r1k1/pb3ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1",
+   "line": [
+    "e2e8",
+    "c8e8",
+    "e1e8"
+   ],
+   "prompt": "Weiß am Zug. Matt in zwei Zügen.",
+   "hints": [
+    "Zwei weiße Türme gegen einen Verteidiger der Grundreihe."
+   ],
+   "success": "Nach dem Tausch auf e8 setzt der zweite Turm matt."
+  },
+  {
+   "type": "move",
+   "fen": "6k1/p4ppp/8/8/8/8/Pq3PPP/3R2K1 b - - 0 1",
+   "prompt": "Schwarz am Zug. Weiß droht Td8 matt. Verhindere es. Mehrere Züge sind richtig.",
+   "hints": [
+    "Der König braucht ein Fluchtfeld – oder die Grundreihe braucht einen Verteidiger."
+   ],
+   "success": "Ein Luftloch, ein Königszug oder eine Deckung der Grundreihe verhindert das Matt.",
+   "solutions": [
+    "h7h6",
+    "g7g6",
+    "g8f8",
+    "b2f6",
+    "g7g5",
+    "b2b6",
+    "h7h5",
+    "b2b8",
+    "f7f6",
+    "f7f5"
+   ]
+  },
+  {
+   "type": "line",
+   "fen": "6k1/5ppp/p3p3/1p6/4rQ1P/3q4/PP4P1/K6R w - - 0 25",
+   "pre": {
+    "fen": "6k1/5ppp/p3p3/1p6/2r1PQ1P/3q4/PP4P1/K6R b - - 2 24",
+    "from": "c4",
+    "to": "e4"
+   },
+   "line": [
+    "f4b8",
+    "d3d8",
+    "b8d8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "GCRVq",
+    "rating": 945,
+    "themes": [
+     "backRankMate",
+     "mateIn2"
+    ]
+   }
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "2r3k1/pp3ppp/q7/8/8/8/PP1Q1PPP/3R2K1 w - - 0 1",
+  "goal": "mate",
+  "limit": 2,
+  "text": "Weiß am Zug: Setze den Computer in höchstens zwei Zügen matt."
+ }
+}

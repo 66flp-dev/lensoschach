@@ -1,0 +1,182 @@
+{
+ "id": "a-gabel",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Die Gabel",
+ "goals": [
+  "Gabeln mit Springer, Bauer und Dame erkennen",
+  "Gabeln mit Schach nutzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Gabel greift mit einer Figur zwei gegnerische Figuren zugleich an. Der Gegner kann meist nur eine davon retten.",
+    "Besonders gefährlich ist der Springer: Sein Angriff lässt sich nicht durch eine dazwischengestellte Figur abwehren."
+   ],
+   "fen": "3q4/pp4kp/4N1p1/8/8/8/PP4PP/6K1 b - - 1 1",
+   "arrows": [
+    [
+     "e6",
+     "g7"
+    ],
+    [
+     "e6",
+     "d8"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Gibt die Gabel zugleich Schach, muss der Gegner zuerst seinen König in Sicherheit bringen. Die zweite Figur ist dann meist verloren.",
+    "Auch Bauern, Läufer, Türme und die Dame können Gabeln bilden. Im Bild greift der Bauer d5 beide Springer an."
+   ],
+   "fen": "4k3/pp3ppp/2n1n3/3P4/8/8/PP3PPP/4K2R b K - 0 1",
+   "arrows": [
+    [
+     "d5",
+     "c6"
+    ],
+    [
+     "d5",
+     "e6"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Springer auf d4 steht bereit.",
+  "fen": "3q4/pp4kp/6p1/8/3N4/8/PP4PP/6K1 w - - 0 1",
+  "moves": [
+   {
+    "san": "Ne6+",
+    "text": "Der Springer zieht mit Schach nach e6 und greift zugleich die Dame auf d8 an.",
+    "arrows": [
+     [
+      "e6",
+      "g7"
+     ],
+     [
+      "e6",
+      "d8"
+     ]
+    ]
+   },
+   {
+    "san": "Kf7",
+    "text": "Schwarz muss zuerst das Schach abwehren. Der König greift den Springer zwar an, kommt aber zu spät."
+   },
+   {
+    "san": "Nxd8+",
+    "text": "Weiß schlägt die Dame, wieder mit Schach, und steht klar auf Gewinn."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "4k3/pp3ppp/2n1n3/8/3P4/8/PP3PPP/4K2R w K - 0 1",
+   "solutions": [
+    "d4d5"
+   ],
+   "prompt": "Weiß am Zug. Beide schwarzen Springer greifen deinen Bauern d4 an. Finde den stärksten Zug.",
+   "hints": [
+    "Auch ein Bauer kann zwei Figuren zugleich angreifen.",
+    "Zieh den Bauern so, dass er beide Springer bedroht."
+   ],
+   "success": "d5 greift beide Springer an. Schwarz kann nur einen retten.",
+   "arrows": [
+    [
+     "d5",
+     "c6"
+    ],
+    [
+     "d5",
+     "e6"
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "fen": "1k1r4/pPp5/8/N3PPr1/3pQ3/1P6/2P1K3/q7 w - - 0 40",
+   "pre": {
+    "fen": "1k1r4/pPp5/8/N3PPr1/3pQ3/1Pq5/2P1K3/R7 b - - 5 39",
+    "from": "c3",
+    "to": "a1"
+   },
+   "line": [
+    "a5c6",
+    "b8b7",
+    "c6d8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "JsKnF",
+    "rating": 900,
+    "themes": [
+     "doubleCheck",
+     "fork"
+    ]
+   },
+   "hints": [
+    "Ein Springerzug mit Schach."
+   ]
+  },
+  {
+   "type": "move",
+   "fen": "r3k3/pp3ppp/4q3/3N4/8/8/PP3PPP/6K1 w - - 0 1",
+   "solutions": [
+    "d5c7"
+   ],
+   "prompt": "Weiß am Zug. Ein Springerzug greift gleich drei schwarze Figuren an. Finde ihn.",
+   "hints": [
+    "Schau, welche Felder der Springer erreicht."
+   ],
+   "success": "Sc7+ greift König, Dame und Turm an – eine Familiengabel.",
+   "arrows": [
+    [
+     "c7",
+     "e8"
+    ],
+    [
+     "c7",
+     "e6"
+    ],
+    [
+     "c7",
+     "a8"
+    ]
+   ]
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/pp2qppp/6b1/2p5/3n1BP1/3P3P/PPP2PB1/R2Q1RK1 b - - 2 15",
+   "pre": {
+    "fen": "r4rk1/pp2qppp/6b1/2p5/3n2P1/3P3P/PPP2PB1/R1BQ1RK1 w - - 1 15",
+    "from": "c1",
+    "to": "f4"
+   },
+   "line": [
+    "d4e2",
+    "g1h2",
+    "e2f4"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "nXyPN",
+    "rating": 1152,
+    "themes": [
+     "fork"
+    ]
+   }
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "3q4/pp4kp/6p1/8/3N4/8/PP4PP/6K1 w - - 0 1",
+  "goal": "gain",
+  "target": 5,
+  "limit": 2,
+  "text": "Spiele die Stellung gegen den Computer und gewinne in höchstens zwei Zügen mindestens fünf Bauerneinheiten Material."
+ }
+}

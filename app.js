@@ -1,0 +1,518 @@
+// LensoSchach – Hauptprogramm (Meilensteine 1 und 2)
+import { Chess } from './lib/chess.js';
+import { Board, germanSan } from './board.js';
+import { EngineController } from './engine.js';
+import { LEVELS, levelById } from './levels.js';
+import { Learn } from './learn.js';
+import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
+import { EvalBar } from './evalbar.js';
+import { setupBackup } from './backup.js';
+import { Rewards, BADGES, DAILY_GOAL, celebrate } from './reward.js';
+import { THEME_DE } from './tasks.js';
+
+{
+  // ---------- Speicher (nur Komfort, Abschnitt 7: dauerhaft ab M5) ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* ohne Speicher weiter */ } },
+  };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const START = new Chess().fen();
+  let currentView = 'spielen';
+
+  // ---------- Einstellungen ----------
+  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true }, store.get('lenso.settings', {}));
+  const boards = [];
+  function applySettings() {
+    document.documentElement.dataset.design = settings.design;
+    for (const b of boards) {
+      b.setOption('showLegal', settings.showLegal);
+      b.setOption('animate', settings.animate);
+      b.setOption('coords', settings.coords);
+    }
+    store.set('lenso.settings', settings);
+  }
+  const newBoard = (el, opts) => {
+    const b = new Board(el, Object.assign({ showLegal: settings.showLegal, coords: settings.coords, animate: settings.animate }, opts));
+    boards.push(b);
+    return b;
+  };
+  document.documentElement.dataset.design = settings.design;
+
+  // ---------- Engine ----------
+  const engine = new EngineController((s) => {
+    const el = $('#engine-status');
+    el.dataset.kind = s.kind;
+    el.lastElementChild.textContent = s.kind === 'loading' ? s.label : 'Engine: ' + s.label;
+  });
+  // Eigene Engine für Übungen, damit eine laufende Partie nicht unterbrochen wird; startet erst bei Bedarf
+  let trainEngine = null;
+  const getTrainEngine = () => (trainEngine ||= new EngineController(() => {}));
+  // Und eine für die Nachanalyse
+  let anEngine = null;
+  const getAnEngine = () => (anEngine ||= new EngineController(() => {}));
+  // Und eine für die Bewertungsleiste in der Partie
+  let evalEngine = null;
+  const getEvalEngine = () => (evalEngine ||= new EngineController(() => {}));
+
+  // ---------- Motivation und Rückmeldung (Abschnitt 5.6) ----------
+  const toast = (title, text) => {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--gold)"/><path d="M12 5.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L12 15.3l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#fff"/></svg><div><b>${esc(title)}</b><span>${esc(text)}</span></div>`;
+    $('#toasts').appendChild(el);
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450); }, 4200);
+  };
+  const rewards = new Rewards(store, {
+    onChange: () => renderDaily(true),
+    onBadge: (b) => toast('Abzeichen: ' + b.name, b.text),
+  });
+  let lastDaily = null;
+  function renderDaily(bump) {
+    const n = rewards.todaySolved(); const days = rewards.dayStreak();
+    const C = 2 * Math.PI * 8; const k = Math.min(1, n / DAILY_GOAL);
+    const el = $('#daily');
+    el.classList.toggle('done', n >= DAILY_GOAL);
+    el.innerHTML = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle class="ring-bg" cx="10" cy="10" r="8" fill="none" stroke-width="3"/><circle class="ring" cx="10" cy="10" r="8" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - k)}" transform="rotate(-90 10 10)"/></svg>` +
+      `<span>${Math.min(n, DAILY_GOAL)}/${DAILY_GOAL} heute</span>${days > 1 ? `<span class="streak">· ${days} Tage in Folge</span>` : ''}`;
+    el.setAttribute('aria-label', `Tagesziel: ${n} von ${DAILY_GOAL} Aufgaben gelöst${days > 1 ? `, ${days} Tage in Folge` : ''}. Zum Fortschritt.`);
+    const key = `${n}|${days}`;
+    if (bump && lastDaily !== null && key !== lastDaily) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    lastDaily = key;
+    if (currentView === 'fortschritt') renderProgress();
+  }
+
+  // ---------- Partie gegen den Computer ----------
+  let G = null;
+  const playBoard = newBoard($('#play-board'), {
+    legalMoves: (sq) => G.chess.moves({ square: sq, verbose: true }).map((m) => ({ to: m.to, promotion: m.promotion })),
+    canPick: (sq, code) => playersTurn() && code[0] === G.color,
+    onMove: (from, to, promotion) => {
+      try { G.chess.move({ from, to, promotion }); } catch (_) { return false; }
+      afterMove();
+      maybeEngineMove();
+      return true;
+    },
+  });
+
+  // ---------- Bewertungsleiste (Abschnitt 9) ----------
+  const EVAL_DEPTH = 18;
+  const playBar = new EvalBar($('#play-evalbar'));
+  const evalCache = new Map();
+  let evalReq = 0; let evalFen = null; let lastEval = null;
+  function showEval(v, depth, pending = false) {
+    lastEval = { v, depth, pending };
+    playBar.set(v, { orientation: playBoard.opts.orientation, pending });
+    const el = $('#play-eval');
+    if (v === null) { el.textContent = depth === 'none' ? 'Bewertung nicht verfügbar (Stockfish nicht geladen).' : 'Bewertung wird berechnet …'; return; }
+    el.innerHTML = `Bewertung <b>${fmtEval(v)}</b> · ${esc(evalWords(v))}${typeof depth === 'number' ? ` · Tiefe ${depth}` : ''}`;
+  }
+  async function updateEval(fen, chessAtFen) {
+    const on = settings.showEval;
+    $('#play-boardrow').classList.toggle('no-eval', !on);
+    $('#play-eval').hidden = !on;
+    $('#eval-switch').setAttribute('aria-checked', String(on));
+    if (!on) { evalReq++; evalFen = null; if (evalEngine) evalEngine.stop(); return; }
+    if (fen === evalFen) { if (lastEval) showEval(lastEval.v, lastEval.depth, lastEval.pending); return; }
+    evalFen = fen;
+    const req = ++evalReq;
+    const term = terminalValue(chessAtFen || new Chess(fen));
+    if (term !== null) { if (evalEngine) evalEngine.stop(); showEval(term, 'Ende'); return; }
+    const cached = evalCache.get(fen);
+    if (cached) { showEval(cached.v, cached.depth); return; }
+    showEval(lastEval ? lastEval.v : null, lastEval?.depth, true);
+    const turn = fen.split(' ')[1];
+    const res = await getEvalEngine().analyse(fen, {
+      depth: EVAL_DEPTH, movetime: 2000,
+      onUpdate: (r) => { if (req === evalReq && r.depth >= 10) showEval(whiteValue(r, turn), r.depth, true); },
+    });
+    if (req !== evalReq) return;
+    if (!res) { if (!getEvalEngine().worker) showEval(null, 'none'); return; }
+    const v = whiteValue(res, turn);
+    evalCache.set(fen, { v, depth: res.depth });
+    if (evalCache.size > 400) evalCache.delete(evalCache.keys().next().value);
+    showEval(v, res.depth);
+  }
+
+  const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && G.chess.turn() === G.color;
+
+  function makeGame({ color = 'w', level = 1, fen = START, moves = [], result = null, reason = '', id } = {}) {
+    const chess = new Chess(fen);
+    for (const m of moves) { try { chess.move(m); } catch (_) { break; } }
+    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false };
+  }
+
+  function saveGame() {
+    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason });
+  }
+
+  async function newGame({ color = 'w', level = 1, fen = START } = {}) {
+    const c = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
+    if (G) { G.token++; G.thinking = false; }
+    G = makeGame({ color: c, level, fen });
+    engine.newGame();
+    playBoard.setArrows([]);
+    playBoard.setOrientation(c);
+    saveGame();
+    renderGame(false);
+    maybeEngineMove();
+  }
+
+  function afterMove() {
+    G.viewPly = null;
+    checkEnd();
+    saveGame();
+    renderGame(true);
+  }
+
+  function checkEnd() {
+    if (G.result) return;
+    const c = G.chess;
+    if (c.isCheckmate()) { G.result = c.turn() === 'w' ? '0-1' : '1-0'; G.reason = 'Schachmatt'; }
+    else if (c.isStalemate()) { G.result = '½-½'; G.reason = 'Patt'; }
+    else if (c.isInsufficientMaterial()) { G.result = '½-½'; G.reason = 'Ungenügendes Material'; }
+    else if (c.isThreefoldRepetition()) { G.result = '½-½'; G.reason = 'Dreifache Stellungswiederholung'; }
+    else if (c.isDrawByFiftyMoves()) { G.result = '½-½'; G.reason = '50-Züge-Regel'; }
+    if (G.result) recordResult();
+  }
+
+  function outcome() {
+    if (!G.result) return null;
+    if (G.result === '½-½') return 'remis';
+    return (G.result === '1-0') === (G.color === 'w') ? 'sieg' : 'niederlage';
+  }
+
+  function recordResult() {
+    const games = store.get('lenso.games', []).filter((g) => g.id !== G.id);
+    games.unshift({ ...gameRecord(), date: Date.now() });
+    store.set('lenso.games', games.slice(0, 50));
+    const o = outcome();
+    if (o === 'sieg') {
+      G.points = rewards.game(G.level, o, G.id);
+      celebrate($('#play-board').parentElement, { big: true, enabled: settings.effects });
+    }
+  }
+  // Beendete Partie als Datensatz (auch für die Nachanalyse)
+  function gameRecord() {
+    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome() };
+  }
+  function unrecord() { store.set('lenso.games', store.get('lenso.games', []).filter((g) => g.id !== G.id)); }
+
+  async function maybeEngineMove() {
+    if (G.result || G.chess.turn() === G.color) return;
+    const game = G; const token = ++game.token;
+    game.thinking = true;
+    renderGame(false);
+    const level = levelById(game.level);
+    const fen = game.chess.fen();
+    const t0 = performance.now();
+    let uci = null;
+    try { uci = await engine.bestMove(fen, level); } catch (err) { console.error(err); }
+    const wait = level.minTime - (performance.now() - t0);
+    if (wait > 0) await sleep(wait);
+    if (game !== G || token !== game.token || game.chess.fen() !== fen) return;
+    game.thinking = false;
+    let moved = false;
+    if (uci) { try { game.chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); moved = true; } catch (_) { /* unten */ } }
+    if (!moved) {
+      const legal = game.chess.moves({ verbose: true });
+      if (legal.length) game.chess.move(legal[Math.floor(Math.random() * legal.length)]);
+    }
+    afterMove();
+  }
+
+  function takeBack() {
+    if (!G.chess.history().length && !G.result) return;
+    G.token++; G.thinking = false; engine.stop();
+    if (G.result) { unrecord(); }
+    if (G.reason === 'Aufgegeben') { G.result = null; G.reason = ''; saveGame(); renderGame(false); return; }
+    G.result = null; G.reason = '';
+    if (G.chess.history().length && G.chess.turn() === G.color) G.chess.undo();
+    if (G.chess.history().length && G.chess.turn() !== G.color) G.chess.undo();
+    G.viewPly = null;
+    saveGame();
+    renderGame(false);
+    maybeEngineMove();
+  }
+
+  function resign() {
+    if (G.result) return;
+    G.token++; G.thinking = false; engine.stop();
+    G.result = G.color === 'w' ? '0-1' : '1-0';
+    G.reason = 'Aufgegeben';
+    recordResult(); saveGame(); renderGame(false);
+  }
+
+  function goto(ply) {
+    const n = G.chess.history().length;
+    ply = Math.max(0, Math.min(n, ply));
+    G.viewPly = ply === n ? null : ply;
+    renderGame(true);
+  }
+
+  function kingInCheck(fen) {
+    const c = new Chess(fen);
+    if (!c.inCheck()) return null;
+    return c.findPiece({ type: 'k', color: c.turn() })[0] || null;
+  }
+
+  function statusText() {
+    if (G.viewPly !== null) return { t: `Ansicht nach ${G.viewPly} Halbzügen. Mit » zurück zur Partie.`, c: '' };
+    if (G.result) {
+      const o = outcome();
+      const map = {
+        Schachmatt: o === 'sieg' ? 'Schachmatt – du hast gewonnen.' : 'Schachmatt – der Computer hat gewonnen.',
+        Aufgegeben: 'Du hast aufgegeben.',
+        Patt: 'Patt – die Partie endet remis.',
+        'Ungenügendes Material': 'Remis – keine Seite kann mehr mattsetzen.',
+        'Dreifache Stellungswiederholung': 'Remis durch dreifache Stellungswiederholung.',
+        '50-Züge-Regel': 'Remis nach der 50-Züge-Regel.',
+      };
+      const bonus = o === 'sieg' && G.points ? ` +${G.points} Punkte.` : '';
+      return { t: (map[G.reason] || G.result) + bonus, c: o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : '' };
+    }
+    if (G.thinking) return { t: 'Der Computer denkt …', c: '' };
+    if (G.chess.turn() === G.color) return { t: G.chess.inCheck() ? 'Du bist am Zug – dein König steht im Schach.' : 'Du bist am Zug.', c: '' };
+    return { t: 'Der Computer ist am Zug.', c: '' };
+  }
+
+  function renderGame(animate) {
+    const hist = G.chess.history({ verbose: true });
+    const ply = G.viewPly === null ? hist.length : G.viewPly;
+    const fen = ply === 0 ? G.startFen : hist[ply - 1].after;
+    playBoard.setPosition(fen, { animate });
+    const last = ply > 0 ? [hist[ply - 1].from, hist[ply - 1].to] : null;
+    playBoard.setHighlights({ last, check: kingInCheck(fen) });
+    playBoard.setInteractive(playersTurn());
+    updateEval(fen, ply === hist.length ? G.chess : null);
+    const lv = levelById(G.level);
+    $('#who').textContent = `Du spielst ${G.color === 'w' ? 'Weiß' : 'Schwarz'} · Computer: Stufe ${lv.id} (${lv.name})`;
+    const st = statusText();
+    const sEl = $('#status');
+    sEl.textContent = st.t; sEl.className = 'status ' + st.c;
+    // Partieformular
+    const startBlack = new Chess(G.startFen).turn() === 'b';
+    const firstNo = Number(G.startFen.split(' ')[5]) || 1;
+    const rows = [];
+    let i = 0; let no = firstNo;
+    if (startBlack && hist.length) { rows.push([no, null, 0]); i = 1; no++; }
+    for (; i < hist.length; i += 2, no++) rows.push([no, i, i + 1 < hist.length ? i + 1 : null]);
+    const cell = (idx) => idx === null ? '<td></td>' :
+      `<td><button type="button" data-ply="${idx + 1}" class="${idx + 1 === ply && ply !== 0 ? 'cur' : ''}">${esc(germanSan(hist[idx].san))}</button></td>`;
+    let html = rows.map(([n, a, b]) => `<tr><td>${n}.</td>${a === null ? '<td>…</td>' : cell(a)}${cell(b)}</tr>`).join('');
+    if (G.result) html += `<tr class="res"><td colspan="3">${esc(G.result)}</td></tr>`;
+    $('#sheet').innerHTML = html;
+    $('#sheet-empty').hidden = hist.length > 0;
+    $('#sheet-empty').textContent = new Chess(G.startFen).turn() === 'w' ? 'Noch keine Züge. Weiß beginnt.' : 'Noch keine Züge. Schwarz beginnt.';
+    if (G.viewPly === null) { const w = $('#view-spielen .sheet-wrap'); w.scrollTop = w.scrollHeight; }
+    else $('#sheet .cur')?.scrollIntoView({ block: 'nearest' });
+    $('#btn-analyse').hidden = !G.result || !hist.length;
+    $('#btn-undo').disabled = !hist.length && !G.result;
+    $('#btn-resign').disabled = !!G.result || !hist.length;
+  }
+
+  // Bedienelemente der Partie
+  $('#sheet').addEventListener('click', (e) => { const b = e.target.closest('button[data-ply]'); if (b) goto(Number(b.dataset.ply)); });
+  document.querySelector('#view-spielen .navbtns').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-nav]'); if (!b) return;
+    const n = G.chess.history().length; const cur = G.viewPly === null ? n : G.viewPly;
+    goto({ first: 0, prev: cur - 1, next: cur + 1, last: n }[b.dataset.nav]);
+  });
+  $('#btn-undo').onclick = takeBack;
+  $('#btn-resign').onclick = resign;
+  $('#btn-flip').onclick = () => { playBoard.flip(); if (lastEval) showEval(lastEval.v, lastEval.depth, lastEval.pending); };
+  const toggleEval = () => { settings.showEval = !settings.showEval; applySettings(); renderGame(false); };
+  $('#eval-switch').onclick = toggleEval;
+  document.addEventListener('keydown', (e) => {
+    const typing = document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey;
+    if (!typing && (e.key === 'b' || e.key === 'B')) {
+      if (currentView === 'spielen') { toggleEval(); e.preventDefault(); return; }
+      if (currentView === 'analyse' && analysis.P) { analysis.setBar(!analysis.showBar); e.preventDefault(); return; }
+    }
+    if (currentView === 'analyse' && analysis.P && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
+      if (e.key === 'ArrowLeft') { analysis.go(analysis.ply - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { analysis.go(analysis.ply + 1); e.preventDefault(); }
+      return;
+    }
+    if (currentView !== 'spielen' || document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const n = G.chess.history().length; const cur = G.viewPly === null ? n : G.viewPly;
+    if (e.key === 'ArrowLeft') { goto(cur - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { goto(cur + 1); e.preventDefault(); }
+  });
+
+  // Dialog „Neue Partie“
+  const dlgNew = $('#dlg-new');
+  $('#level-options').insertAdjacentHTML('beforeend', LEVELS.map((l) =>
+    `<label class="opt"><input type="radio" name="level" value="${l.id}"><span>Stufe ${l.id}: ${esc(l.name)}<small>${esc(l.note)}</small></span></label>`).join(''));
+  $('#btn-new').onclick = () => {
+    const f = $('#form-new');
+    f.level.value = String(G.level);
+    f.color.value = G.color;
+    dlgNew.showModal();
+  };
+  $('#form-new').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    dlgNew.close();
+    newGame({ color: f.color.value, level: f.level.value });
+  });
+
+  // ---------- Lernen und Üben (Abschnitt 5) ----------
+  const learn = new Learn({
+    store, newBoard, rewards, settings,
+    getEngine: getTrainEngine,
+    startGame: ({ color, level, fen }) => { newGame({ color, level, fen }); location.hash = 'spielen'; },
+  });
+  learn.load();
+
+  // ---------- Nachanalyse (Abschnitt 6.3) ----------
+  const analysis = new Analysis({ store, newBoard, getEngine: getAnEngine });
+  function openAnalysis(game, from) {
+    analysis.from = from;
+    analysis.open(game);
+    location.hash = 'analyse';
+    window.scrollTo(0, 0);
+  }
+  $('#btn-analyse').onclick = () => openAnalysis(gameRecord(), 'spielen');
+  $('#an-back').onclick = () => { location.hash = analysis.from || 'spielen'; };
+
+  // ---------- Fortschritt ----------
+  function renderProgress() {
+    // Rang und Punkte
+    const st = rewards.s; const rk = rewards.rank();
+    const span = rk.next ? rk.next.min - rk.min : 1; const into = rk.next ? st.points - rk.min : 1;
+    $('#rank-card').innerHTML = `<img src="pieces/w${rk.piece}.svg" alt="">
+      <div class="rank-text"><p class="kicker">Dein Rang</p><p class="rank-name">${esc(rk.name)}</p>
+      <div class="bar" aria-hidden="true"><span style="width:${Math.round((into / span) * 100)}%"></span></div>
+      <p class="bar-note">${st.points} Punkte${rk.next ? ` · noch ${rk.next.min - st.points} bis ${esc(rk.next.name)}` : ' · höchster Rang erreicht'}</p></div>`;
+    $('#reward-tiles').innerHTML = [[`Heute gelöst · Ziel ${DAILY_GOAL}`, rewards.todaySolved()], ['Tage in Folge', rewards.dayStreak()], ['Beste Serie', st.best], ['Aufgaben gelöst', st.solved]]
+      .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
+    $('#badges').innerHTML = BADGES.map((b) => {
+      const got = st.badges[b.id];
+      return `<div class="badge ${got ? '' : 'off'}"><span class="medal" aria-hidden="true">${got ? '★' : '?'}</span><div><b>${esc(b.name)}</b><span>${esc(b.text)}${got ? ' · ' + new Date(got).toLocaleDateString('de-DE') : ''}</span></div></div>`;
+    }).join('');
+    // Lektionen
+    const pr = learn.progress; const idx = learn.index || [];
+    const done = idx.filter((x) => pr.lessons[x.id]);
+    $('#lesson-table').innerHTML = done.length ? '<thead><tr><th>Lektion</th><th>Block</th><th>Sterne</th><th>Erster Versuch</th><th>Zuletzt</th></tr></thead><tbody>' +
+      done.map((x) => { const p = pr.lessons[x.id]; return `<tr><td>${esc(x.title)}</td><td>${x.block}</td><td>${p.passed ? '★'.repeat(p.stars) + '☆'.repeat(3 - p.stars) : 'noch offen'}</td><td>${esc(p.score)}</td><td>${new Date(p.date).toLocaleDateString('de-DE')}</td></tr>`; }).join('') + '</tbody>' : '';
+    $('#lesson-empty').hidden = done.length > 0;
+    $('#lesson-empty').textContent = `Noch keine Lektion abgeschlossen. ${idx.length} Beispiellektionen stehen bereit.`;
+    // Diagnose
+    const d = pr.diagnosis;
+    $('#diag-summary').innerHTML = d && learn.diag ? `<p class="bar-note">Stand ${new Date(d.date).toLocaleDateString('de-DE')}</p><div class="bars">` +
+      Object.entries(learn.diag.areas).map(([a, info]) => { const r = d.areas[a] || { correct: 0, total: 0 }; const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0;
+        return `<div class="bar-row"><div class="bar-label"><strong>${esc(info.name)}</strong><span>${r.correct} von ${r.total}</span></div><div class="bar"><span style="width:${pct}%" class="${pct < 75 ? 'weak' : ''}"></span></div></div>`; }).join('') + '</div>'
+      : '<p class="empty">Noch kein Diagnosetest. <button class="linklike" type="button" data-diag-start>Jetzt starten</button></p>';
+    // Taktik nach Motiv
+    const ts = pr.train.stats || {}; const keys = Object.keys(ts).sort((a, b) => ts[b].n - ts[a].n);
+    $('#theme-table').innerHTML = keys.length ? '<thead><tr><th>Motiv</th><th class="num">Aufgaben</th><th class="num">Erster Versuch</th><th class="num">Quote</th></tr></thead><tbody>' +
+      keys.map((k) => `<tr><td>${esc(THEME_DE[k] || k)}</td><td class="num">${ts[k].n}</td><td class="num">${ts[k].ok}</td><td class="num">${Math.round((ts[k].ok / ts[k].n) * 100)} %</td></tr>`).join('') + '</tbody>' : '';
+    $('#theme-empty').hidden = keys.length > 0;
+    // Partien
+    const games = store.get('lenso.games', []);
+    const count = (o, arr = games) => arr.filter((g) => g.outcome === o).length;
+    $('#tiles').innerHTML = [['Partien', games.length], ['Siege', count('sieg')], ['Remis', count('remis')], ['Niederlagen', count('niederlage')]]
+      .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
+    $('#by-level').innerHTML = '<thead><tr><th>Stufe</th><th class="num">Partien</th><th class="num">Siege</th><th class="num">Remis</th><th class="num">Niederlagen</th></tr></thead><tbody>' +
+      LEVELS.map((l) => { const a = games.filter((g) => g.level === l.id); return `<tr><td>${l.id} · ${esc(l.name)}</td><td class="num">${a.length}</td><td class="num">${count('sieg', a)}</td><td class="num">${count('remis', a)}</td><td class="num">${count('niederlage', a)}</td></tr>`; }).join('') + '</tbody>';
+    const label = { sieg: 'Sieg', remis: 'Remis', niederlage: 'Niederlage' };
+    const nMoves = (g) => (Array.isArray(g.moves) ? Math.ceil(g.moves.length / 2) : g.moves);
+    $('#recent').innerHTML = games.length ? '<thead><tr><th>Datum</th><th>Farbe</th><th>Stufe</th><th>Ergebnis</th><th>Grund</th><th class="num">Züge</th><th>Auswertung</th></tr></thead><tbody>' +
+      games.slice(0, 15).map((g) => `<tr><td data-l="Datum">${new Date(g.date).toLocaleDateString('de-DE')}</td><td data-l="Farbe">${g.color === 'w' ? 'Weiß' : 'Schwarz'}</td><td data-l="Stufe">${g.level}</td><td data-l="Ergebnis">${label[g.outcome]} (${esc(g.result)})</td><td data-l="Grund">${esc(g.reason)}</td><td class="num" data-l="Züge">${nMoves(g)}</td><td data-l="Auswertung">${Array.isArray(g.moves) && g.moves.length ? `<button class="btn small" type="button" data-analyse="${g.id}">Auswerten</button>` : '–'}</td></tr>`).join('') + '</tbody>' : '';
+    $('#recent-empty').hidden = games.length > 0;
+  }
+  $('#view-fortschritt').addEventListener('click', (e) => {
+    if (e.target.closest('[data-diag-start]')) { location.hash = 'lernen'; learn.startDiagnosis(); }
+    const a = e.target.closest('[data-analyse]');
+    if (a) { const g = store.get('lenso.games', []).find((x) => String(x.id) === a.dataset.analyse); if (g) openAnalysis(g, 'fortschritt'); }
+  });
+
+  // ---------- Navigation über den Hash ----------
+  const VIEWS = ['lernen', 'ueben', 'spielen', 'fortschritt', 'analyse'];
+  function route() {
+    const h = location.hash.slice(1);
+    currentView = VIEWS.includes(h) ? h : 'spielen';
+    if (currentView === 'analyse' && !analysis.P) {
+      const g = store.get('lenso.analysis.open', null);
+      if (g) analysis.open(g); else { location.hash = 'spielen'; return; }
+    }
+    document.querySelectorAll('main > .view').forEach((s) => { s.hidden = s.dataset.view !== currentView; });
+    document.querySelectorAll('.nav a').forEach((a) => { if (a.dataset.view === currentView) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (currentView === 'fortschritt') renderProgress();
+    if (currentView === 'ueben') learn.enterTrain();
+  }
+  window.addEventListener('hashchange', route);
+
+  // ---------- Einstellungen und Lizenzen ----------
+  const dlgSet = $('#dlg-settings');
+  const fSet = $('#form-settings');
+  $('#open-settings').onclick = () => {
+    fSet.design.value = settings.design;
+    fSet.showLegal.checked = settings.showLegal;
+    fSet.coords.checked = settings.coords;
+    fSet.animate.checked = settings.animate;
+    fSet.effects.checked = settings.effects;
+    fSet.showEval.checked = settings.showEval;
+    dlgSet.showModal();
+  };
+  fSet.addEventListener('change', () => {
+    settings.design = fSet.design.value;
+    settings.showLegal = fSet.showLegal.checked;
+    settings.coords = fSet.coords.checked;
+    settings.animate = fSet.animate.checked;
+    settings.effects = fSet.effects.checked;
+    settings.showEval = fSet.showEval.checked;
+    applySettings();
+    renderGame(false);
+  });
+  fSet.addEventListener('submit', (e) => e.preventDefault());
+  $('#show-licenses').onclick = () => $('#dlg-licenses').showModal();
+  setupBackup();
+  document.querySelectorAll('dialog [data-close]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
+
+  // ---------- Desktop-App (Abschnitt 3) ----------
+  function drawIcon() {
+    return new Promise((resolve, reject) => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+      const x = cv.getContext('2d');
+      const light = settings.design === 'modern' ? '#e4ece9' : '#ecd3a8';
+      const dark = settings.design === 'modern' ? '#5f8f88' : '#a6713d';
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { x.fillStyle = (r + c) % 2 ? dark : light; x.fillRect(c * 128, r * 128, 128, 128); }
+      const img = new Image();
+      img.onload = () => { x.drawImage(img, 24, 24, 208, 208); resolve(cv.toDataURL('image/png')); };
+      img.onerror = reject;
+      img.src = 'pieces/wN.svg';
+    });
+  }
+  async function setupDesktop() {
+    if (!window.claude?.use) return;
+    let d = null;
+    try { d = await window.claude.use('desktop'); } catch (_) { return; }
+    if (!d) return;
+    if (d.app?.dock) { drawIcon().then((u) => d.app.dock.setIcon(u)).catch(console.error); return; }
+    const btn = $('#install');
+    const offer = (state) => {
+      if (state === 'cancelled' || state === 'opened') return;
+      const canOpen = state === 'installed' && d.install?.open;
+      if (canOpen || state === 'available') {
+        btn.hidden = false;
+        btn.textContent = canOpen ? 'App öffnen' : 'Als App installieren';
+        btn.onclick = () => d.install[canOpen ? 'open' : 'request']().then(offer, console.error);
+      } else btn.hidden = true;
+    };
+    try { offer(await d.install?.state()); } catch (_) { /* nicht verfügbar */ }
+  }
+
+  // ---------- Start ----------
+  const saved = store.get('lenso.game', null);
+  G = saved ? makeGame({ ...saved, fen: saved.startFen || START }) : makeGame({});
+  playBoard.setOrientation(G.color);
+  renderGame(false);
+  maybeEngineMove();
+  route();
+  renderDaily(false);
+  setupDesktop();
+}

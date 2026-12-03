@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de" data-design="klassisch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="LensoSchach">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LensoSchach</title>
+<link rel="icon" href="pieces/wN.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#spielen" aria-label="LensoSchach, zur Partie">
+    <img src="pieces/wN.svg" alt="" width="30" height="30"><span>LensoSchach</span>
+  </a>
+  <nav class="nav" aria-label="Bereiche">
+    <a href="#lernen" data-view="lernen">Lernen</a>
+    <a href="#ueben" data-view="ueben">Üben</a>
+    <a href="#spielen" data-view="spielen">Spielen</a>
+    <a href="#fortschritt" data-view="fortschritt">Fortschritt</a>
+  </nav>
+  <div class="top-actions">
+    <a class="daily" id="daily" href="#fortschritt" title="Tagesziel und Serie"></a>
+    <button class="btn ghost" id="install" type="button" hidden>Als App installieren</button>
+    <button class="btn ghost icon" id="open-settings" type="button" aria-label="Einstellungen" title="Einstellungen">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Spielen -->
+  <section class="view play" id="view-spielen" data-view="spielen">
+    <div class="board-col">
+      <div class="boardrow" id="play-boardrow">
+        <div id="play-evalbar"></div>
+        <div class="board-frame"><div id="play-board"></div></div>
+      </div>
+    </div>
+    <aside class="panel side">
+      <div class="side-head">
+        <p class="who" id="who">Du spielst Weiß · Computer: Stufe 1</p>
+        <p class="status" id="status" aria-live="polite">Du bist am Zug.</p>
+        <p class="eval-line" id="play-eval" hidden></p>
+        <button type="button" class="switch" id="eval-switch" role="switch" aria-checked="true" title="Taste B"><span class="track" aria-hidden="true"><span class="knob"></span></span><span>Bewertungsleiste</span></button>
+        <button class="btn primary analyse-btn" type="button" id="btn-analyse" hidden>Partie Zug für Zug auswerten</button>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet" aria-label="Partieformular">
+          <thead><tr><th scope="col">Nr.</th><th scope="col">Weiß</th><th scope="col">Schwarz</th></tr></thead>
+          <tbody id="sheet"></tbody>
+        </table>
+        <p class="sheet-empty" id="sheet-empty">Noch keine Züge. Weiß beginnt.</p>
+      </div>
+      <div class="navbtns" role="group" aria-label="Durch die Partie blättern">
+        <button class="btn" type="button" data-nav="first" aria-label="Zum Anfang">«</button>
+        <button class="btn" type="button" data-nav="prev" aria-label="Einen Zug zurück">‹</button>
+        <button class="btn" type="button" data-nav="next" aria-label="Einen Zug vor">›</button>
+        <button class="btn" type="button" data-nav="last" aria-label="Zur aktuellen Stellung">»</button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btn-new">Neue Partie</button>
+        <button class="btn" type="button" id="btn-undo">Zug zurücknehmen</button>
+        <button class="btn" type="button" id="btn-flip">Brett drehen</button>
+        <button class="btn" type="button" id="btn-resign">Aufgeben</button>
+      </div>
+      <p class="engine" id="engine-status"><span class="dot-ind"></span><span>Engine wird geladen …</span></p>
+    </aside>
+  </section>
+
+  <!-- Auswertung -->
+  <section class="view analyse" id="view-analyse" data-view="analyse" hidden>
+    <button class="btn ghost back" type="button" id="an-back">‹ Zurück</button>
+    <div class="an-grid">
+      <div class="board-col">
+        <div class="an-boardrow">
+          <div id="an-evalbar"></div>
+          <div class="board-frame"><div id="an-board"></div></div>
+        </div>
+        <svg class="evalgraph" id="an-graph" viewBox="0 0 100 100" preserveAspectRatio="none" role="img"></svg>
+      </div>
+      <aside class="panel an-panel">
+        <p class="kicker" id="an-kicker"></p>
+        <h1 class="an-title">Auswertung <span class="an-evaltext" id="an-evaltext"></span></h1>
+        <p class="an-result" id="an-result"></p>
+        <button type="button" class="switch" id="an-bar-switch" role="switch" aria-checked="true" title="Taste B"><span class="track" aria-hidden="true"><span class="knob"></span></span><span>Bewertungsleiste</span></button>
+        <div class="progressbar" aria-hidden="true"><span id="an-progress"></span></div>
+        <p class="count-txt" id="an-status" aria-live="polite"></p>
+        <div class="scroll"><table class="data an-summary" id="an-summary"></table></div>
+        <div class="an-comment" id="an-comment" aria-live="polite"></div>
+        <div class="navbtns" role="group" aria-label="Durch die Auswertung blättern">
+          <button class="btn" type="button" data-an="first" aria-label="Zum Anfang">«</button>
+          <button class="btn" type="button" data-an="prev" aria-label="Einen Zug zurück">‹</button>
+          <button class="btn" type="button" data-an="next" aria-label="Einen Zug vor">›</button>
+          <button class="btn" type="button" data-an="last" aria-label="Zum Ende">»</button>
+        </div>
+        <div id="an-moments"></div>
+        <div class="sheet-wrap an-sheetwrap">
+          <table class="sheet" aria-label="Partieformular mit Bewertung">
+            <thead><tr><th scope="col">Nr.</th><th scope="col">Weiß</th><th scope="col">Schwarz</th></tr></thead>
+            <tbody id="an-sheet"></tbody>
+          </table>
+        </div>
+        <div class="an-opts">
+          <label class="opt"><input type="checkbox" id="an-arrow"> Besten Zug als grünen Pfeil zeigen</label>
+          <button class="btn small" type="button" id="an-flip">Brett drehen</button>
+        </div>
+        <details class="fine an-how">
+          <summary>So wird bewertet</summary>
+          <p>Stockfish bewertet jede Stellung. Aus der Bewertung wird die Gewinnwahrscheinlichkeit berechnet (Formel von Lichess). Verliert ein Zug mindestens 5 Prozentpunkte, gilt er als Ungenauigkeit (?!), ab 10 als Fehler (?), ab 15 als Patzer (??). Aus gleicher Stellung entspricht das etwa einem halben, einem und knapp zwei Bauern. Die Genauigkeit fasst alle Züge einer Seite zusammen, ebenfalls nach dem Verfahren von Lichess.</p>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Lernen -->
+  <section class="view learn" id="view-lernen" data-view="lernen" hidden>
+    <div class="learn-overview" id="learn-overview">
+      <div class="page-head">
+        <h1>Lernen</h1>
+        <p class="lead">Sechs Blöcke, jeder mit Aufbau- und Vertiefungsstufe. Empfohlene Reihenfolge: Block A, dann B und C, danach D und E.</p>
+      </div>
+      <article class="panel diag-banner" id="diag-banner"></article>
+      <div class="blocks" id="blocks"></div>
+      <p class="draft-note">Meilenstein 2: fünf Beispiellektionen. Weitere Lektionen folgen in den nächsten Meilensteinen.</p>
+    </div>
+
+    <div class="lesson" id="lesson" hidden>
+      <button class="btn ghost back" type="button" id="close-lesson">‹ Zur Übersicht</button>
+      <div class="lesson-grid">
+        <div class="board-col"><div class="board-frame"><div id="lesson-board"></div></div></div>
+        <div class="panel lesson-panel">
+          <p class="kicker" id="lesson-kicker"></p>
+          <h1 id="lesson-title"></h1>
+          <ol class="steps" id="lesson-steps" role="tablist" aria-label="Schritte der Lektion">
+            <li><button type="button" role="tab" data-step="0">Erklären</button></li>
+            <li><button type="button" role="tab" data-step="1">Vorführen</button></li>
+            <li><button type="button" role="tab" data-step="2">Üben</button></li>
+            <li><button type="button" role="tab" data-step="3">Anwenden</button></li>
+          </ol>
+          <div class="step-body" id="lesson-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagnose" id="diagnose" hidden>
+      <button class="btn ghost back" type="button" id="close-diag">‹ Test abbrechen</button>
+      <div id="diag-run">
+        <div class="lesson-grid">
+          <div class="board-col"><div class="board-frame"><div id="diag-board"></div></div></div>
+          <div class="panel lesson-panel">
+            <p class="kicker">Diagnosetest · ein Versuch je Aufgabe</p>
+            <div class="progressbar" aria-hidden="true"><span id="diag-progress"></span></div>
+            <p class="count-txt" id="diag-count"></p>
+            <h2 class="prompt" id="diag-prompt"></h2>
+            <div class="choices" id="diag-choices"></div>
+            <p class="feedback" id="diag-feedback" aria-live="polite"></p>
+            <div class="actions">
+              <button class="btn" type="button" id="diag-skip">Weiß ich nicht</button>
+              <button class="btn primary" type="button" id="diag-next" disabled>Nächste Aufgabe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="diag-result panel" id="diag-result" hidden></div>
+    </div>
+  </section>
+
+  <!-- Üben -->
+  <section class="view train" id="view-ueben" data-view="ueben" hidden>
+    <div class="page-head">
+      <h1>Üben</h1>
+      <p class="lead">Taktikaufgaben aus der Lichess-Sammlung, nach Motiv und Schwierigkeit gefiltert.</p>
+    </div>
+    <div class="train-grid">
+      <div class="board-col"><div class="board-frame"><div id="train-board"></div></div></div>
+      <div class="panel ex-panel">
+        <div class="filters">
+          <label>Motiv<select id="train-theme"><option value="">Alle Themen</option></select></label>
+          <label>Schwierigkeit<select id="train-level">
+            <option value="600-899">Leicht (Wertung 600–899)</option>
+            <option value="900-1299" selected>Mittel (900–1299)</option>
+            <option value="1300-1599">Anspruchsvoll (1300–1599)</option>
+            <option value="1600-1899">Schwer (1600–1899)</option>
+          </select></label>
+        </div>
+        <p class="kicker" id="train-kicker">Taktik</p>
+        <h2 id="train-task">Aufgaben werden geladen …</h2>
+        <div class="choices" id="train-choices"></div>
+        <p class="feedback" id="train-feedback" aria-live="polite"></p>
+        <div class="actions">
+          <button class="btn" type="button" id="train-hint">Hinweis</button>
+          <button class="btn" type="button" id="train-solve">Lösung zeigen</button>
+          <button class="btn" type="button" id="train-next">Nächste Aufgabe</button>
+        </div>
+        <p class="fine"><a id="train-link" href="https://lichess.org/training" target="_blank" rel="noopener">Diese Aufgabe auf Lichess ansehen</a></p>
+      </div>
+    </div>
+    <h2 class="sub">Trainingsarten</h2>
+    <div class="modes">
+      <div class="mode panel"><h3>Diagnosetest</h3><p>24 Aufgaben bestimmen, welche Teile von Block A du auffrischen solltest.</p><button class="btn" type="button" data-diag-start>Test starten</button></div>
+      <div class="mode panel"><h3>Taktik nach Themen</h3><p>2355 ausgewählte Aufgaben aus der Lichess-Sammlung, nach Motiv und Schwierigkeit.</p><p class="soon">oben auf dieser Seite</p></div>
+      <div class="mode panel"><h3>Repertoire-Training</h3><p>Damengambit, 1. … e5 und abgelehntes Damengambit; Fehler kehren in wachsenden Abständen wieder.</p><p class="soon">ab Meilenstein 4</p></div>
+      <div class="mode panel"><h3>Endspiele ausspielen</h3><p>Lucena, Philidor und Bauernendspiele gegen den Computer gewinnen oder halten.</p><p class="soon">ab Meilenstein 4</p></div>
+    </div>
+  </section>
+
+  <!-- Fortschritt -->
+  <section class="view progress" id="view-fortschritt" data-view="fortschritt" hidden>
+    <div class="page-head">
+      <h1>Fortschritt</h1>
+      <p class="lead">Punkte gibt es für richtige Lösungen, nie für Tempo.</p>
+    </div>
+    <div class="panel rank-card" id="rank-card"></div>
+    <div class="tiles" id="reward-tiles"></div>
+    <div class="panel">
+      <h2 class="sub">Abzeichen</h2>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="panel">
+      <h2 class="sub">Lektionen</h2>
+      <div class="scroll"><table class="data" id="lesson-table"></table></div>
+      <p class="empty" id="lesson-empty">Noch keine Lektion abgeschlossen.</p>
+    </div>
+    <div class="panel">
+      <h2 class="sub">Diagnosetest</h2>
+      <div id="diag-summary"></div>
+    </div>
+    <div class="panel">
+      <h2 class="sub">Taktik nach Motiv</h2>
+      <div class="scroll"><table class="data" id="theme-table"></table></div>
+      <p class="empty" id="theme-empty">Noch keine Taktikaufgabe gelöst.</p>
+    </div>
+    <h2 class="sub">Partien gegen den Computer</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="panel">
+      <h2 class="sub">Nach Stärkestufe</h2>
+      <div class="scroll"><table class="data" id="by-level"></table></div>
+    </div>
+    <div class="panel">
+      <h2 class="sub">Letzte Partien</h2>
+      <div class="scroll"><table class="data stack" id="recent"></table></div>
+      <p class="empty" id="recent-empty">Noch keine beendete Partie. Spiel eine Partie – das Ergebnis erscheint hier.</p>
+    </div>
+    <p class="draft-note">Gespeichert nur auf diesem Gerät; dauerhafte Speicherung folgt in Meilenstein 5.</p>
+  </section>
+</main>
+
+<!-- Neue Partie -->
+<dialog id="dlg-new" aria-labelledby="dlg-new-title">
+  <form id="form-new">
+    <h2 id="dlg-new-title">Neue Partie</h2>
+    <fieldset>
+      <legend>Deine Farbe</legend>
+      <label class="opt"><input type="radio" name="color" value="w" checked> Weiß</label>
+      <label class="opt"><input type="radio" name="color" value="b"> Schwarz</label>
+      <label class="opt"><input type="radio" name="color" value="random"> Zufall</label>
+    </fieldset>
+    <fieldset id="level-options"><legend>Stärke des Computers</legend></fieldset>
+    <div class="dlg-actions">
+      <button class="btn" type="button" data-close>Abbrechen</button>
+      <button class="btn primary" type="submit">Partie starten</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Einstellungen -->
+<dialog id="dlg-settings" aria-labelledby="dlg-settings-title">
+  <form id="form-settings">
+    <h2 id="dlg-settings-title">Einstellungen</h2>
+    <fieldset>
+      <legend>Design</legend>
+      <label class="opt"><input type="radio" name="design" value="klassisch"> Klassisch (Holzbrett)</label>
+      <label class="opt"><input type="radio" name="design" value="modern"> Modern (flach)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Brett</legend>
+      <label class="opt"><input type="checkbox" name="showLegal"> Mögliche Züge anzeigen</label>
+      <label class="opt"><input type="checkbox" name="coords"> Koordinaten anzeigen</label>
+      <label class="opt"><input type="checkbox" name="animate"> Züge animieren</label>
+      <label class="opt"><input type="checkbox" name="showEval"><span>Bewertungsleiste in der Partie<small>Zeigt das Kräfteverhältnis laut Stockfish mit einer Nachkommastelle. Verrät auch, wann der Gegner einen Fehler gemacht hat.</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Rückmeldung</legend>
+      <label class="opt"><input type="checkbox" name="effects"><span>Erfolgseffekte<small>Konfetti und Leuchten nach gelösten Aufgaben. Bei reduzierter Bewegung im System nur Leuchten.</small></span></label>
+    </fieldset>
+    <p class="fine">Hell oder dunkel folgt der Einstellung deines Systems.</p>
+    <fieldset class="backup">
+      <legend>Fortschritt übertragen</legend>
+      <p class="fine">Lektionen, Punkte, Partien und Einstellungen liegen nur auf diesem Gerät. Sichere sie hier und lade sie auf dem anderen Gerät, etwa vom Mac auf das iPhone.</p>
+      <div class="actions">
+        <button class="btn" type="button" id="bk-export">Sichern</button>
+        <button class="btn" type="button" id="bk-import">Laden …</button>
+        <button class="btn ghost" type="button" id="bk-text">Als Text</button>
+      </div>
+      <input type="file" id="bk-file" accept=".json,application/json" hidden>
+      <div class="bk-box" id="bk-box" hidden>
+        <label for="bk-area" class="fine">Text kopieren oder hier einfügen:</label>
+        <textarea id="bk-area" rows="4" spellcheck="false"></textarea>
+        <button class="btn" type="button" id="bk-from-text">Eingefügten Text laden</button>
+      </div>
+      <p class="fine bk-msg" id="bk-msg" aria-live="polite"></p>
+      <button class="btn primary" type="button" id="bk-apply" hidden></button>
+    </fieldset>
+    <p class="fine"><button class="linklike" type="button" id="show-licenses">Lizenzen und Quellen</button></p>
+    <div class="dlg-actions"><button class="btn primary" type="button" data-close>Fertig</button></div>
+  </form>
+</dialog>
+
+<!-- Lizenzen -->
+<dialog id="dlg-licenses" aria-labelledby="dlg-lic-title">
+  <div>
+    <h2 id="dlg-lic-title">Lizenzen und Quellen</h2>
+    <ul class="lic">
+      <li><strong>Stockfish 19</strong> (Stockfish-Team; WebAssembly-Fassung Stockfish.js von Nathan Rugg) – GPL-3.0. Lizenztext und Programmdateien liegen dieser App bei (engine/).</li>
+      <li><strong>chess.js 1.4.0</strong> (Jeff Hlywa) – BSD-2-Clause.</li>
+      <li><strong>Figurensatz „cburnett“</strong> (Colin M. L. Burnett) – GPLv2 oder später.</li>
+      <li><strong>Schriften</strong> Spectral, Source Sans 3, Inter und Inter Tight – SIL Open Font License 1.1; lokal eingebunden über Fontsource (fonts/).</li>
+      <li><strong>Taktikaufgaben</strong> aus der Aufgabendatenbank von Lichess (database.lichess.org) – CC0 (gemeinfrei). Auswahl und deutsche Themennamen: LensoSchach.</li>
+    </ul>
+    <p class="fine">Quelltexte: <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a></p>
+    <div class="dlg-actions"><button class="btn primary" type="button" data-close>Schließen</button></div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>
