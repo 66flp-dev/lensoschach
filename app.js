@@ -7,6 +7,7 @@ import { Learn } from './learn.js';
 import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
 import { EvalBar } from './evalbar.js';
 import { setupBackup } from './backup.js';
+import { Trainer, cachePut } from './trainer.js';
 import { Rewards, BADGES, DAILY_GOAL, celebrate } from './reward.js';
 import { THEME_DE } from './tasks.js';
 
@@ -23,7 +24,7 @@ import { THEME_DE } from './tasks.js';
   let currentView = 'spielen';
 
   // ---------- Einstellungen ----------
-  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true }, store.get('lenso.settings', {}));
+  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true, trainer: 'anfrage' }, store.get('lenso.settings', {}));
   const boards = [];
   function applySettings() {
     document.documentElement.dataset.design = settings.design;
@@ -90,9 +91,11 @@ import { THEME_DE } from './tasks.js';
     legalMoves: (sq) => G.chess.moves({ square: sq, verbose: true }).map((m) => ({ to: m.to, promotion: m.promotion })),
     canPick: (sq, code) => playersTurn() && code[0] === G.color,
     onMove: (from, to, promotion) => {
-      try { G.chess.move({ from, to, promotion }); } catch (_) { return false; }
+      const prevFen = G.chess.fen();
+      let m; try { m = G.chess.move({ from, to, promotion }); } catch (_) { return false; }
+      trainer.hint = null; G.hintMarks = null;
       afterMove();
-      maybeEngineMove();
+      userMoved(prevFen, m);
       return true;
     },
   });
@@ -132,11 +135,69 @@ import { THEME_DE } from './tasks.js';
     if (!res) { if (!getEvalEngine().worker) showEval(null, 'none'); return; }
     const v = whiteValue(res, turn);
     evalCache.set(fen, { v, depth: res.depth });
+    cachePut(fen, v, res.pv, res.depth);
     if (evalCache.size > 400) evalCache.delete(evalCache.keys().next().value);
     showEval(v, res.depth);
   }
 
-  const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && G.chess.turn() === G.color;
+  // ---------- Trainer in der Partie (Abschnitt 6.2) ----------
+  const trainer = new Trainer({
+    getEngine: getTrainEngine,
+    ui: {
+      show: (html, kind = '') => { const el = $('#trainer-msg'); el.innerHTML = html; el.className = 'trainer-msg ' + kind; el.hidden = false; },
+      clear: () => { const el = $('#trainer-msg'); el.innerHTML = ''; el.hidden = true; },
+    },
+  });
+  let trChoice = null; // wartet auf „Zurücknehmen“ oder „Trotzdem spielen“
+  async function userMoved(prevFen, m) {
+    const game = G;
+    if (settings.trainer !== 'aktiv' || G.result) { trainer.ui.clear(); maybeEngineMove(); return; }
+    game.checking = true; renderGame(false);
+    trainer.ui.show('<p class="tr-wait">Der Trainer prüft deinen Zug …</p>', 'wait');
+    let r = { verdict: null };
+    try { r = await trainer.checkMove({ prevFen, fen: game.chess.fen(), m, color: game.color, history: game.chess.history({ verbose: true }) }); } catch (e) { console.error(e); }
+    if (game !== G) return;
+    if (r.verdict === 'patzer' && !game.result) {
+      trainer.ui.show(trainer.patzerPrompt(r), 'warn');
+      const choice = await new Promise((res) => { trChoice = res; });
+      trChoice = null;
+      if (game !== G) return;
+      if (choice === 'undo') {
+        game.chess.undo(); game.checking = false; game.result = null; game.reason = '';
+        trainer.ui.show('<p>Zug zurückgenommen. Schau dir die Stellung noch einmal an – „Hinweis“ hilft dir weiter.</p>', 'hint');
+        saveGame(); renderGame(false); return;
+      }
+      r.keptPatzer = true;
+    }
+    game.checking = false;
+    game.trComment = trainer.comment(r, prevFen);
+    if (game.trComment) trainer.ui.show(game.trComment, 'note'); else trainer.ui.clear();
+    renderGame(false);
+    maybeEngineMove();
+  }
+  $('#trainer-msg').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-tr]'); if (t && trChoice) { trChoice(t.dataset.tr); return; }
+    const l = e.target.closest('[data-lesson]'); if (l) { location.hash = 'lernen'; learn.openLesson(l.dataset.lesson); }
+  });
+  $('#btn-hint').onclick = async () => {
+    if (!playersTurn()) return;
+    const fen = G.chess.fen(); const game = G;
+    const r = await trainer.nextHint(fen, G.color);
+    if (game !== G || G.chess.fen() !== fen || !r) return;
+    G.hints = (G.hints || 0) + 1;
+    G.hintMarks = r.stage >= 2 ? { fen, from: r.from, to: r.to } : null;
+    renderGame(false);
+  };
+  function setTrainerLevel(l) {
+    settings.trainer = l; store.set('lenso.settings', settings);
+    document.querySelectorAll('#trainer [data-tl]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tl === l)));
+    $('#btn-hint').hidden = l === 'aus';
+    if (l === 'aus') trainer.ui.clear();
+  }
+  document.querySelectorAll('#trainer [data-tl]').forEach((b) => { b.onclick = () => setTrainerLevel(b.dataset.tl); });
+  setTrainerLevel(settings.trainer);
+
+  const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && !G.checking && G.chess.turn() === G.color;
 
   function makeGame({ color = 'w', level = 1, fen = START, moves = [], result = null, reason = '', id } = {}) {
     const chess = new Chess(fen);
@@ -152,6 +213,7 @@ import { THEME_DE } from './tasks.js';
     const c = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     if (G) { G.token++; G.thinking = false; }
     G = makeGame({ color: c, level, fen });
+    trainer.reset(); if (trChoice) trChoice('keep');
     engine.newGame();
     playBoard.setArrows([]);
     playBoard.setOrientation(c);
@@ -221,11 +283,14 @@ import { THEME_DE } from './tasks.js';
       if (legal.length) game.chess.move(legal[Math.floor(Math.random() * legal.length)]);
     }
     afterMove();
+    const last = game.chess.history({ verbose: true }).pop();
+    if (settings.trainer === 'aktiv' && last && !game.result) trainer.watchComputer({ prevFen: fen, fen: game.chess.fen(), san: germanSan(last.san), color: game.color });
   }
 
   function takeBack() {
     if (!G.chess.history().length && !G.result) return;
     G.token++; G.thinking = false; engine.stop();
+    trainer.reset(); G.hintMarks = null; G.checking = false; if (trChoice) trChoice('keep');
     if (G.result) { unrecord(); }
     if (G.reason === 'Aufgegeben') { G.result = null; G.reason = ''; saveGame(); renderGame(false); return; }
     G.result = null; G.reason = '';
@@ -273,6 +338,7 @@ import { THEME_DE } from './tasks.js';
       const bonus = o === 'sieg' && G.points ? ` +${G.points} Punkte.` : '';
       return { t: (map[G.reason] || G.result) + bonus, c: o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : '' };
     }
+    if (G.checking) return { t: 'Der Trainer prüft deinen Zug …', c: '' };
     if (G.thinking) return { t: 'Der Computer denkt …', c: '' };
     if (G.chess.turn() === G.color) return { t: G.chess.inCheck() ? 'Du bist am Zug – dein König steht im Schach.' : 'Du bist am Zug.', c: '' };
     return { t: 'Der Computer ist am Zug.', c: '' };
@@ -284,8 +350,11 @@ import { THEME_DE } from './tasks.js';
     const fen = ply === 0 ? G.startFen : hist[ply - 1].after;
     playBoard.setPosition(fen, { animate });
     const last = ply > 0 ? [hist[ply - 1].from, hist[ply - 1].to] : null;
-    playBoard.setHighlights({ last, check: kingInCheck(fen) });
+    const hm = G.hintMarks && G.hintMarks.fen === fen && G.viewPly === null ? G.hintMarks : null;
+    playBoard.setHighlights({ last, check: kingInCheck(fen), ...(hm ? { goods: [hm.from] } : {}) });
+    if (hm && hm.to) { playBoard.setArrows([[hm.from, hm.to]]); G.hintArrow = true; } else if (G.hintArrow) { playBoard.setArrows([]); G.hintArrow = false; }
     playBoard.setInteractive(playersTurn());
+    $('#btn-hint').disabled = !playersTurn();
     updateEval(fen, ply === hist.length ? G.chess : null);
     const lv = levelById(G.level);
     $('#who').textContent = `Du spielst ${G.color === 'w' ? 'Weiß' : 'Schwarz'} · Computer: Stufe ${lv.id} (${lv.name})`;
@@ -369,6 +438,7 @@ import { THEME_DE } from './tasks.js';
 
   // ---------- Nachanalyse (Abschnitt 6.3) ----------
   const analysis = new Analysis({ store, newBoard, getEngine: getAnEngine });
+  analysis.onLesson = (id) => { location.hash = 'lernen'; learn.openLesson(id); };
   function openAnalysis(game, from) {
     analysis.from = from;
     analysis.open(game);

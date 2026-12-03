@@ -3,6 +3,7 @@ import { Chess } from './lib/chess.js';
 import { germanSan } from './board.js';
 import { TaskRunner, THEME_DE, puzzleTask } from './tasks.js';
 import { celebrate, starsSvg } from './reward.js';
+import { MOTIFS } from './motifs.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (s) => document.querySelector(s);
@@ -57,7 +58,8 @@ export class Learn {
     $('#diag-next').onclick = () => this.nextDiag();
     $('#train-hint').onclick = () => this.trainRunner.hint();
     $('#train-solve').onclick = () => this.trainRunner.solve();
-    $('#train-next').onclick = () => this.nextPuzzle();
+    $('#train-next').onclick = () => (this.reviewMode ? this.nextReview() : this.nextPuzzle());
+    $('#review-banner').addEventListener('click', (e) => { if (e.target.closest('[data-review]')) this.startReview(); if (e.target.closest('[data-review-end]')) { this.reviewMode = false; this.nextPuzzle(); } });
     $('#train-theme').onchange = () => this.nextPuzzle();
     $('#train-level').onchange = () => this.nextPuzzle();
     document.querySelectorAll('[data-diag-start]').forEach((b) => { b.onclick = () => { location.hash = 'lernen'; this.startDiagnosis(); }; });
@@ -324,6 +326,63 @@ export class Learn {
   }
 
   // ---------- Taktik nach Themen (Üben) ----------
+  // ---------- Meine Fehler wiederholen (Wiederholungsliste aus der Nachanalyse) ----------
+  reviewDue() { const now = Date.now(); return this.store.get('lenso.review', []).filter((x) => x.due <= now).sort((a, b) => a.due - b.due); }
+  renderReviewBanner() {
+    const all = this.store.get('lenso.review', []); const due = this.reviewDue();
+    const el = $('#review-banner');
+    if (!all.length) { el.hidden = true; return; }
+    el.hidden = false;
+    if (this.reviewMode) {
+      el.innerHTML = `<div><p class="kicker">Meine Fehler wiederholen</p><p>${due.length ? `Noch ${due.length} fällig.` : 'Für heute alles wiederholt.'} Richtig beim ersten Versuch: Die Stellung kommt in 1, 3, 7, 14, dann 30 Tagen wieder.</p></div>
+        <button class="btn" type="button" data-review-end>Zu den Taktikaufgaben</button>`;
+      return;
+    }
+    const next = all.reduce((a, b) => (a.due < b.due ? a : b));
+    el.innerHTML = `<div><p class="kicker">Aus deinen Partien</p><h2>Meine Fehler wiederholen</h2>
+      <p>${all.length} ${all.length === 1 ? 'Stellung' : 'Stellungen'} aus deinen Auswertungen, ${due.length ? `<b>${due.length} jetzt fällig</b>` : `nächste am ${new Date(next.due).toLocaleDateString('de-DE')}`}.</p></div>
+      ${due.length ? '<button class="btn primary" type="button" data-review>Jetzt wiederholen</button>' : ''}`;
+  }
+  startReview() { this.reviewMode = true; this.nextReview(); }
+  nextReview() {
+    const due = this.reviewDue();
+    this.renderReviewBanner();
+    if (!due.length) {
+      this.reviewMode = false; this.renderReviewBanner();
+      $('#train-filters').hidden = false;
+      $('#train-feedback').className = 'feedback ok'; $('#train-feedback').textContent = 'Alle fälligen Fehler wiederholt – stark!';
+      return;
+    }
+    const it = due[0]; this.curReview = it;
+    $('#train-filters').hidden = true;
+    const motif = it.motif && MOTIFS[it.motif] ? MOTIFS[it.motif].label : null;
+    $('#train-kicker').textContent = `Aus deiner Partie vom ${new Date(it.date).toLocaleDateString('de-DE')} · dort gespielt: ${it.playedSan} (${it.j === 'patzer' ? 'Patzer' : 'Fehler'})`;
+    $('#train-task').textContent = `${it.fen.split(' ')[1] === 'w' ? 'Weiß' : 'Schwarz'} am Zug. Finde einen besseren Zug als in deiner Partie.`;
+    $('#train-link').hidden = true;
+    $('#train-hint').disabled = false; $('#train-solve').disabled = false; $('#train-next').classList.remove('primary');
+    const task = { type: 'engine', fen: it.fen, val: it.val, best: it.best,
+      hints: [motif ? `Achte auf: ${motif}.` : 'Prüfe zuerst alle Schachgebote, Schlagzüge und Drohungen – für beide Seiten.'],
+      explain: `In der Partie hattest du ${it.playedSan} gespielt.` };
+    this.trainRunner.run(task, {
+      mode: 'train',
+      onDone: (r) => {
+        const list = this.store.get('lenso.review', []); const x = list.find((y) => y.id === it.id);
+        if (x) {
+          if (r.firstTry) { x.streak = (x.streak || 0) + 1; x.interval = [1, 3, 7, 14, 30][Math.min(x.streak - 1, 4)]; }
+          else { x.streak = 0; x.interval = 1; }
+          x.due = Date.now() + x.interval * 864e5;
+          const keep = x.streak >= 5 ? list.filter((y) => y.id !== it.id) : list;
+          this.store.set('lenso.review', keep);
+        }
+        const rw = this.rewards.task({ solved: r.solved, firstTry: r.firstTry, themes: [] });
+        if (r.solved) { this.fx($('#train-board').parentElement, false); if (rw.extra) $('#train-feedback').textContent += ' ' + rw.extra; }
+        $('#train-hint').disabled = true; $('#train-solve').disabled = true;
+        $('#train-next').classList.add('primary'); $('#train-next').focus();
+        this.renderReviewBanner();
+      },
+    });
+  }
+
   async enterTrain() {
     if (!this.puzzles) {
       $('#train-feedback').textContent = 'Aufgaben werden geladen …';
@@ -335,9 +394,12 @@ export class Learn {
       $('#train-theme').value = this.progress.train.theme || '';
       $('#train-level').value = this.progress.train.level || '900-1299';
     }
-    if (!this.current) this.nextPuzzle();
+    if (!this.current && !this.reviewMode) this.nextPuzzle(); else this.renderReviewBanner();
   }
   nextPuzzle() {
+    if (this.reviewMode) return;
+    $('#train-filters').hidden = false; $('#train-link').hidden = false;
+    this.renderReviewBanner();
     if (!this.puzzles) return;
     const theme = $('#train-theme').value; const [lo, hi] = $('#train-level').value.split('-').map(Number);
     this.progress.train.theme = theme; this.progress.train.level = $('#train-level').value;

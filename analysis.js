@@ -7,6 +7,8 @@ import { Chess } from './lib/chess.js';
 import { germanSan } from './board.js';
 import { material } from './tasks.js';
 import { EvalBar } from './evalbar.js';
+import { detectMotifs } from './motifs.js';
+import { openingReport } from './trainer.js';
 
 const MATE = 100000;
 const CEIL = 1000;
@@ -86,7 +88,7 @@ export function gamePositions(game) {
   const fens = [c.fen()]; const moves = [];
   for (const san of game.moves) {
     let m; try { m = c.move(san); } catch (_) { break; }
-    moves.push({ san: m.san, uci: m.from + m.to + (m.promotion || ''), color: m.color, from: m.from, to: m.to });
+    moves.push({ san: m.san, uci: m.from + m.to + (m.promotion || ''), color: m.color, from: m.from, to: m.to, piece: m.piece, flags: m.flags, captured: m.captured });
     fens.push(c.fen());
   }
   // Endstellung ohne Engine bewerten, wenn die Partie dort regelgerecht endet
@@ -192,6 +194,7 @@ export class Analysis {
       this.go({ first: 0, prev: this.ply - 1, next: this.ply + 1, last: n }[b.dataset.an]);
     });
     $('#an-comment').addEventListener('click', (e) => { if (e.target.closest('[data-alt]')) { this.alt = !this.alt; this.renderPly(); } });
+    for (const id of ['#an-comment', '#an-moments']) $(id).addEventListener('click', (e) => { const l = e.target.closest('[data-lesson]'); if (l && this.onLesson) { e.stopPropagation(); this.onLesson(l.dataset.lesson); } });
     $('#an-arrow').checked = this.showArrow;
     $('#an-arrow').onchange = (e) => { this.showArrow = e.target.checked; this.store.set('lenso.anArrow', this.showArrow); this.renderPly(); };
     $('#an-flip').onclick = () => { this.board.flip(); this.renderBar(); };
@@ -217,7 +220,7 @@ export class Analysis {
     const c = cache[game.id];
     this.rec = c && c.key === this.key(game) ? c : { key: this.key(game), vals: [], pv: [], done: false, date: Date.now() };
     this.store.set('lenso.analysis.open', game);
-    this.ply = this.P.fens.length - 1; this.alt = false;
+    this.ply = this.P.fens.length - 1; this.alt = false; this.mcache = new Map();
     this.board.setOrientation(game.color);
     const lv = ['', 'Einstieg', 'Fortgeschritten', 'Stark'][game.level] || '';
     const res = { sieg: 'gewonnen', niederlage: 'verloren', remis: 'remis' }[game.outcome] || '';
@@ -250,6 +253,7 @@ export class Analysis {
       cache[this.game.id] = this.rec;
       const ids = Object.keys(cache).sort((a, b) => (cache[b].date || 0) - (cache[a].date || 0)).slice(0, 20);
       this.store.set('lenso.analysis', Object.fromEntries(ids.map((i) => [i, cache[i]])));
+      this.addToReview();
       this.renderAll();
     }
   }
@@ -277,7 +281,46 @@ export class Analysis {
   }
 
   // ---------- Darstellung ----------
-  renderAll() { this.renderSummary(); this.renderMoments(); this.renderSheet(); this.renderGraph(); this.renderPly(); }
+  renderAll() { this.renderSummary(); this.renderOpening(); this.renderMoments(); this.renderSheet(); this.renderGraph(); this.renderPly(); }
+
+  // Motive eines Zuges: was die beste Fortsetzung geboten hätte und was die Widerlegung nutzt
+  motifsOf(k) {
+    this.mcache = this.mcache || new Map();
+    if (this.mcache.has(k)) return this.mcache.get(k);
+    const P = this.P; const pvB = this.rec.pv[k - 1]; const pvA = this.rec.pv[k];
+    const r = { missed: pvB?.length ? detectMotifs(P.fens[k - 1], pvB)[0] || null : null, refute: pvA?.length ? detectMotifs(P.fens[k], pvA)[0] || null : null };
+    if (this.rec.done) this.mcache.set(k, r);
+    return r;
+  }
+  chip(m) { return m ? `<button type="button" class="chip motif" ${m.lesson ? `data-lesson="${m.lesson}"` : 'disabled'}>${esc(m.label)}${m.lesson ? ' – zur Lektion' : ''}</button>` : ''; }
+
+  // Eröffnungsbilanz (F430) der ersten zehn eigenen Züge
+  renderOpening() {
+    const el = this.$('#an-opening');
+    const r = openingReport(this.P.moves, this.game.color, this.P.fens[0]);
+    if (!r) { el.innerHTML = ''; return; }
+    const item = (ok, text) => `<li class="${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${text}</li>`;
+    el.innerHTML = `<h2 class="sub">Deine Eröffnung</h2><ul class="checklist">
+      ${item(r.developed >= 3, `Leichtfiguren entwickelt: ${r.developed} von 4`)}
+      ${item(!!r.castled, r.castled ? `Rochiert im ${r.castled}. Zug` : 'Nicht rochiert in den ersten zehn Zügen')}
+      ${item(r.center, r.center ? 'Zentrum mit einem Bauern besetzt' : 'Kein Zentrumsbauer auf d4/e4 bzw. d5/e5')}
+      ${item(!r.earlyQueen, r.earlyQueen ? 'Dame schon in den ersten fünf Zügen gezogen' : 'Dame nicht zu früh gezogen')}</ul>`;
+  }
+
+  // Eigene Fehler und Patzer in die Wiederholungsliste übernehmen (Üben → Meine Fehler)
+  addToReview() {
+    const list = this.store.get('lenso.review', []);
+    const have = new Set(list.map((x) => x.id));
+    for (let k = 1; k <= this.P.moves.length; k++) {
+      const I = this.info(k);
+      if (!I.ready || I.m.color !== this.game.color || !(I.j === 'fehler' || I.j === 'patzer') || !I.best) continue;
+      const id = `${this.game.id}-${k}`; if (have.has(id)) continue;
+      const mo = this.motifsOf(k);
+      list.push({ id, fen: this.P.fens[k - 1], val: I.prev, best: I.best, played: I.m.uci, playedSan: germanSan(I.m.san), j: I.j,
+        motif: mo.missed?.id || null, date: this.game.date || this.game.id, due: Date.now(), interval: 0, streak: 0 });
+    }
+    this.store.set('lenso.review', list.slice(-150));
+  }
 
   renderSummary() {
     const done = this.rec.done; const s = this.summary(); const me = this.game.color; const opp = me === 'w' ? 'b' : 'w';
@@ -301,7 +344,7 @@ export class Analysis {
     const el = this.$('#an-moments');
     if (!this.rec.done && !top.length) { el.innerHTML = ''; return; }
     el.innerHTML = `<h2 class="sub">Deine Schlüsselmomente</h2>` + (top.length
-      ? `<ul class="moments">${top.map(({ k, j }) => `<li><button type="button" class="moment j-${j}" data-ply="${k}"><span class="glyph">${GLYPH[j]}</span><span><b>${esc(this.moveName(k))}</b> ${LABEL[j]}</span></button></li>`).join('')}</ul>`
+      ? `<ul class="moments">${top.map(({ k, j }) => { const mo = this.motifsOf(k); const tag = mo.missed && mo.missed.id !== 'matt' ? ` · verpasst: ${esc(mo.missed.label)}` : mo.refute ? ` · ${esc(mo.refute.label)} zugelassen` : ''; return `<li><button type="button" class="moment j-${j}" data-ply="${k}"><span class="glyph">${GLYPH[j]}</span><span><b>${esc(this.moveName(k))}</b> ${LABEL[j]}${tag}</span></button></li>`; }).join('')}</ul>`
       : '<p class="empty">Keine Ungenauigkeit, kein Fehler, kein Patzer – stark gespielt!</p>');
   }
 
@@ -418,10 +461,27 @@ export class Analysis {
     } else if (I.best) {
       parts.push(`Die Engine bevorzugt ${esc(lineText(P.fens[k - 1], [I.best], 1))}; der Unterschied ist gering.`);
     }
+    let chips = '';
+    if (I.j) {
+      const mo = this.motifsOf(k);
+      if (mine) {
+        if (mo.missed && mo.missed.id !== 'matt') parts.push(`Verpasst – ${esc(mo.missed.text)}`);
+        if (mo.refute && mo.refute.id !== 'matt') parts.push(`Die Widerlegung – ${esc(mo.refute.text)}`);
+        chips = this.chip(mo.missed) + (mo.refute && mo.refute.id !== mo.missed?.id ? this.chip(mo.refute) : '');
+      } else if (mo.refute) {
+        if (mo.refute.id !== 'matt') parts.push(`Deine Chance – ${esc(mo.refute.text)}`);
+        chips = this.chip(mo.refute);
+      }
+      if (!mo.missed && !mo.refute && mine) {
+        const lost = this.rec.pv[k]?.length ? materialLoss(P.fens[k], this.rec.pv[k], I.m.color).lost : 0;
+        parts.push(lost >= 1 ? 'Kein Standardmotiv erkannt: eine taktische Möglichkeit des Gegners übersehen.' : 'Kein taktisches Motiv: Der Zug verschlechtert die Stellung, ohne sofort Material zu kosten.');
+      }
+    }
     const altBtn = I.j && I.best ? `<button class="btn small" type="button" data-alt>${alt ? 'Zurück zur Stellung nach dem Zug' : 'Besseren Zug am Brett zeigen'}</button>` : '';
     const altNote = alt ? '<p class="fine">Rot: gespielter Zug · Grün: besserer Zug</p>' : '';
     const body = parts.filter(Boolean).join(' ');
+    const chipRow = chips ? `<div class="chips">${chips}</div>` : '';
     return `${head}<p><strong>${name}</strong> <span class="who">${mine ? 'dein Zug' : 'Computer'}</span></p>${body ? `<p>${body}</p>` : ''}
-      <p class="an-eval">Bewertung danach ${fmtEval(I.next)} · ${evalWords(I.next)}</p>${altNote}${altBtn}`;
+      ${chipRow}<p class="an-eval">Bewertung danach ${fmtEval(I.next)} · ${evalWords(I.next)}</p>${altNote}${altBtn}`;
   }
 }

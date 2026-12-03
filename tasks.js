@@ -4,6 +4,7 @@
 
 import { Chess } from './lib/chess.js';
 import { germanSan } from './board.js';
+import { judge, whiteValue } from './analysis.js';
 
 export const EXERCISE_LEVEL = { id: 0, name: 'Übung', multipv: 1, depth: 12, keep: 0, slip: 0, slipMax: 0, minTime: 450 };
 
@@ -130,7 +131,31 @@ export class TaskRunner {
       return this.checkLine(uci, ok);
     }
     if (t.type === 'play') return this.playMove(uci);
+    if (t.type === 'engine') return this.engineMove(uci);
     return false;
+  }
+
+  // Aufgabe mit Engine-Prüfung (Wiederholung eigener Fehler): Jeder Zug zählt, der höchstens
+  // eine Ungenauigkeit von der besten Fortsetzung entfernt ist (Bewertung wie in der Nachanalyse).
+  engineMove(uci) {
+    const t = this.task;
+    if (uci === t.best || (t.best.length === 5 && uci.slice(0, 4) === t.best.slice(0, 4))) { this.apply(t.best.length === 5 ? t.best : uci); this.board.setHighlights({ last: [uci.slice(0, 2), uci.slice(2, 4)], good: uci.slice(2, 4) }); this.finish(true); return true; }
+    const m = this.apply(uci);
+    this.busy = true;
+    this.say('hint', 'Die Engine prüft deinen Zug …');
+    const token = this.token; const color = this.color;
+    (async () => {
+      const res = await this.getEngine().analyse(this.chess.fen(), { depth: 14, movetime: 1200 });
+      if (token !== this.token) return;
+      this.busy = false;
+      const after = res ? whiteValue(res, this.chess.turn()) : null;
+      const j = after === null ? 'fehler' : (this.chess.isCheckmate() ? null : judge(t.val, after, color));
+      if (!j) { this.board.setHighlights({ last: [m.from, m.to], good: m.to }); this.finish(true); return; }
+      this.chess = new Chess(t.fen);
+      this.board.setPosition(t.fen);
+      this.wrong(m.to, j === 'ungenau' ? 'Fast – der Zug ist noch ungenau. Es gibt Besseres.' : 'Nicht ganz – dieser Zug wäre wieder ein Fehler.');
+    })();
+    return true;
   }
 
   wrong(to, text) {
@@ -272,6 +297,7 @@ export class TaskRunner {
   solutionText() {
     const t = this.task;
     if (t.type === 'move') return 'Lösung: ' + this.sanOf(t.solutions[0], t.fen) + '.';
+    if (t.type === 'engine') return 'Bester Zug: ' + this.sanOf(t.best, t.fen) + '.';
     if (t.type === 'line') return 'Lösung: ' + this.lineSan() + '.';
     if (t.type === 'mark') return 'Gesucht war: ' + t.targets.join(', ') + '.';
     return '';
@@ -293,7 +319,7 @@ export class TaskRunner {
     const own = t.hints || [];
     if (this.hintNo < own.length) { this.say('hint', own[this.hintNo++]); return; }
     // Allgemeine Hinweise: erst die Figur, dann der Zug
-    const next = t.type === 'move' ? t.solutions[0] : t.type === 'line' ? t.line[this.lineIdx] : null;
+    const next = t.type === 'move' ? t.solutions[0] : t.type === 'line' ? t.line[this.lineIdx] : t.type === 'engine' ? t.best : null;
     if (next) {
       const step = this.hintNo++ - own.length;
       if (step === 0) { this.board.setHighlights({ goods: [next.slice(0, 2)], check: kingInCheck(this.chess) }); this.say('hint', 'Diese Figur macht den entscheidenden Zug.'); }
@@ -310,6 +336,7 @@ export class TaskRunner {
     const t = this.task;
     this.usedHint = true;
     if (t.type === 'move') { this.apply(t.solutions[0]); }
+    else if (t.type === 'engine') { this.apply(t.best); }
     else if (t.type === 'line') { for (let i = this.lineIdx; i < t.line.length; i++) this.apply(t.line[i]); }
     else if (t.type === 'mark') { this.board.setHighlights({ goods: t.targets }); }
     else if (t.type === 'choice') { this.controlsEl.children[t.answer]?.classList.add('right'); }

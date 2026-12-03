@@ -51,6 +51,16 @@
         <p class="status" id="status" aria-live="polite">Du bist am Zug.</p>
         <p class="eval-line" id="play-eval" hidden></p>
         <button type="button" class="switch" id="eval-switch" role="switch" aria-checked="true" title="Taste B"><span class="track" aria-hidden="true"><span class="knob"></span></span><span>Bewertungsleiste</span></button>
+        <div class="trainer" id="trainer">
+          <div class="seg" role="radiogroup" aria-label="Trainer">
+            <span class="seg-label">Trainer</span>
+            <button type="button" role="radio" data-tl="aus">Aus</button>
+            <button type="button" role="radio" data-tl="anfrage">Auf Anfrage</button>
+            <button type="button" role="radio" data-tl="aktiv">Aktiv</button>
+          </div>
+          <button class="btn" type="button" id="btn-hint">Hinweis</button>
+          <div class="trainer-msg" id="trainer-msg" aria-live="polite" hidden></div>
+        </div>
         <button class="btn primary analyse-btn" type="button" id="btn-analyse" hidden>Partie Zug für Zug auswerten</button>
       </div>
       <div class="sheet-wrap">
@@ -95,6 +105,7 @@
         <div class="progressbar" aria-hidden="true"><span id="an-progress"></span></div>
         <p class="count-txt" id="an-status" aria-live="polite"></p>
         <div class="scroll"><table class="data an-summary" id="an-summary"></table></div>
+        <div id="an-opening"></div>
         <div class="an-comment" id="an-comment" aria-live="polite"></div>
         <div class="navbtns" role="group" aria-label="Durch die Auswertung blättern">
           <button class="btn" type="button" data-an="first" aria-label="Zum Anfang">«</button>
@@ -180,10 +191,11 @@
       <h1>Üben</h1>
       <p class="lead">Taktikaufgaben aus der Lichess-Sammlung, nach Motiv und Schwierigkeit gefiltert.</p>
     </div>
+    <article class="panel diag-banner" id="review-banner" hidden></article>
     <div class="train-grid">
       <div class="board-col"><div class="board-frame"><div id="train-board"></div></div></div>
       <div class="panel ex-panel">
-        <div class="filters">
+        <div class="filters" id="train-filters">
           <label>Motiv<select id="train-theme"><option value="">Alle Themen</option></select></label>
           <label>Schwierigkeit<select id="train-level">
             <option value="600-899">Leicht (Wertung 600–899)</option>
