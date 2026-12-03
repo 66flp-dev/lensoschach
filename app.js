@@ -2,7 +2,7 @@
 import { Chess } from './lib/chess.js';
 import { Board, germanSan } from './board.js';
 import { EngineController } from './engine.js';
-import { LEVELS, levelById } from './levels.js';
+import { LEVELS, levelById, MAX_LEVEL, OLD_TO_NEW, ADAPT_KEY, adaptDefaults, adaptAfterGame, adaptStatus } from './levels.js';
 import { Learn } from './learn.js';
 import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
 import { EvalBar } from './evalbar.js';
@@ -11,6 +11,8 @@ import { Trainer, cachePut, LEVELS as TRAINER_LEVELS } from './trainer.js';
 import { configureSound, play, playMove } from './sound.js';
 import { Rewards, BADGES, DAILY_GOAL, celebrate, RANKS, TIERS } from './reward.js';
 import { THEME_DE } from './tasks.js';
+import { getSample, explainWithClaude, noteFailure, claudeDisabled } from './claude.js';
+import { claudeBoxInner, claudeError } from './analysis.js';
 
 {
   // ---------- Speicher (nur Komfort, Abschnitt 7: dauerhaft ab M5) ----------
@@ -25,7 +27,7 @@ import { THEME_DE } from './tasks.js';
   let currentView = 'spielen';
 
   // ---------- Einstellungen ----------
-  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true, trainer: 'anfrage', sound: true, soundMoves: true, soundFx: true, volume: 0.7, boardColors: 'design', sqLight: '#f0d9b5', sqDark: '#b58863' }, store.get('lenso.settings', {}));
+  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true, trainer: 'anfrage', sound: true, soundMoves: true, soundFx: true, volume: 0.7, boardColors: 'design', sqLight: '#f0d9b5', sqDark: '#b58863', claude: true }, store.get('lenso.settings', {}));
   const boards = [];
   // Brettfarben (Abschnitt 9): Voreinstellungen oder eigene Farben; „design“ folgt der Gestaltung
   const BOARD_COLORS = {
@@ -69,6 +71,19 @@ import { THEME_DE } from './tasks.js';
   // Und eine für die Bewertungsleiste in der Partie
   let evalEngine = null;
   const getEvalEngine = () => (evalEngine ||= new EngineController(() => {}));
+
+  // ---------- Stärkestufen: Umstellung auf 10 Stufen und automatische Anpassung (F310) ----------
+  if (store.get('lenso.levelScale', 3) !== 10) {
+    const map = (l) => OLD_TO_NEW[l] || 3;
+    const games = store.get('lenso.games', []);
+    store.set('lenso.games', games.map((g) => ({ ...g, level: map(g.level) })));
+    const cur = store.get('lenso.game', null);
+    if (cur) store.set('lenso.game', { ...cur, level: map(cur.level) });
+    if (!store.get(ADAPT_KEY, null)) store.set(ADAPT_KEY, { ...adaptDefaults(), level: cur ? map(cur.level) : 3 });
+    store.set('lenso.levelScale', 10);
+  }
+  let adapt = { ...adaptDefaults(), ...store.get(ADAPT_KEY, {}) };
+  const saveAdapt = () => store.set(ADAPT_KEY, adapt);
 
   // ---------- Motivation und Rückmeldung (Abschnitt 5.6) ----------
   const toast = (title, text) => {
@@ -189,7 +204,7 @@ import { THEME_DE } from './tasks.js';
       try { r = await trainer.checkMove({ prevFen, fen: history[history.length - 1].after, m, color: game.color, history }); } catch (e) { console.error(e); }
       if (game !== G || seq !== game.moveSeq || r.stale) return;
       trainer.ui.show(trainer.feedback(r, prevFen, m, tallyAdd(r)), r.verdict ? 'note' : 'good');
-      feedbackSound(r);
+      feedbackSound(r); offerClaude(r, prevFen, m);
       return;
     }
     game.checking = true; renderGame(false);
@@ -213,11 +228,36 @@ import { THEME_DE } from './tasks.js';
     game.checking = false;
     trainer.ui.show(trainer.feedback(r, prevFen, m, tallyAdd(r)), r.verdict || r.keptPatzer ? 'note' : 'good');
     if (!r.keptPatzer) feedbackSound(r);
+    offerClaude(r, prevFen, m);
     renderGame(false);
     maybeEngineMove();
   }
+  // Erklärung durch Claude zur Rückmeldung des Trainers (F460)
+  let trClaude = null;
+  async function offerClaude(r, prevFen, m) {
+    trClaude = null;
+    if (!settings.claude || !r.best || claudeDisabled()) return;
+    const game = G;
+    if (!(await getSample()) || game !== G) return;
+    const slot = document.querySelector('#trainer-msg [data-claude-slot]'); if (!slot) return;
+    let data; try { data = trainer.claudeData(r, prevFen, m, game.color, game.id); } catch (_) { return; }
+    trClaude = { data, slot, busy: false };
+    slot.innerHTML = '<button class="btn small claude-btn" type="button" data-tr-claude>Claude erklären lassen</button>';
+  }
+  async function askTrClaude() {
+    const T = trClaude; if (!T || T.busy) return;
+    T.busy = true;
+    const paint = (st) => { if (trClaude === T && T.slot.isConnected) T.slot.innerHTML = `<div class="claude-box">${claudeBoxInner(st)}</div>`; };
+    paint({ busy: true, text: '' });
+    try {
+      const res = await explainWithClaude(T.data, { onText: (t) => paint({ busy: true, text: t }) });
+      paint({ text: res.text, warn: res.warn });
+    } catch (err) { noteFailure(err); paint({ err: claudeError(err) }); }
+    T.busy = false;
+  }
   $('#trainer-msg').addEventListener('click', (e) => {
     const t = e.target.closest('[data-tr]'); if (t && trChoice) { trChoice(t.dataset.tr); return; }
+    if (e.target.closest('[data-tr-claude]')) { askTrClaude(); return; }
     if (e.target.closest('[data-tr-close]')) { $('#trainer-msg').hidden = true; return; }
     const mo = e.target.closest('[data-tr-more]');
     if (mo) { const open = $('#trainer-msg').classList.toggle('collapsed') === false; mo.setAttribute('aria-expanded', String(open)); mo.textContent = open ? 'Weniger ▴' : 'Warum? ▾'; return; }
@@ -244,7 +284,7 @@ import { THEME_DE } from './tasks.js';
 
   const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && !G.checking && G.chess.turn() === G.color;
 
-  function makeGame({ color = 'w', level = 1, fen = START, moves = [], result = null, reason = '', id } = {}) {
+  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id } = {}) {
     const chess = new Chess(fen);
     for (const m of moves) { try { chess.move(m); } catch (_) { break; } }
     return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false };
@@ -254,7 +294,7 @@ import { THEME_DE } from './tasks.js';
     store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason });
   }
 
-  async function newGame({ color = 'w', level = 1, fen = START } = {}) {
+  async function newGame({ color = 'w', level = adapt.level, fen = START } = {}) {
     const c = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     if (G) { G.token++; G.thinking = false; }
     G = makeGame({ color: c, level, fen });
@@ -298,6 +338,16 @@ import { THEME_DE } from './tasks.js';
     store.set('lenso.games', games.slice(0, 50));
     const o = outcome();
     setTimeout(() => play(G.reason === 'Patt' ? 'patt' : o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : 'draw'), 260);
+    // Automatische Anpassung der Stufe; der vorige Stand bleibt für ein Zurücknehmen erhalten
+    const own = G.chess.history({ verbose: true }).filter((m) => m.color === G.color).length;
+    const prev = adapt;
+    const r = adaptAfterGame(adapt, { level: G.level, outcome: o, ownMoves: own, id: G.id });
+    G.adaptMsg = '';
+    if (r.counted) {
+      G.adaptPrev = prev; adapt = r.state; saveAdapt();
+      if (r.change > 0) { G.adaptMsg = `Zwei Siege in Folge – nächste Partie auf Stufe ${adapt.level}.`; toast('Stufe ' + adapt.level, `Zwei Siege in Folge: Der Computer spielt ab jetzt auf Stufe ${adapt.level} (${levelById(adapt.level).name}).`); }
+      else if (r.change < 0) G.adaptMsg = `Nächste Partie auf Stufe ${adapt.level}, damit es wieder ausgeglichener wird.`;
+    }
     if (o === 'sieg') {
       G.points = rewards.game(G.level, o, G.id);
       celebrate($('#play-board').parentElement, { big: true, enabled: settings.effects });
@@ -307,7 +357,13 @@ import { THEME_DE } from './tasks.js';
   function gameRecord() {
     return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome() };
   }
-  function unrecord() { store.set('lenso.games', store.get('lenso.games', []).filter((g) => g.id !== G.id)); }
+  function unrecord() {
+    store.set('lenso.games', store.get('lenso.games', []).filter((g) => g.id !== G.id));
+    // Zurückgenommene Partie: Anpassung rückgängig machen, solange seither keine andere Partie zählte
+    const last = adapt.log[adapt.log.length - 1];
+    if (G.adaptPrev && last && last.id === G.id) { adapt = G.adaptPrev; saveAdapt(); }
+    G.adaptPrev = null; G.adaptMsg = '';
+  }
 
   async function maybeEngineMove() {
     if (G.result || G.chess.turn() === G.color) return;
@@ -383,7 +439,7 @@ import { THEME_DE } from './tasks.js';
         '50-Züge-Regel': 'Remis nach der 50-Züge-Regel.',
       };
       const bonus = o === 'sieg' && G.points ? ` +${G.points} Punkte.` : '';
-      return { t: (map[G.reason] || G.result) + bonus, c: o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : '' };
+      return { t: (map[G.reason] || G.result) + bonus + (G.adaptMsg ? ' ' + G.adaptMsg : ''), c: o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : '' };
     }
     if (G.checking) return { t: 'Der Trainer prüft deinen Zug …', c: '' };
     if (G.thinking) return { t: 'Der Computer denkt …', c: '' };
@@ -460,31 +516,45 @@ import { THEME_DE } from './tasks.js';
 
   // Dialog „Neue Partie“
   const dlgNew = $('#dlg-new');
-  $('#level-options').insertAdjacentHTML('beforeend', LEVELS.map((l) =>
+  $('#level-list').insertAdjacentHTML('beforeend', LEVELS.map((l) =>
     `<label class="opt"><input type="radio" name="level" value="${l.id}"><span>Stufe ${l.id}: ${esc(l.name)}<small>${esc(l.note)}</small></span></label>`).join(''));
+  const renderAdaptNote = () => {
+    const f = $('#form-new'); const lv = Number(f.level.value);
+    $('#adapt-note').textContent = !f.auto.checked ? 'Die Stufe bleibt, bis du sie hier änderst.'
+      : lv !== adapt.level ? `Du wählst von Hand Stufe ${lv}; die Anpassung geht dann von Stufe ${lv} aus.`
+      : adaptStatus(adapt);
+  };
+  $('#form-new').addEventListener('change', renderAdaptNote);
   $('#btn-new').onclick = () => {
     const f = $('#form-new');
-    f.level.value = String(G.level);
+    f.level.value = String(adapt.level);
+    f.auto.checked = adapt.auto;
     f.color.value = G.color;
+    renderAdaptNote();
     dlgNew.showModal();
+    f.querySelector(`input[name=level][value="${adapt.level}"]`)?.scrollIntoView({ block: 'nearest' });
   };
   $('#form-new').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.target;
+    const lv = Number(f.level.value);
+    if (lv !== adapt.level) { adapt.level = lv; adapt.wins = 0; adapt.losses = 0; }
+    adapt.auto = f.auto.checked; saveAdapt();
     dlgNew.close();
-    newGame({ color: f.color.value, level: f.level.value });
+    newGame({ color: f.color.value, level: lv });
   });
 
   // ---------- Lernen und Üben (Abschnitt 5) ----------
   const learn = new Learn({
     store, newBoard, rewards, settings,
     getEngine: getTrainEngine,
-    startGame: ({ color, level, fen }) => { newGame({ color, level, fen }); location.hash = 'spielen'; },
+    startGame: ({ color, level, fen }) => { newGame({ color, level: level === 'auto' || !level ? adapt.level : level, fen }); location.hash = 'spielen'; },
+    currentLevel: () => adapt.level,
   });
   learn.load();
 
   // ---------- Nachanalyse (Abschnitt 6.3) ----------
-  const analysis = new Analysis({ store, newBoard, getEngine: getAnEngine });
+  const analysis = new Analysis({ store, newBoard, getEngine: getAnEngine, claudeOn: () => settings.claude });
   analysis.onLesson = (id) => { location.hash = 'lernen'; learn.openLesson(id); };
   function openAnalysis(game, from) {
     analysis.from = from;
@@ -539,7 +609,8 @@ import { THEME_DE } from './tasks.js';
     $('#tiles').innerHTML = [['Partien', games.length], ['Siege', count('sieg')], ['Remis', count('remis')], ['Niederlagen', count('niederlage')]]
       .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
     $('#by-level').innerHTML = '<thead><tr><th>Stufe</th><th class="num">Partien</th><th class="num">Siege</th><th class="num">Remis</th><th class="num">Niederlagen</th></tr></thead><tbody>' +
-      LEVELS.map((l) => { const a = games.filter((g) => g.level === l.id); return `<tr><td>${l.id} · ${esc(l.name)}</td><td class="num">${a.length}</td><td class="num">${count('sieg', a)}</td><td class="num">${count('remis', a)}</td><td class="num">${count('niederlage', a)}</td></tr>`; }).join('') + '</tbody>';
+      LEVELS.filter((l) => l.id === adapt.level || games.some((g) => g.level === l.id)).map((l) => { const a = games.filter((g) => g.level === l.id); return `<tr${l.id === adapt.level ? ' class="cur"' : ''}><td>${l.id} · ${esc(l.name)}${l.id === adapt.level ? ' <span class="chip">aktuell</span>' : ''}</td><td class="num">${a.length}</td><td class="num">${count('sieg', a)}</td><td class="num">${count('remis', a)}</td><td class="num">${count('niederlage', a)}</td></tr>`; }).join('') + '</tbody>';
+    $('#adapt-line').textContent = `Aktuelle Stufe: ${adapt.level} (${levelById(adapt.level).name}). ` + adaptStatus(adapt);
     const label = { sieg: 'Sieg', remis: 'Remis', niederlage: 'Niederlage' };
     const nMoves = (g) => (Array.isArray(g.moves) ? Math.ceil(g.moves.length / 2) : g.moves);
     $('#recent').innerHTML = games.length ? '<thead><tr><th>Datum</th><th>Farbe</th><th>Stufe</th><th>Ergebnis</th><th>Grund</th><th class="num">Züge</th><th>Auswertung</th></tr></thead><tbody>' +
@@ -576,7 +647,7 @@ import { THEME_DE } from './tasks.js';
     fSet.showLegal.checked = settings.showLegal;
     fSet.coords.checked = settings.coords;
     fSet.animate.checked = settings.animate;
-    fSet.effects.checked = settings.effects;
+    fSet.effects.checked = settings.effects; fSet.claude.checked = settings.claude;
     fSet.showEval.checked = settings.showEval;
     fSet.sound.checked = settings.sound; fSet.soundMoves.checked = settings.soundMoves; fSet.soundFx.checked = settings.soundFx;
     fSet.volume.value = Math.round(settings.volume * 100);
@@ -588,7 +659,7 @@ import { THEME_DE } from './tasks.js';
     settings.showLegal = fSet.showLegal.checked;
     settings.coords = fSet.coords.checked;
     settings.animate = fSet.animate.checked;
-    settings.effects = fSet.effects.checked;
+    settings.effects = fSet.effects.checked; settings.claude = fSet.claude.checked;
     settings.showEval = fSet.showEval.checked;
     settings.sound = fSet.sound.checked; settings.soundMoves = fSet.soundMoves.checked; settings.soundFx = fSet.soundFx.checked;
     settings.volume = Number(fSet.volume.value) / 100;

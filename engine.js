@@ -162,12 +162,12 @@ function search(c, depth, alpha, beta) {
 }
 function builtinMove(fen, level) {
   const c = new Chess(fen);
-  const depth = level.id >= 3 ? 3 : 2;
+  const depth = level.id >= 6 ? 3 : 2;
   const cands = [];
   for (const m of c.moves({ verbose: true })) {
     c.move(m);
     cands.push({ move: m.from + m.to + (m.promotion || ''), score: -search(c, depth - 1, -1e9, 1e9) });
     c.undo();
   }
-  return pickMove(cands, { ...level, limitElo: null, keep: level.keep ?? 30, slip: level.slip ?? 0, slipMax: level.slipMax ?? 30 });
+  return pickMove(cands, { ...level, kind: 'pick', keep: level.keep ?? 30, slip: level.slip ?? 0, slipMax: level.slipMax ?? 30 });
 }

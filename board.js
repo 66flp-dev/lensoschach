@@ -166,6 +166,7 @@ export class Board {
       d.classList.toggle('check', h.check === sq);
       d.classList.toggle('good', h.good === sq || !!h.goods?.includes(sq));
       d.classList.toggle('bad', h.bad === sq || !!h.bads?.includes(sq));
+      d.classList.toggle('mark', !!h.marks?.includes(sq));
       d.classList.toggle('sel', this.selected === sq);
       d.classList.remove('dot', 'cap');
     }

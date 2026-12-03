@@ -1,6 +1,6 @@
 // LensoSchach – Service Worker: hält alle Dateien für den Offline-Betrieb vor.
-// Version 04022e8fba12 (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
-const CACHE = 'lensoschach-04022e8fba12';
+// Version 4f2c7b986795 (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
+const CACHE = 'lensoschach-4f2c7b986795';
 const FILES = [
  "./",
  "analysis.js",
@@ -8,9 +8,11 @@ const FILES = [
  "app.js",
  "backup.js",
  "board.js",
+ "claude.js",
  "engine.js",
  "evalbar.js",
  "explain.js",
+ "features.js",
  "index.html",
  "learn.js",
  "levels.js",

@@ -30,9 +30,10 @@ export const BADGES = [
   { id: 'erste-lektion', name: 'Erste Lektion', text: 'Eine Lektion bestanden' },
   { id: 'drei-sterne', name: 'Drei Sterne', text: 'Eine Lektion fehlerfrei abgeschlossen' },
   { id: 'diagnose', name: 'Standort bestimmt', text: 'Den Diagnosetest abgeschlossen' },
-  { id: 'sieg-1', name: 'Erster Sieg', text: 'Stufe 1 besiegt' },
-  { id: 'sieg-2', name: 'Aufsteiger', text: 'Stufe 2 besiegt' },
-  { id: 'sieg-3', name: 'Bezwinger', text: 'Stufe 3 besiegt' },
+  { id: 'sieg-1', name: 'Erster Sieg', text: 'Den Computer zum ersten Mal besiegt' },
+  { id: 'sieg-2', name: 'Aufsteiger', text: 'Stufe 5 oder höher besiegt' },
+  { id: 'sieg-3', name: 'Bezwinger', text: 'Stufe 8 oder höher besiegt' },
+  { id: 'sieg-10', name: 'Meisterbezwinger', text: 'Stufe 10 besiegt' },
 ];
 
 const PRAISE = ['Stark!', 'Genau gesehen!', 'Sauber gelöst!', 'Präzise!', 'Bravo!', 'Ausgezeichnet!', 'Volltreffer!', 'So geht das!', 'Klasse!'];
@@ -127,9 +128,12 @@ export class Rewards {
     const won = this.s.won || (this.s.won = []);
     if (id && won.includes(id)) return 0;
     if (id) this.s.won = [...won, id].slice(-100);
-    const pts = 20 * level;
+    const pts = 10 * level;
     this.s.points += pts;
-    this.award('sieg-' + level);
+    this.award('sieg-1');
+    if (level >= 5) this.award('sieg-2');
+    if (level >= 8) this.award('sieg-3');
+    if (level >= 10) this.award('sieg-10');
     this.save();
     return pts;
   }

@@ -21,8 +21,8 @@ const BLOCKS = [
 const PASS = 0.8;
 
 export class Learn {
-  constructor({ store, newBoard, rewards, getEngine, startGame, settings }) {
-    Object.assign(this, { store, rewards, getEngine, startGame, settings });
+  constructor({ store, newBoard, rewards, getEngine, startGame, settings, currentLevel }) {
+    Object.assign(this, { store, rewards, getEngine, startGame, settings, currentLevel });
     this.progress = Object.assign({ lessons: {}, diagnosis: null, train: {} }, store.get('lenso.progress', {}));
     this.lessonBoard = newBoard($('#lesson-board'), {});
     this.diagBoard = newBoard($('#diag-board'), {});
@@ -245,13 +245,15 @@ export class Learn {
     $('#res-again').onclick = () => this.showStep(2);
   }
 
+  applyLevel(A) { return A.level === 'auto' || !A.level ? (this.currentLevel ? this.currentLevel() : 3) : A.level; }
+
   runApply() {
     const A = this.L.apply;
     if (A.type === 'game') {
       $('#lesson-body').innerHTML = `<p class="kicker">Anwenden</p><p class="prompt">${esc(A.text)}</p>
-        <button class="btn primary" type="button" id="apply-game">Partie gegen Stufe ${A.level} starten</button>`;
+        <button class="btn primary big" type="button" id="apply-game">Partie gegen Stufe ${this.applyLevel(A)} starten</button>`;
       this.lessonBoard.setOrientation('w'); this.lessonBoard.setPosition(new Chess().fen(), { animate: false });
-      $('#apply-game').onclick = () => this.startGame({ color: 'w', level: A.level });
+      $('#apply-game').onclick = () => this.startGame({ color: 'w', level: this.applyLevel(A) });
       return;
     }
     this.taskPanel('Anwenden gegen den Computer', A.text);

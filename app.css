@@ -139,6 +139,7 @@ main { max-width: 1320px; margin: 0 auto; }
 .b-sq.sel::after { background: var(--sel); }
 .b-sq.good::after { background: rgba(31, 160, 85, .55); }
 .b-sq.bad::after { background: rgba(214, 45, 32, .5); }
+.b-sq.mark { box-shadow: inset 0 0 0 4px rgba(37, 99, 235, .9); }
 .b-sq.check { background-image: radial-gradient(circle, rgba(235, 30, 30, .95) 0%, rgba(235, 30, 30, .55) 35%, rgba(235, 30, 30, 0) 72%) !important; }
 .b-sq.dot::before { width: 30%; height: 30%; left: 35%; top: 35%; border-radius: 50%; background: rgba(20, 20, 20, .26); z-index: 1; }
 .b-sq.cap::before { inset: 4%; border-radius: 50%; border: 5px solid rgba(20, 20, 20, .26); z-index: 1; }
@@ -548,3 +549,40 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
   .daily .d-word { display: none; }
   .top-actions { gap: 6px; }
 }
+
+/* Stärkestufen (F310) */
+.level-list { max-height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 2px 12px; margin-top: 6px; }
+.level-list .opt { border-bottom: 1px solid var(--line); }
+.level-list .opt:last-child { border-bottom: 0; }
+.level-list .opt:has(input:checked) span { font-weight: 600; }
+.adapt-opt { padding-top: 2px; }
+.adapt-note { margin: 2px 0 4px 30px; color: var(--accent); font-size: 14px; min-height: 1.2em; }
+.adapt-line { margin: 0 0 8px; color: var(--muted); }
+#by-level tr.cur td { font-weight: 600; }
+
+/* Stellungsmerkmale in der Auswertung (F420) */
+.an-feat { margin: 10px 0 4px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px; background: var(--panel); }
+.an-feat summary { cursor: pointer; font-weight: 600; padding: 8px 0; min-height: 30px; }
+.an-feat .feat-new { margin: 2px 0 8px; }
+.an-feat .feat-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; padding-bottom: 8px; }
+.an-feat h4 { margin: 4px 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+.an-feat ul { list-style: none; margin: 0; padding: 0; }
+.an-feat li button { all: unset; display: block; cursor: pointer; padding: 5px 6px; border-radius: 8px; line-height: 1.35; }
+.an-feat li button:hover, .an-feat li button:focus-visible, .an-feat li button[aria-pressed=true] { background: var(--panel-2); outline: none; }
+.an-feat li .sg { display: inline-block; width: 1.2em; font-weight: 700; }
+.an-feat li.f-plus .sg { color: var(--good); }
+.an-feat li.f-minus .sg { color: var(--bad, #c0392b); }
+.an-feat li.f-info .sg { color: var(--muted); }
+.an-feat .none { color: var(--muted); padding: 5px 6px; }
+.an-feat .fine { margin: 0 0 8px; }
+@media (max-width: 600px) { .an-feat .feat-cols { grid-template-columns: 1fr; } }
+
+/* Erklärung durch Claude (F460) */
+.claude-btn { margin-top: 8px; }
+.claude-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); border-left: 4px solid var(--accent); }
+.claude-box p { margin: 0 0 6px; }
+.claude-box p:last-child { margin-bottom: 0; }
+.claude-head { font-weight: 600; }
+.claude-head span { font-weight: 400; color: var(--muted); font-size: 14px; }
+.claude-warn { color: var(--warn-ink); font-size: 14px; }
+.claude-err { color: var(--muted); }

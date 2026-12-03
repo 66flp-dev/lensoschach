@@ -160,7 +160,7 @@
  ],
  "apply": {
   "type": "game",
-  "level": 2,
-  "text": "Spiele eine Partie gegen Stufe 2 und bring mindestens einen Turm auf eine offene oder halboffene Linie."
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe und bring mindestens einen Turm auf eine offene oder halboffene Linie."
  }
 }

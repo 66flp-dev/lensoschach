@@ -117,6 +117,7 @@
         <div class="scroll"><table class="data an-summary" id="an-summary"></table></div>
         <div id="an-opening"></div>
         <div class="an-comment" id="an-comment" aria-live="polite"></div>
+        <div id="an-feat"></div>
         <div class="navbtns" role="group" aria-label="Durch die Auswertung blättern">
           <button class="btn" type="button" data-an="first" aria-label="Zum Anfang">«</button>
           <button class="btn" type="button" data-an="prev" aria-label="Einen Zug zurück">‹</button>
@@ -265,6 +266,7 @@
     <div class="tiles" id="tiles"></div>
     <div class="panel">
       <h2 class="sub">Nach Stärkestufe</h2>
+      <p class="adapt-line" id="adapt-line"></p>
       <div class="scroll"><table class="data" id="by-level"></table></div>
     </div>
     <div class="panel">
@@ -286,7 +288,11 @@
       <label class="opt"><input type="radio" name="color" value="b"> Schwarz</label>
       <label class="opt"><input type="radio" name="color" value="random"> Zufall</label>
     </fieldset>
-    <fieldset id="level-options"><legend>Stärke des Computers</legend></fieldset>
+    <fieldset id="level-options"><legend>Stärke des Computers</legend>
+      <label class="opt adapt-opt"><input type="checkbox" name="auto"> <span>Stufe automatisch anpassen<small>Zwei Siege in Folge: eine Stufe höher. Zwei Niederlagen in Folge: eine Stufe tiefer.</small></span></label>
+      <p class="adapt-note" id="adapt-note" aria-live="polite"></p>
+      <div class="level-list" id="level-list"></div>
+    </fieldset>
     <div class="dlg-actions">
       <button class="btn" type="button" data-close>Abbrechen</button>
       <button class="btn primary" type="submit">Partie starten</button>
@@ -339,6 +345,7 @@
     <fieldset>
       <legend>Rückmeldung</legend>
       <label class="opt"><input type="checkbox" name="effects"><span>Erfolgseffekte<small>Konfetti und Leuchten nach gelösten Aufgaben. Bei reduzierter Bewegung im System nur Leuchten.</small></span></label>
+      <label class="opt"><input type="checkbox" name="claude"><span>Erklärungen durch Claude anbieten<small>Ein Knopf in Auswertung und Trainer schickt die Stellung und die Daten der Engine an Claude, das daraus eine Erklärung in Worten formuliert. Die Züge kommen immer von der Engine. Beim ersten Mal fragt Claude nach deiner Zustimmung. In der iPhone-App nicht verfügbar.</small></span></label>
     </fieldset>
     <p class="fine">Hell oder dunkel folgt der Einstellung deines Systems.</p>
     <fieldset class="backup">

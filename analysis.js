@@ -4,11 +4,14 @@
 // von 0,1/0,2/0,3 auf der Skala −1 … +1 (= 5/10/15 Prozentpunkte Gewinnwahrscheinlichkeit).
 
 import { Chess } from './lib/chess.js';
+import { levelById } from './levels.js';
 import { germanSan } from './board.js';
 import { material } from './tasks.js';
 import { EvalBar } from './evalbar.js';
 import { detectMotifs } from './motifs.js';
 import { openingReport } from './trainer.js';
+import { positionFeatures, featureDiff } from './features.js';
+import { getSample, explainWithClaude, noteFailure, claudeDisabled } from './claude.js';
 import { explainMove } from './explain.js';
 import { playMove } from './sound.js';
 
@@ -122,6 +125,21 @@ export async function runAnalysis(engine, P, rec, { onStep = () => {}, isCancell
 // ---------- Texte ----------
 const GLYPH = { ungenau: '?!', fehler: '?', patzer: '??' };
 const LABEL = { ungenau: 'Ungenauigkeit', fehler: 'Fehler', patzer: 'Patzer' };
+function claudeBoxInner(st) {
+  if (st.err) return `<p class="claude-err">${esc(st.err)}</p>`;
+  const head = '<p class="claude-head">Erklärung von Claude <span>auf Grundlage der Engine-Daten</span></p>';
+  if (st.busy && !st.text) return head + '<p class="empty">Claude schreibt …</p>';
+  const warn = st.warn && st.warn.length ? `<p class="claude-warn">Achtung: Claude nennt ${st.warn.length === 1 ? 'den Zug' : 'die Züge'} ${esc(st.warn.join(', '))}, ${st.warn.length === 1 ? 'der' : 'die'} nicht aus der Engine-Analyse ${st.warn.length === 1 ? 'stammt' : 'stammen'}. Im Zweifel gilt die Engine.</p>` : '';
+  return head + `<p>${esc(st.text)}</p>` + warn;
+}
+export function claudeError(err) {
+  if (err && err.code === 'not_granted') return 'Ohne Zustimmung bleibt es bei den Erklärungen der App.';
+  if (err && err.code === 'rate_limited') return 'Gerade zu viele Anfragen an Claude – bitte später noch einmal versuchen.';
+  if (err && err.code === 'unavailable') return 'Claude ist hier nicht verfügbar – es bleibt bei den Erklärungen der App.';
+  return 'Claude ist gerade nicht erreichbar – es bleibt bei den Erklärungen der App.';
+}
+export { claudeBoxInner };
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 export function fmtEval(v) {
@@ -170,8 +188,10 @@ function materialLoss(fen, pv, color) {
 
 // ---------- Oberfläche ----------
 export class Analysis {
-  constructor({ store, newBoard, getEngine }) {
-    Object.assign(this, { store, getEngine });
+  constructor({ store, newBoard, getEngine, claudeOn = () => true }) {
+    Object.assign(this, { store, getEngine, claudeOn });
+    this.claudeOk = false; this.cl = null;
+    getSample().then((s) => { this.claudeOk = !!s; if (s && this.P) this.renderPly(); });
     this.$ = (s) => document.querySelector(s);
     this.board = newBoard(this.$('#an-board'), {});
     this.board.setInteractive(false);
@@ -195,8 +215,19 @@ export class Analysis {
       const n = this.P.fens.length - 1;
       this.go({ first: 0, prev: this.ply - 1, next: this.ply + 1, last: n }[b.dataset.an]);
     });
-    $('#an-comment').addEventListener('click', (e) => { if (e.target.closest('[data-alt]')) { this.alt = !this.alt; this.renderPly(); } });
+    $('#an-comment').addEventListener('click', (e) => {
+      if (e.target.closest('[data-alt]')) { this.alt = !this.alt; this.renderPly(); }
+      if (e.target.closest('[data-claude]')) this.askClaude(this.ply);
+    });
     for (const id of ['#an-comment', '#an-moments']) $(id).addEventListener('click', (e) => { const l = e.target.closest('[data-lesson]'); if (l && this.onLesson) { e.stopPropagation(); this.onLesson(l.dataset.lesson); } });
+    $('#an-feat').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-feat]'); if (!btn) return;
+      const sqs = btn.dataset.feat ? btn.dataset.feat.split(',') : [];
+      const same = this.mark && this.mark.key === btn.dataset.key && this.mark.ply === this.ply;
+      this.mark = same || !sqs.length ? null : { key: btn.dataset.key, ply: this.ply, sqs };
+      this.renderPly();
+    });
+    $('#an-feat').addEventListener('toggle', (e) => { if (e.target.matches('details')) this.store.set('lenso.anFeat', e.target.open); }, true);
     $('#an-arrow').checked = this.showArrow;
     $('#an-arrow').onchange = (e) => { this.showArrow = e.target.checked; this.store.set('lenso.anArrow', this.showArrow); this.renderPly(); };
     $('#an-flip').onclick = () => { this.board.flip(); this.renderBar(); };
@@ -224,7 +255,7 @@ export class Analysis {
     this.store.set('lenso.analysis.open', game);
     this.ply = this.P.fens.length - 1; this.alt = false; this.mcache = new Map();
     this.board.setOrientation(game.color);
-    const lv = ['', 'Einstieg', 'Fortgeschritten', 'Stark'][game.level] || '';
+    const lv = game.level ? levelById(game.level).name : '';
     const res = { sieg: 'gewonnen', niederlage: 'verloren', remis: 'remis' }[game.outcome] || '';
     this.$('#an-kicker').textContent = `${new Date(game.date || game.id).toLocaleDateString('de-DE')} · Du mit ${game.color === 'w' ? 'Weiß' : 'Schwarz'} gegen Stufe ${game.level}${lv ? ' (' + lv + ')' : ''}`;
     this.$('#an-result').textContent = `${game.result}${res ? ' – ' + res : ''}${game.reason ? ' (' + game.reason + ')' : ''} · ${Math.ceil(this.P.moves.length / 2)} Züge`;
@@ -416,17 +447,44 @@ export class Analysis {
     b.setPosition(fen, { animate: true });
     const c = new Chess(fen);
     const check = c.inCheck() ? c.findPiece({ type: 'k', color: c.turn() })[0] : null;
+    const marks = this.mark && this.mark.ply === k && !alt ? this.mark.sqs : undefined;
     if (alt) {
       b.setHighlights({ check });
       b.setArrows([[I.m.from, I.m.to, 'bad'], [I.best.slice(0, 2), I.best.slice(2, 4)]]);
     } else {
       const m = k > 0 ? P.moves[k - 1] : null;
-      b.setHighlights({ last: m ? [m.from, m.to] : null, check, ...(I?.ready && I.j ? { bad: m.to } : {}) });
+      b.setHighlights({ last: m ? [m.from, m.to] : null, check, marks, ...(I?.ready && I.j ? { bad: m.to } : {}) });
       const nb = this.rec.pv[k]?.[0];
       b.setArrows(this.showArrow && nb && k < P.fens.length ? [[nb.slice(0, 2), nb.slice(2, 4)]] : []);
     }
     this.renderBar();
     this.$('#an-comment').innerHTML = this.comment(k, I, alt);
+    this.$('#an-feat').innerHTML = this.featBlock(k);
+  }
+
+  // Stellungsmerkmale der gezeigten Stellung (F420); Klick markiert die Felder am Brett
+  featBlock(k) {
+    const P = this.P; const fen = P.fens[k]; const me = this.game.color;
+    const F = positionFeatures(fen);
+    const who = (side) => (side === me ? 'bei dir' : 'beim Computer');
+    const sign = { plus: '+', minus: '−', info: '·' };
+    const li = (f) => {
+      const key = (f.side || '-') + f.key; const on = this.mark && this.mark.ply === k && this.mark.key === key;
+      return `<li class="f-${f.kind}"><button type="button" data-feat="${f.squares.join(',')}" data-key="${esc(key)}" aria-pressed="${on ? 'true' : 'false'}"><span class="sg" aria-hidden="true">${sign[f.kind]}</span>${esc(f.text)}</button></li>`;
+    };
+    const col = (title, list) => `<div><h4>${title}</h4>${list.length ? `<ul>${list.map(li).join('')}</ul>` : '<p class="none">nichts Auffälliges</p>'}</div>`;
+    let neu = '';
+    if (k > 0) {
+      const d = featureDiff(P.fens[k - 1], fen);
+      const items = d.added.map((f) => (f.side ? `${f.text} (${who(f.side)})` : f.text));
+      if (items.length) neu = `<p class="feat-new"><b>Neu durch ${esc(this.moveName(k))}:</b> ${esc(items.join('; '))}.</p>`;
+    }
+    const n = F.w.length + F.b.length + F.open.length;
+    const open = this.store.get('lenso.anFeat', false);
+    const lines = F.open.length ? `<div class="feat-cols" style="grid-template-columns:1fr"><div><h4>Linien</h4><ul>${F.open.map(li).join('')}</ul></div></div>` : '';
+    return `<details class="an-feat"${open ? ' open' : ''}><summary>Stellungsmerkmale${n ? ` (${n})` : ''}</summary>${neu}
+      <div class="feat-cols">${col(me === 'w' ? 'Du (Weiß)' : 'Du (Schwarz)', F[me])}${col(me === 'w' ? 'Computer (Schwarz)' : 'Computer (Weiß)', F[me === 'w' ? 'b' : 'w'])}</div>${lines}
+      <p class="fine">Merkmale beschreiben die Stellung, sie bewerten sie nicht: Ob ein Isolani schwach oder ein Läuferpaar stark ist, hängt von der Stellung ab. Tippe auf ein Merkmal, um die Felder am Brett zu sehen.</p></details>`;
   }
 
   comment(k, I, alt) {
@@ -487,6 +545,53 @@ export class Analysis {
     const body = parts.filter(Boolean).join(' ');
     const chipRow = chips ? `<div class="chips">${chips}</div>` : '';
     return `${head}<p><strong>${name}</strong> <span class="who">${mine ? 'dein Zug' : 'Computer'}</span></p>${body ? `<p>${body}</p>` : ''}
-      ${chipRow}<p class="an-eval">Bewertung danach ${fmtEval(I.next)} · ${evalWords(I.next)}</p>${altNote}${altBtn}`;
+      ${chipRow}<p class="an-eval">Bewertung danach ${fmtEval(I.next)} · ${evalWords(I.next)}</p>${altNote}${altBtn}${this.claudeBlock(k)}`;
+  }
+
+  // ---------- Erklärung durch Claude (F460) ----------
+  claudeKey(k) { return `${this.game.id}:${k}`; }
+  claudeBlock(k) {
+    if (!this.claudeOk || !this.claudeOn() || claudeDisabled()) return '';
+    const st = this.cl && this.cl.key === this.claudeKey(k) ? this.cl : null;
+    if (!st) return '<button class="btn small claude-btn" type="button" data-claude>Claude erklären lassen</button>';
+    return `<div class="claude-box" id="an-claude">${claudeBoxInner(st)}</div>`;
+  }
+  claudeData(k) {
+    const P = this.P; const I = this.info(k); const fen = P.fens[k - 1]; const color = I.m.color;
+    const mine = color === this.game.color;
+    const pv0 = this.rec.pv[k - 1] || []; const pv1 = this.rec.pv[k] || [];
+    const mo = this.motifsOf(k);
+    let rules = [];
+    if (I.j) { try { rules = explainMove({ prevFen: fen, played: I.m.uci, best: I.best, afterPv: pv1, beforeV: I.prev, afterV: I.next, color, who: mine ? 'du' : 'computer' }); } catch (_) { rules = []; } }
+    const F = positionFeatures(P.fens[k]);
+    const features = [...F.w.map((f) => 'Weiß: ' + f.text), ...F.b.map((f) => 'Schwarz: ' + f.text), ...F.open.map((f) => f.text)];
+    return {
+      key: this.claudeKey(k), fen, side: color === 'w' ? 'Weiß' : 'Schwarz', mover: mine ? 'du' : 'computer',
+      played: this.moveName(k),
+      best: I.best && I.best !== I.m.uci ? lineText(fen, [I.best], 1) : '',
+      bestLine: pv0.length ? lineText(fen, pv0, 6) : '',
+      replyLine: pv1.length ? lineText(P.fens[k], pv1, 6) : '',
+      verdict: I.j ? LABEL[I.j] : I.isBest ? 'bester Zug' : 'guter Zug',
+      evalBefore: fmtEval(pov(I.prev, color)), evalAfter: fmtEval(pov(I.next, color)),
+      winBefore: Math.round(winPct(pov(I.prev, color))), winAfter: Math.round(winPct(pov(I.next, color))),
+      motifs: [mo.missed && `verpasst – ${mo.missed.text}`, mo.refute && `Widerlegung – ${mo.refute.text}`].filter(Boolean),
+      rules, features,
+    };
+  }
+  async askClaude(k) {
+    const I = this.info(k); if (!I || !I.ready) return;
+    const key = this.claudeKey(k);
+    if (this.cl && this.cl.key === key && this.cl.busy) return;
+    this.cl = { key, busy: true, text: '' };
+    this.renderPly();
+    const paint = () => { const el = document.getElementById('an-claude'); if (el && this.cl && this.cl.key === key) el.innerHTML = claudeBoxInner(this.cl); };
+    try {
+      const r = await explainWithClaude(this.claudeData(k), { onText: (t) => { if (this.cl?.key === key) { this.cl.text = t; paint(); } } });
+      if (this.cl?.key === key) this.cl = { key, text: r.text, warn: r.warn };
+    } catch (err) {
+      noteFailure(err);
+      if (this.cl?.key === key) this.cl = { key, err: claudeError(err) };
+    }
+    paint();
   }
 }

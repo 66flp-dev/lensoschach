@@ -13,6 +13,7 @@ export const LEVELS = {
 
 import { Chess } from './lib/chess.js';
 import { detectMotifs } from './motifs.js';
+import { planAdvice, positionFeatures } from './features.js';
 import { explainMove } from './explain.js';
 import { judge, whiteValue, winPct, lineText, terminalValue, isMateV, mateIn, fmtEval } from './analysis.js';
 
@@ -116,6 +117,8 @@ export class Trainer {
     const kingHome = c.findPiece({ type: 'k', color })[0] === (color === 'w' ? 'e1' : 'e8');
     if (moveNo <= 12 && undeveloped >= 2) return 'Keine Taktik in Sicht. <b>Entwickle deine Leichtfiguren</b> – noch stehen ' + undeveloped + ' auf der Grundreihe.';
     if (moveNo <= 15 && kingHome && (castled.k || castled.q)) return 'Keine Taktik in Sicht. <b>Bring deinen König in Sicherheit</b> – rochiere, solange es geht.';
+    const plan = planAdvice(fen, color);
+    if (plan) return 'Keine direkte Taktik in Sicht. Allgemeiner Plan: ' + plan.text;
     return 'Keine direkte Taktik in Sicht. Verbessere deine am schlechtesten stehende Figur oder besetze eine offene Linie.';
   }
 
@@ -169,8 +172,30 @@ export class Trainer {
     } else if (r.isBest) parts.push(`<p class="tr-head j-best">✓ Bester Zug: ${name}</p>`);
     else parts.push(`<p class="tr-head j-good">✓ Guter Zug: ${name}</p><p class="tr-small">Die Engine bevorzugt knapp ${esc(lineText(prevFen, [r.best], 1))}.</p>`);
     if (r.missed) parts.push(`<p class="tr-head j-fehler">Verpasste Chance</p><p>Der Computer hatte mit ${esc(r.missed.san)} einen Fehler gemacht. ${esc(lineText(r.missed.fen, [r.missed.best], 1))} hätte ${r.missed.motif ? esc(r.missed.motif.label) + ' genutzt' : 'ihn bestraft'}.</p>${this.lessonBtn(r.missed.motif)}`);
+    if (r.best) parts.push('<div class="tr-claude" data-claude-slot></div>');
     if (tally) parts.push(`<p class="tr-tally">Bisher: ${tally.best} × bester Zug · ${tally.gut} × gut · ${tally.ungenau} × ?! · ${tally.fehler} × ? · ${tally.patzer} × ??</p>`);
     return parts.join('');
+  }
+
+  // Daten für eine Erklärung durch Claude (F460) – nur Engine-Ergebnisse und Regeln der App
+  claudeData(r, prevFen, m, color, gameId) {
+    const uci = m.from + m.to + (m.promotion || '');
+    const c = new Chess(prevFen); c.move(m); const fen = c.fen();
+    const pv = (v) => (color === 'w' ? v : -v);
+    const v = r.keptPatzer ? 'patzer' : r.verdict;
+    const F = positionFeatures(fen);
+    return {
+      key: `tr:${gameId}:${prevFen}:${uci}`, fen: prevFen, side: color === 'w' ? 'Weiß' : 'Schwarz', mover: 'du',
+      played: lineText(prevFen, [uci], 1),
+      best: r.best && r.best !== uci ? lineText(prevFen, [r.best], 1) : '',
+      bestLine: r.before?.pv?.length ? lineText(prevFen, r.before.pv, 6) : '',
+      replyLine: r.after?.pv?.length ? lineText(fen, r.after.pv, 6) : '',
+      verdict: v ? LABEL[v] : r.isBest ? 'bester Zug' : 'guter Zug',
+      evalBefore: fmtEval(pv(r.before.v)), evalAfter: fmtEval(pv(r.after.v)),
+      winBefore: Math.round(winPct(pv(r.before.v))), winAfter: Math.round(winPct(pv(r.after.v))),
+      motifs: [r.missedMotif && `verpasst – ${r.missedMotif.text}`, r.refute && `Motiv des Gegners – ${r.refute.text}`].filter(Boolean),
+      rules: r.explain || [], features: [...F.w.map((f) => 'Weiß: ' + f.text), ...F.b.map((f) => 'Schwarz: ' + f.text), ...F.open.map((f) => f.text)],
+    };
   }
 
   // Nach dem Zug des Computers: Hat er einen Fehler gemacht? (für den Hinweis auf verpasste Chancen)

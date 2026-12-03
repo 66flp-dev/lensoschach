@@ -190,7 +190,7 @@
  ],
  "apply": {
   "type": "game",
-  "level": 1,
-  "text": "Spiele eine Partie gegen Stufe 1. Mach vor jedem Zug den Kontrollblick: Was droht? Was hängt?"
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Mach vor jedem Zug den Kontrollblick: Was droht? Was hängt?"
  }
 }

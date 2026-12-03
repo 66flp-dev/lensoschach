@@ -6,6 +6,7 @@ import { Chess } from './lib/chess.js';
 import { germanSan } from './board.js';
 import { winPct, lineText } from './analysis.js';
 import { material } from './tasks.js';
+import { structuralChanges } from './features.js';
 
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 99 };
 const ACC = { p: 'den Bauern', n: 'den Springer', b: 'den Läufer', r: 'den Turm', q: 'die Dame', k: 'den König' };
@@ -85,6 +86,9 @@ export function moveFeatures(fen, uci) {
   }
   const rb = before.getCastlingRights(color); const ra = c.getCastlingRights(color);
   if ((rb.k || rb.q) && !(ra.k || ra.q) && !/[kq]/.test(m.flags)) neg.push('kostet das Rochaderecht');
+  // Bauernstruktur und Läuferpaar (F420)
+  const sc = structuralChanges(fen, c.fen(), color);
+  pos.push(...sc.pos); neg.push(...sc.neg);
   return { san: germanSan(m.san), pos, neg, move: m, after: c };
 }
 
@@ -107,7 +111,7 @@ export function explainMove({ prevFen, played, best, afterPv = [], beforeV, afte
   const f = moveFeatures(prevFen, played);
   if (!f) return out;
   const du = who === 'du';
-  if (f.neg.length) out.push(`${du ? 'Dein' : 'Sein'} Zug ${f.san} ${joinDe(f.neg)}.`);
+  if (f.neg.length) out.push(`${du ? 'Dein' : 'Sein'} Zug ${f.san} ${joinDe(f.neg.slice(0, 3))}.`);
   const fen = f.after.fen();
   if (afterPv.length) {
     const r = moveFeatures(fen, afterPv[0]);
@@ -124,7 +128,7 @@ export function explainMove({ prevFen, played, best, afterPv = [], beforeV, afte
   if (beforeV !== undefined && afterV !== undefined) {
     const pov = (v) => (color === 'w' ? v : -v);
     const a = Math.round(winPct(pov(beforeV))); const z = Math.round(winPct(pov(afterV)));
-    if (a !== z) out.push(`${du ? 'Deine' : 'Seine'} Gewinnaussichten laut Engine sinken damit von ${a} % auf ${z} %.`);
+    if (z < a) out.push(`${du ? 'Deine' : 'Seine'} Gewinnaussichten laut Engine sinken damit von ${a} % auf ${z} %.`);
   }
   if (out.length <= 1 && !f.neg.length) out.unshift('Der Unterschied ist eher stellungsbedingt als taktisch.');
   return out;
