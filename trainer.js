@@ -13,6 +13,7 @@ export const LEVELS = {
 
 import { Chess } from './lib/chess.js';
 import { detectMotifs } from './motifs.js';
+import { explainMove } from './explain.js';
 import { judge, whiteValue, winPct, lineText, terminalValue, isMateV, mateIn, fmtEval } from './analysis.js';
 
 const LABEL = { ungenau: 'Ungenauigkeit', fehler: 'Fehler', patzer: 'Patzer' };
@@ -138,6 +139,7 @@ export class Trainer {
     out.refute = j ? (detectMotifs(fen, after.pv)[0] || null) : null;
     out.missedMotif = j ? (detectMotifs(prevFen, before.pv)[0] || null) : null;
     out.opening = j ? openingTip(history, color) : null;
+    if (j) { try { out.explain = explainMove({ prevFen, played: m.from + m.to + (m.promotion || ''), best, afterPv: after.pv, beforeV: before.v, afterV: after.v, color }); } catch (e) { out.explain = []; } }
     return out;
   }
 
@@ -156,10 +158,11 @@ export class Trainer {
     const v = r.keptPatzer ? 'patzer' : r.verdict;
     const parts = [];
     if (v) {
-      const better = esc(lineText(prevFen, [r.best], 1));
       const eval2 = `<span class="tr-small">(${fmtEval(r.before.v)} → ${fmtEval(r.after.v)})</span>`;
-      const why = r.missedMotif && r.missedMotif.id !== 'matt' ? ` ${esc(r.missedMotif.text)}` : r.refute ? ` Die Widerlegung – ${esc(r.refute.text)}` : '';
-      parts.push(`<p class="tr-head j-${v}"><span class="glyph">${GLYPH[v]}</span> ${LABEL[v]}: ${name} ${eval2}</p><p>Besser war ${better}.${why}</p>`);
+      const why = (r.explain && r.explain.length ? r.explain : [`Besser war ${lineText(prevFen, [r.best], 1)}.`]).map((s) => `<li>${esc(s)}</li>`).join('');
+      const motif = r.missedMotif && r.missedMotif.id !== 'matt' ? `<p class="tr-motif"><b>Verpasst:</b> ${esc(r.missedMotif.text)}</p>`
+        : r.refute && r.refute.id !== 'matt' ? `<p class="tr-motif"><b>Motiv des Gegners:</b> ${esc(r.refute.text)}</p>` : '';
+      parts.push(`<p class="tr-head j-${v}"><span class="glyph">${GLYPH[v]}</span> ${LABEL[v]}: ${name} ${eval2}</p><p class="tr-sub">Warum?</p><ul class="tr-why">${why}</ul>${motif}`);
       const chip = this.lessonBtn(r.missedMotif) || this.lessonBtn(r.refute);
       if (chip) parts.push(chip);
       if (r.opening) parts.push(`<p class="tr-small"><b>Eröffnungstipp:</b> ${esc(r.opening)}</p>`);

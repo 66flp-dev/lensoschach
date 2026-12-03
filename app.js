@@ -8,7 +8,8 @@ import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analy
 import { EvalBar } from './evalbar.js';
 import { setupBackup } from './backup.js';
 import { Trainer, cachePut, LEVELS as TRAINER_LEVELS } from './trainer.js';
-import { Rewards, BADGES, DAILY_GOAL, celebrate } from './reward.js';
+import { configureSound, play, playMove } from './sound.js';
+import { Rewards, BADGES, DAILY_GOAL, celebrate, RANKS, TIERS } from './reward.js';
 import { THEME_DE } from './tasks.js';
 
 {
@@ -24,10 +25,21 @@ import { THEME_DE } from './tasks.js';
   let currentView = 'spielen';
 
   // ---------- Einstellungen ----------
-  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true, trainer: 'anfrage' }, store.get('lenso.settings', {}));
+  const settings = Object.assign({ design: 'klassisch', showLegal: true, coords: true, animate: true, effects: true, showEval: true, trainer: 'anfrage', sound: true, soundMoves: true, soundFx: true, volume: 0.7, boardColors: 'design', sqLight: '#f0d9b5', sqDark: '#b58863' }, store.get('lenso.settings', {}));
   const boards = [];
+  // Brettfarben (Abschnitt 9): Voreinstellungen oder eigene Farben; „design“ folgt der Gestaltung
+  const BOARD_COLORS = {
+    holz: ['#ecd3a8', '#a6713d'], braun: ['#f0d9b5', '#b58863'], gruen: ['#eeeed2', '#769656'],
+    blau: ['#dee3e6', '#8ca2ad'], grau: ['#e3e3e0', '#9a9a96'], marmor: ['#efefef', '#7f8c99'],
+  };
   function applySettings() {
     document.documentElement.dataset.design = settings.design;
+    const pair = settings.boardColors === 'eigene' ? [settings.sqLight, settings.sqDark] : BOARD_COLORS[settings.boardColors];
+    const rs = document.documentElement.style;
+    if (pair) { rs.setProperty('--sq-light', pair[0]); rs.setProperty('--sq-dark', pair[1]); } else { rs.removeProperty('--sq-light'); rs.removeProperty('--sq-dark'); }
+    configureSound({ on: settings.sound, moves: settings.soundMoves, fx: settings.soundFx, volume: settings.volume });
+    const st = document.querySelector('#sound-toggle');
+    if (st) { st.setAttribute('aria-pressed', String(!settings.sound)); st.setAttribute('aria-label', settings.sound ? 'Klänge ausschalten' : 'Klänge einschalten'); st.classList.toggle('muted', !settings.sound); }
     for (const b of boards) {
       b.setOption('showLegal', settings.showLegal);
       b.setOption('animate', settings.animate);
@@ -69,6 +81,7 @@ import { THEME_DE } from './tasks.js';
   const rewards = new Rewards(store, {
     onChange: () => renderDaily(true),
     onBadge: (b) => toast('Abzeichen: ' + b.name, b.text),
+    onRankUp: (r) => { toast('Aufstieg: ' + r.name, `Neuer Rang in der Stufe ${r.tier.name}.`); play('rankup'); },
   });
   let lastDaily = null;
   function renderDaily(bump) {
@@ -77,7 +90,7 @@ import { THEME_DE } from './tasks.js';
     const el = $('#daily');
     el.classList.toggle('done', n >= DAILY_GOAL);
     el.innerHTML = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle class="ring-bg" cx="10" cy="10" r="8" fill="none" stroke-width="3"/><circle class="ring" cx="10" cy="10" r="8" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - k)}" transform="rotate(-90 10 10)"/></svg>` +
-      `<span>${Math.min(n, DAILY_GOAL)}/${DAILY_GOAL} heute</span>${days > 1 ? `<span class="streak">· ${days} Tage in Folge</span>` : ''}`;
+      `<span>${Math.min(n, DAILY_GOAL)}/${DAILY_GOAL}<span class="d-word"> heute</span></span>${days > 1 ? `<span class="streak">· ${days} Tage in Folge</span>` : ''}`;
     el.setAttribute('aria-label', `Tagesziel: ${n} von ${DAILY_GOAL} Aufgaben gelöst${days > 1 ? `, ${days} Tage in Folge` : ''}. Zum Fortschritt.`);
     const key = `${n}|${days}`;
     if (bump && lastDaily !== null && key !== lastDaily) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
@@ -144,11 +157,19 @@ import { THEME_DE } from './tasks.js';
   const trainer = new Trainer({
     getEngine: getTrainEngine,
     ui: {
-      show: (html, kind = '') => { const el = $('#trainer-msg'); el.innerHTML = html; el.className = 'trainer-msg ' + kind; el.hidden = false; },
+      // Auf schmalen Bildschirmen erscheint die Rückmeldung als Leiste am unteren Rand (ausklappbar)
+      show: (html, kind = '') => {
+        const el = $('#trainer-msg');
+        const more = kind === 'note' ? '<button type="button" class="tr-more" data-tr-more aria-expanded="false">Warum? ▾</button>' : '';
+        el.innerHTML = `<div class="tr-bar">${more}<button type="button" class="tr-x" data-tr-close aria-label="Rückmeldung schließen">×</button></div>` + html;
+        el.className = 'trainer-msg ' + kind + (kind === 'note' ? ' collapsed' : '');
+        el.hidden = false;
+      },
       clear: () => { const el = $('#trainer-msg'); el.innerHTML = ''; el.hidden = true; },
     },
   });
   let trChoice = null; // wartet auf „Zurücknehmen“ oder „Trotzdem spielen“
+  const feedbackSound = (r) => { if (r.best) setTimeout(() => play(r.verdict || (r.isBest ? 'best' : 'good')), 120); };
   async function userMoved(prevFen, m) {
     const game = G; const lvl = settings.trainer;
     const seq = game.moveSeq = (game.moveSeq || 0) + 1;
@@ -168,6 +189,7 @@ import { THEME_DE } from './tasks.js';
       try { r = await trainer.checkMove({ prevFen, fen: history[history.length - 1].after, m, color: game.color, history }); } catch (e) { console.error(e); }
       if (game !== G || seq !== game.moveSeq || r.stale) return;
       trainer.ui.show(trainer.feedback(r, prevFen, m, tallyAdd(r)), r.verdict ? 'note' : 'good');
+      feedbackSound(r);
       return;
     }
     game.checking = true; renderGame(false);
@@ -177,6 +199,7 @@ import { THEME_DE } from './tasks.js';
     if (game !== G || r.stale) return;
     if (r.verdict === 'patzer' && !game.result) {
       trainer.ui.show(trainer.patzerPrompt(r), 'warn');
+      play('warn');
       const choice = await new Promise((res) => { trChoice = res; });
       trChoice = null;
       if (game !== G) return;
@@ -189,11 +212,15 @@ import { THEME_DE } from './tasks.js';
     }
     game.checking = false;
     trainer.ui.show(trainer.feedback(r, prevFen, m, tallyAdd(r)), r.verdict || r.keptPatzer ? 'note' : 'good');
+    if (!r.keptPatzer) feedbackSound(r);
     renderGame(false);
     maybeEngineMove();
   }
   $('#trainer-msg').addEventListener('click', (e) => {
     const t = e.target.closest('[data-tr]'); if (t && trChoice) { trChoice(t.dataset.tr); return; }
+    if (e.target.closest('[data-tr-close]')) { $('#trainer-msg').hidden = true; return; }
+    const mo = e.target.closest('[data-tr-more]');
+    if (mo) { const open = $('#trainer-msg').classList.toggle('collapsed') === false; mo.setAttribute('aria-expanded', String(open)); mo.textContent = open ? 'Weniger ▴' : 'Warum? ▾'; return; }
     const l = e.target.closest('[data-lesson]'); if (l) { location.hash = 'lernen'; learn.openLesson(l.dataset.lesson); }
   });
   $('#btn-hint').onclick = async () => {
@@ -242,6 +269,7 @@ import { THEME_DE } from './tasks.js';
 
   function afterMove() {
     G.viewPly = null;
+    playMove(G.chess.history({ verbose: true }).pop());
     checkEnd();
     saveGame();
     renderGame(true);
@@ -269,6 +297,7 @@ import { THEME_DE } from './tasks.js';
     games.unshift({ ...gameRecord(), date: Date.now() });
     store.set('lenso.games', games.slice(0, 50));
     const o = outcome();
+    setTimeout(() => play(G.reason === 'Patt' ? 'patt' : o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : 'draw'), 260);
     if (o === 'sieg') {
       G.points = rewards.game(G.level, o, G.id);
       celebrate($('#play-board').parentElement, { big: true, enabled: settings.effects });
@@ -471,10 +500,15 @@ import { THEME_DE } from './tasks.js';
     // Rang und Punkte
     const st = rewards.s; const rk = rewards.rank();
     const span = rk.next ? rk.next.min - rk.min : 1; const into = rk.next ? st.points - rk.min : 1;
-    $('#rank-card').innerHTML = `<img src="pieces/w${rk.piece}.svg" alt="">
-      <div class="rank-text"><p class="kicker">Dein Rang</p><p class="rank-name">${esc(rk.name)}</p>
-      <div class="bar" aria-hidden="true"><span style="width:${Math.round((into / span) * 100)}%"></span></div>
-      <p class="bar-note">${st.points} Punkte${rk.next ? ` · noch ${rk.next.min - st.points} bis ${esc(rk.next.name)}` : ' · höchster Rang erreicht'}</p></div>`;
+    const ladder = TIERS.map((t, ti) => `<div class="ladder-row"><span class="tier-name" style="color:${t.color}">${t.name}</span>${RANKS.slice(ti * 6, ti * 6 + 6).map((r, k) => {
+      const idx = ti * 6 + k; const cls = idx < rk.index ? 'done' : idx === rk.index ? 'cur' : '';
+      return `<span class="rung ${cls}" title="${esc(r.name)} ab ${r.min.toLocaleString('de-DE')} Punkten" style="--tc:${t.color}"><img src="pieces/w${r.piece}.svg" alt="${esc(r.name)}"></span>`;
+    }).join('')}</div>`).join('');
+    $('#rank-card').innerHTML = `<div class="rank-badge" style="--tc:${rk.tier.color}"><img src="pieces/w${rk.piece}.svg" alt=""><span>${esc(rk.tier.name)}</span></div>
+      <div class="rank-text"><p class="kicker">Dein Rang · ${rk.index + 1} von ${RANKS.length}</p><p class="rank-name">${esc(rk.name)}</p>
+      <div class="bar" aria-hidden="true"><span style="width:${Math.round((into / span) * 100)}%; background:${rk.tier.color}"></span></div>
+      <p class="bar-note">${st.points.toLocaleString('de-DE')} Punkte${rk.next ? ` · noch ${(rk.next.min - st.points).toLocaleString('de-DE')} bis ${esc(rk.next.name)}` : ' · höchster Rang erreicht'}</p></div>
+      <div class="ladder" aria-label="Alle Ränge">${ladder}</div>`;
     $('#reward-tiles').innerHTML = [[`Heute gelöst · Ziel ${DAILY_GOAL}`, rewards.todaySolved()], ['Tage in Folge', rewards.dayStreak()], ['Beste Serie', st.best], ['Aufgaben gelöst', st.solved]]
       .map(([l, v]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
     $('#badges').innerHTML = BADGES.map((b) => {
@@ -544,6 +578,9 @@ import { THEME_DE } from './tasks.js';
     fSet.animate.checked = settings.animate;
     fSet.effects.checked = settings.effects;
     fSet.showEval.checked = settings.showEval;
+    fSet.sound.checked = settings.sound; fSet.soundMoves.checked = settings.soundMoves; fSet.soundFx.checked = settings.soundFx;
+    fSet.volume.value = Math.round(settings.volume * 100);
+    fSet.boardColors.value = settings.boardColors; fSet.sqLight.value = settings.sqLight; fSet.sqDark.value = settings.sqDark;
     dlgSet.showModal();
   };
   fSet.addEventListener('change', () => {
@@ -553,10 +590,16 @@ import { THEME_DE } from './tasks.js';
     settings.animate = fSet.animate.checked;
     settings.effects = fSet.effects.checked;
     settings.showEval = fSet.showEval.checked;
+    settings.sound = fSet.sound.checked; settings.soundMoves = fSet.soundMoves.checked; settings.soundFx = fSet.soundFx.checked;
+    settings.volume = Number(fSet.volume.value) / 100;
+    settings.boardColors = fSet.boardColors.value; settings.sqLight = fSet.sqLight.value; settings.sqDark = fSet.sqDark.value;
     applySettings();
     renderGame(false);
   });
   fSet.addEventListener('submit', (e) => e.preventDefault());
+  for (const n of ['sqLight', 'sqDark']) fSet[n].addEventListener('input', () => { fSet.boardColors.value = 'eigene'; fSet.dispatchEvent(new Event('change')); });
+  $('#sound-test').onclick = () => { playMove({ san: 'Sf3', flags: 'n' }); setTimeout(() => play('good'), 350); };
+  $('#sound-toggle').onclick = () => { settings.sound = !settings.sound; applySettings(); if (settings.sound) playMove({ san: 'e4', flags: 'b' }); };
   $('#show-licenses').onclick = () => $('#dlg-licenses').showModal();
   setupBackup();
   document.querySelectorAll('dialog [data-close]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });

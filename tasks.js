@@ -5,6 +5,7 @@
 import { Chess } from './lib/chess.js';
 import { germanSan } from './board.js';
 import { judge, whiteValue } from './analysis.js';
+import { play, playMove } from './sound.js';
 
 export const EXERCISE_LEVEL = { id: 0, name: 'Übung', multipv: 1, depth: 12, keep: 0, slip: 0, slipMax: 0, minTime: 450 };
 
@@ -160,6 +161,7 @@ export class TaskRunner {
 
   wrong(to, text) {
     this.attempts++;
+    setTimeout(() => play('wrong'), 150);
     this.board.setHighlights({ bad: to, check: kingInCheck(this.chess) });
     this.later(() => this.board.setHighlights({ check: kingInCheck(this.chess) }), 700);
     if (this.mode === 'test') { this.finish(false, text || 'Leider nicht richtig.'); return false; }
@@ -169,6 +171,7 @@ export class TaskRunner {
 
   apply(uci) {
     const m = this.chess.move(uciMove(uci));
+    playMove(m);
     this.board.setPosition(this.chess.fen());
     this.board.setHighlights({ last: [m.from, m.to], check: kingInCheck(this.chess) });
     return m;
@@ -279,6 +282,7 @@ export class TaskRunner {
   finish(solved, text) {
     if (this.finished) return;
     this.finished = true; this.busy = false;
+    if (solved) setTimeout(() => play('correct'), 180);
     const t = this.task;
     this.board.setInteractive(false);
     this.board.opts.onSquareClick = null;

@@ -4,6 +4,7 @@ import { germanSan } from './board.js';
 import { TaskRunner, THEME_DE, puzzleTask } from './tasks.js';
 import { celebrate, starsSvg } from './reward.js';
 import { MOTIFS } from './motifs.js';
+import { play, playMove } from './sound.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (s) => document.querySelector(s);
@@ -173,7 +174,7 @@ export class Learn {
         if ($('#demo-go')) $('#demo-go').onclick = () => this.showStep(2);
       };
       $('#demo-prev').onclick = () => { k = Math.max(0, k - 1); render(); };
-      $('#demo-next').onclick = () => { k = Math.min(D.moves.length, k + 1); render(); };
+      $('#demo-next').onclick = () => { if (k < D.moves.length) { k++; render(); playMove(D.moves[k - 1].san); } };
       render();
     } else if (i === 2) {
       this.results = []; this.runPractice(0);
@@ -239,7 +240,7 @@ export class Learn {
       ${pts ? `<p class="pts">+${pts} Punkte</p>` : ''}
       <div class="actions"><button class="btn ${passed ? 'primary' : ''}" type="button" id="res-apply">Weiter zu „Anwenden“</button>
       <button class="btn ${passed ? '' : 'primary'}" type="button" id="res-again">Übungen wiederholen</button></div></div>`;
-    if (passed) this.fx($('#lesson-board').parentElement, true);
+    if (passed) { this.fx($('#lesson-board').parentElement, true); setTimeout(() => play('win'), 300); }
     $('#res-apply').onclick = () => this.showStep(3);
     $('#res-again').onclick = () => this.showStep(2);
   }
@@ -321,6 +322,7 @@ export class Learn {
       <div class="bars">${rows}</div>
       <div class="actions"><button class="btn primary" type="button" id="diag-done">Zur Lernübersicht</button></div>`;
     this.fx($('#diag-board').parentElement, true);
+    setTimeout(() => play('win'), 300);
     $('#diag-done').onclick = () => this.showOverview();
     $('#diag-result').onclick = (e) => { const b = e.target.closest('[data-lesson]'); if (b) this.openLesson(b.dataset.lesson); };
   }

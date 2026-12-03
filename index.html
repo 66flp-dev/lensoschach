@@ -30,6 +30,10 @@
   <div class="top-actions">
     <a class="daily" id="daily" href="#fortschritt" title="Tagesziel und Serie"></a>
     <button class="btn ghost" id="install" type="button" hidden>Als App installieren</button>
+    <button class="btn ghost icon" id="sound-toggle" type="button" aria-label="Klänge ausschalten" aria-pressed="false" title="Klänge an/aus">
+      <svg class="spk-on" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="spk-off" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
     <button class="btn ghost icon" id="open-settings" type="button" aria-label="Einstellungen" title="Einstellungen">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
     </button>
@@ -50,7 +54,26 @@
         <p class="who" id="who">Du spielst Weiß · Computer: Stufe 1</p>
         <p class="status" id="status" aria-live="polite">Du bist am Zug.</p>
         <p class="eval-line" id="play-eval" hidden></p>
-        <button type="button" class="switch" id="eval-switch" role="switch" aria-checked="true" title="Taste B"><span class="track" aria-hidden="true"><span class="knob"></span></span><span>Bewertungsleiste</span></button>
+      </div>
+      <div class="trainer-msg" id="trainer-msg" aria-live="polite" hidden></div>
+      <div class="big-row">
+        <button class="btn big hint-btn" type="button" id="btn-hint">Hinweis</button>
+        <button class="btn primary big analyse-btn" type="button" id="btn-analyse" hidden>Partie Zug für Zug auswerten</button>
+      </div>
+      <div class="navbtns" role="group" aria-label="Durch die Partie blättern">
+        <button class="btn big" type="button" data-nav="first" aria-label="Zum Anfang">«</button>
+        <button class="btn big" type="button" data-nav="prev" aria-label="Einen Zug zurück">‹</button>
+        <button class="btn big" type="button" data-nav="next" aria-label="Einen Zug vor">›</button>
+        <button class="btn big" type="button" data-nav="last" aria-label="Zur aktuellen Stellung">»</button>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet" aria-label="Partieformular">
+          <thead><tr><th scope="col">Nr.</th><th scope="col">Weiß</th><th scope="col">Schwarz</th></tr></thead>
+          <tbody id="sheet"></tbody>
+        </table>
+        <p class="sheet-empty" id="sheet-empty">Noch keine Züge. Weiß beginnt.</p>
+      </div>
+      <div class="play-opts">
         <div class="trainer" id="trainer">
           <div class="seg" role="radiogroup" aria-label="Trainer">
             <span class="seg-label">Trainer</span>
@@ -60,23 +83,8 @@
             <button type="button" role="radio" data-tl="aktiv">Aktiv</button>
           </div>
           <p class="tr-desc" id="trainer-desc"></p>
-          <button class="btn" type="button" id="btn-hint">Hinweis</button>
-          <div class="trainer-msg" id="trainer-msg" aria-live="polite" hidden></div>
         </div>
-        <button class="btn primary analyse-btn" type="button" id="btn-analyse" hidden>Partie Zug für Zug auswerten</button>
-      </div>
-      <div class="sheet-wrap">
-        <table class="sheet" aria-label="Partieformular">
-          <thead><tr><th scope="col">Nr.</th><th scope="col">Weiß</th><th scope="col">Schwarz</th></tr></thead>
-          <tbody id="sheet"></tbody>
-        </table>
-        <p class="sheet-empty" id="sheet-empty">Noch keine Züge. Weiß beginnt.</p>
-      </div>
-      <div class="navbtns" role="group" aria-label="Durch die Partie blättern">
-        <button class="btn" type="button" data-nav="first" aria-label="Zum Anfang">«</button>
-        <button class="btn" type="button" data-nav="prev" aria-label="Einen Zug zurück">‹</button>
-        <button class="btn" type="button" data-nav="next" aria-label="Einen Zug vor">›</button>
-        <button class="btn" type="button" data-nav="last" aria-label="Zur aktuellen Stellung">»</button>
+        <button type="button" class="switch" id="eval-switch" role="switch" aria-checked="true" title="Taste B"><span class="track" aria-hidden="true"><span class="knob"></span></span><span>Bewertungsleiste</span></button>
       </div>
       <div class="actions">
         <button class="btn primary" type="button" id="btn-new">Neue Partie</button>
@@ -301,6 +309,32 @@
       <label class="opt"><input type="checkbox" name="coords"> Koordinaten anzeigen</label>
       <label class="opt"><input type="checkbox" name="animate"> Züge animieren</label>
       <label class="opt"><input type="checkbox" name="showEval"><span>Bewertungsleiste in der Partie<small>Zeigt das Kräfteverhältnis laut Stockfish mit einer Nachkommastelle. Verrät auch, wann der Gegner einen Fehler gemacht hat.</small></span></label>
+    </fieldset>
+    <fieldset class="colors">
+      <legend>Brettfarben</legend>
+      <div class="swatches">
+        <label class="sw"><input type="radio" name="boardColors" value="design"><span class="sw-board" style="--l: var(--sq-light-d, #ecd3a8); --d: var(--sq-dark-d, #a6713d)"></span><span>Wie Design</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="holz"><span class="sw-board" style="--l:#ecd3a8;--d:#a6713d"></span><span>Holz</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="braun"><span class="sw-board" style="--l:#f0d9b5;--d:#b58863"></span><span>Hellbraun</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="gruen"><span class="sw-board" style="--l:#eeeed2;--d:#769656"></span><span>Grün</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="blau"><span class="sw-board" style="--l:#dee3e6;--d:#8ca2ad"></span><span>Blau</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="grau"><span class="sw-board" style="--l:#e3e3e0;--d:#9a9a96"></span><span>Grau</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="marmor"><span class="sw-board" style="--l:#efefef;--d:#7f8c99"></span><span>Schiefer</span></label>
+        <label class="sw"><input type="radio" name="boardColors" value="eigene"><span class="sw-board sw-own"></span><span>Eigene</span></label>
+      </div>
+      <div class="own-colors">
+        <label>Helle Felder <input type="color" name="sqLight"></label>
+        <label>Dunkle Felder <input type="color" name="sqDark"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Klänge</legend>
+      <label class="opt"><input type="checkbox" name="sound"> Klänge abspielen</label>
+      <label class="opt indent"><input type="checkbox" name="soundMoves"> Holzgeräusch beim Setzen der Figuren</label>
+      <label class="opt indent"><input type="checkbox" name="soundFx"><span>Effektklänge<small>Gute und schwache Züge, gelöste Aufgaben, Sieg, Niederlage, Remis, Patt, Aufstieg.</small></span></label>
+      <label class="range">Lautstärke <input type="range" name="volume" min="0" max="100" step="5"></label>
+      <button class="btn" type="button" id="sound-test">Probehören</button>
+      <p class="fine">Auf dem iPhone bleiben die Klänge in der Regel stumm, solange der Lautlos-Schalter aktiv ist.</p>
     </fieldset>
     <fieldset>
       <legend>Rückmeldung</legend>

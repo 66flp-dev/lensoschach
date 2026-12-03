@@ -9,6 +9,8 @@ import { material } from './tasks.js';
 import { EvalBar } from './evalbar.js';
 import { detectMotifs } from './motifs.js';
 import { openingReport } from './trainer.js';
+import { explainMove } from './explain.js';
+import { playMove } from './sound.js';
 
 const MATE = 100000;
 const CEIL = 1000;
@@ -393,6 +395,7 @@ export class Analysis {
 
   go(k) {
     const n = this.P.fens.length - 1;
+    if (k === this.ply + 1 && k <= n) playMove(this.P.moves[k - 1]);
     this.ply = Math.max(0, Math.min(n, k)); this.alt = false;
     this.renderPly();
     this.$('#an-sheet .cur')?.classList.remove('cur');
@@ -446,14 +449,16 @@ export class Analysis {
       const bestName = I.best ? lineText(P.fens[k - 1], [I.best], 1) : '';
       const prevMate = isMateV(pov(I.prev, I.m.color)) && pov(I.prev, I.m.color) > 0;
       if (prevMate) parts.push(`Hier gab es ein Matt in ${mateIn(I.prev)}: ${esc(lineText(P.fens[k - 1], this.rec.pv[k - 1], 2 * mateIn(I.prev) - 1))}.`);
-      else if (bestName) parts.push(`Besser war ${esc(bestName)} (Bewertung ${fmtEval(I.prev)} statt ${fmtEval(I.next)}).`);
       const reply = this.rec.pv[k];
-      if (reply?.length) {
-        const ml = materialLoss(P.fens[k], reply, I.m.color); const lost = ml.lost;
-        const line = esc(lineText(P.fens[k], reply, nextIsMateAgainst ? 2 * mateIn(I.next) - 1 : lost >= 1 ? ml.plies : 4));
-        if (nextIsMateAgainst) parts.push(`${mine ? 'Danach kann dich der Computer' : 'Danach konntest du'} in ${mateIn(I.next)} ${mateIn(I.next) === 1 ? 'Zug' : 'Zügen'} mattsetzen: ${line}.`);
-        else if (lost >= 1) parts.push(mine ? `Die beste Antwort ${line} kostet dich ${lossWords(lost)}.` : `Hier konntest du zuschlagen: ${line} gewinnt ${lossWords(lost)}.`);
-        else parts.push(mine ? `Die beste Antwort des Computers wäre ${line}.` : `Die beste Antwort darauf: ${line}.`);
+      if (prevMate || nextIsMateAgainst) {
+        if (!prevMate && bestName) parts.push(`Besser war ${esc(bestName)} (Bewertung ${fmtEval(I.prev)} statt ${fmtEval(I.next)}).`);
+        if (nextIsMateAgainst && reply?.length) parts.push(`${mine ? 'Danach kann dich der Computer' : 'Danach konntest du'} in ${mateIn(I.next)} ${mateIn(I.next) === 1 ? 'Zug' : 'Zügen'} mattsetzen: ${esc(lineText(P.fens[k], reply, 2 * mateIn(I.next) - 1))}.`);
+      } else {
+        // Ausführliche Erklärung: was der Zug preisgibt, was der Gegner antwortet, wozu der bessere Zug dient
+        let ex = [];
+        try { ex = explainMove({ prevFen: P.fens[k - 1], played: I.m.uci, best: I.best, afterPv: reply || [], beforeV: I.prev, afterV: I.next, color: I.m.color, who: mine ? 'du' : 'computer' }); } catch (e) { ex = []; }
+        if (!ex.length && bestName) ex = [`Besser war ${bestName} (Bewertung ${fmtEval(I.prev)} statt ${fmtEval(I.next)}).`];
+        parts.push(ex.map(esc).join(' '));
       }
       if (mine && k >= 2) { const Ip = this.info(k - 1); if (Ip.ready && (Ip.j === 'fehler' || Ip.j === 'patzer')) parts.push(`Der Computer hatte zuvor ${Ip.j === 'patzer' ? 'gepatzt' : 'einen Fehler gemacht'} – diese Chance ist ungenutzt geblieben.`); }
     } else if (I.isBest) {

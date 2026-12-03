@@ -5,10 +5,18 @@
 const KEY = 'lenso.rewards';
 export const DAILY_GOAL = 5;
 
-export const RANKS = [
-  { name: 'Bauer', min: 0, piece: 'P' }, { name: 'Springer', min: 200, piece: 'N' }, { name: 'Läufer', min: 500, piece: 'B' },
-  { name: 'Turm', min: 1000, piece: 'R' }, { name: 'Dame', min: 2000, piece: 'Q' }, { name: 'König', min: 4000, piece: 'K' },
+// Ränge: vier Stufen (Bronze, Silber, Gold, Platin) mit je sechs Figurenrängen.
+// Die Abstände wachsen je Rang um 17 % (erster Abstand 150 Punkte); Platin-König ab 31.750 Punkten.
+export const TIERS = [
+  { id: 'bronze', name: 'Bronze', color: '#b0703c' }, { id: 'silber', name: 'Silber', color: '#8f9aa5' },
+  { id: 'gold', name: 'Gold', color: '#d4a017' }, { id: 'platin', name: 'Platin', color: '#5fa9bf' },
 ];
+const PIECES = [['Bauer', 'P'], ['Springer', 'N'], ['Läufer', 'B'], ['Turm', 'R'], ['Dame', 'Q'], ['König', 'K']];
+const MINS = [0, 150, 350, 550, 750, 1050, 1400, 1750, 2200, 2750, 3350, 4100, 4900, 5900, 7050, 8400, 10000, 11850, 14000, 16550, 19500, 22950, 27050, 31750];
+export const RANKS = MINS.map((min, i) => {
+  const t = TIERS[Math.floor(i / 6)]; const [pn, piece] = PIECES[i % 6];
+  return { name: `${t.name}-${pn}`, tier: t, pieceName: pn, piece, min };
+});
 
 export const BADGES = [
   { id: 'erste-aufgabe', name: 'Erster Treffer', text: 'Die erste Aufgabe gelöst' },
@@ -34,12 +42,19 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
 const dayDiff = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / 864e5);
 
 export class Rewards {
-  constructor(store, { onChange = () => {}, onBadge = () => {} } = {}) {
-    this.store = store; this.onChange = onChange; this.onBadge = onBadge;
+  constructor(store, { onChange = () => {}, onBadge = () => {}, onRankUp = () => {} } = {}) {
+    this.store = store; this.onChange = onChange; this.onBadge = onBadge; this.onRankUp = onRankUp;
     this.s = Object.assign({ points: 0, streak: 0, best: 0, solved: 0, day: { last: null, count: 0 }, today: { date: null, solved: 0 }, badges: {}, themes: {} }, store.get(KEY, {}));
     this.lastPraise = '';
+    this.lastRank = this.rank().index;
   }
-  save() { this.store.set(KEY, this.s); this.onChange(this.s); }
+  save() {
+    this.store.set(KEY, this.s);
+    const r = this.rank();
+    if (this.lastRank !== undefined && r.index > this.lastRank) this.onRankUp(r);
+    this.lastRank = r.index;
+    this.onChange(this.s);
+  }
 
   rank(points = this.s.points) {
     let i = 0; while (i + 1 < RANKS.length && points >= RANKS[i + 1].min) i++;
