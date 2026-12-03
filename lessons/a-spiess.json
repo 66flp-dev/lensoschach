@@ -1,0 +1,209 @@
+{
+ "id": "a-spiess",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Der Spieß",
+ "goals": [
+  "Den Spieß als umgekehrte Fesselung erkennen",
+  "König oder Dame vor einer anderen Figur angreifen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Der Spieß ist eine umgekehrte Fesselung: Vorne steht die wertvollere Figur, dahinter eine andere.",
+    "Die vordere Figur muss ausweichen, und die hintere geht verloren. Im Bild gibt der Turm Schach; zieht der König weg, fällt der Turm a6."
+   ],
+   "fen": "8/8/r3k3/8/8/8/6K1/7R w - - 0 1",
+   "arrows": [
+    [
+     "h1",
+     "h6"
+    ],
+    [
+     "h6",
+     "a6"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Spieße entstehen mit Türmen, Läufern und der Dame – also mit den Figuren, die auf Linien wirken.",
+    "Besonders häufig sind sie im Endspiel: Der König steht offen, und ein Schach auf der richtigen Linie trifft die Figur dahinter.",
+    "Faustregel: Stehen König und eine ungedeckte Figur auf einer Linie, prüfe ein Schach auf dieser Linie."
+   ],
+   "fen": "8/8/r3k3/8/8/8/6K1/7R w - - 0 1",
+   "arrows": [
+    [
+     "h1",
+     "h6"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Ein Spieß in zwei Schritten: erst den König vor den Turm treiben, dann zuschlagen.",
+  "fen": "1r6/p4p2/3N1k1p/6p1/2P1p1P1/4P3/4KPP1/7R b - - 2 31",
+  "moves": [
+   {
+    "san": "Rb2+",
+    "text": "Der Turm gibt Schach auf der zweiten Reihe."
+   },
+   {
+    "san": "Kd1",
+    "text": "Der König muss auf die erste Reihe ausweichen."
+   },
+   {
+    "san": "Rb1+",
+    "text": "Wieder Schach – jetzt auf der ersten Reihe, auf der auch der Turm h1 steht."
+   },
+   {
+    "san": "Kc2",
+    "text": "Der König weicht aus und gibt die Linie frei."
+   },
+   {
+    "san": "Rxh1",
+    "text": "Spieß: Der Turm schlägt den Turm h1."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r7/5ppp/8/1pk5/2b5/5P2/PK1R2PP/2R5 b - - 3 32",
+   "pre": {
+    "fen": "r7/5ppp/8/1pk5/2b5/5P2/P2R2PP/K1R5 w - - 2 32",
+    "from": "a1",
+    "to": "b2"
+   },
+   "line": [
+    "a8a2",
+    "b2b1",
+    "a2d2"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "078kF",
+    "rating": 697,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "hints": [
+    "Der weiße König und der Turm d2 stehen auf derselben Reihe."
+   ],
+   "success": "Txa2+ trifft den König auf der zweiten Reihe; nach dem Ausweichen fällt der Turm d2."
+  },
+  {
+   "type": "line",
+   "fen": "6r1/5p2/5P2/3B1K1k/6p1/6Rp/8/8 b - - 3 50",
+   "pre": {
+    "fen": "6r1/5p2/5P2/5K1k/4B1p1/6Rp/8/8 w - - 2 50",
+    "from": "e4",
+    "to": "d5"
+   },
+   "line": [
+    "g8g5",
+    "f5f4",
+    "g5d5"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "yMxLd",
+    "rating": 875,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "hints": [
+    "König und Läufer stehen auf derselben Reihe."
+   ],
+   "success": "Tg5+ zwingt den König weg, dahinter fällt der Läufer d5."
+  },
+  {
+   "type": "line",
+   "fen": "8/4N3/5R2/kp1pp3/2b3P1/P1P2K2/2P3P1/7r b - - 2 55",
+   "pre": {
+    "fen": "6N1/8/5R2/kp1pp3/2b3P1/P1P2K2/2P3P1/7r w - - 1 55",
+    "from": "g8",
+    "to": "e7"
+   },
+   "line": [
+    "h1f1",
+    "f3g3",
+    "f1f6"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "FOdM8",
+    "rating": 950,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "hints": [
+    "Schach auf der f-Linie."
+   ],
+   "success": "Tf1+ – der König muss weg, der Turm f6 dahinter fällt."
+  },
+  {
+   "type": "line",
+   "fen": "4k3/r7/p5RK/1p6/1P6/8/8/8 w - - 2 68",
+   "pre": {
+    "fen": "4k3/5r2/p5RK/1p6/1P6/8/8/8 b - - 1 67",
+    "from": "f7",
+    "to": "a7"
+   },
+   "line": [
+    "g6g8",
+    "e8e7",
+    "g8g7",
+    "e7d6",
+    "g7a7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "o8HpC",
+    "rating": 1003,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "hints": [
+    "Treib den König zuerst auf die richtige Reihe."
+   ],
+   "success": "Zwei Schachs treiben den König vor den Turm a7 – dann folgt der Spieß."
+  },
+  {
+   "type": "line",
+   "fen": "8/R5p1/5kP1/1K6/8/5r2/8/8 w - - 6 49",
+   "pre": {
+    "fen": "8/R3k1p1/6P1/1K6/8/5r2/8/8 b - - 5 48",
+    "from": "e7",
+    "to": "f6"
+   },
+   "line": [
+    "a7f7",
+    "f6g6",
+    "f7f3"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "D2goU",
+    "rating": 1145,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "hints": [
+    "Ein Schach auf der f-Linie, auf der auch der schwarze Turm steht."
+   ],
+   "success": "Tf7+ trifft den König; nach dem Ausweichen schlägt Weiß den Turm f3."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Suche im Endspiel nach Schachs auf Linien, auf denen hinter dem König eine Figur steht."
+ }
+}

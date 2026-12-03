@@ -1,0 +1,212 @@
+{
+ "id": "a-mattbilder",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "M",
+ "title": "Grundmattbilder",
+ "goals": [
+  "Die häufigsten Mattbilder erkennen",
+  "Ein Matt in einem und in zwei Zügen finden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Mattbilder sind wiederkehrende Muster. Wer sie kennt, sieht Matts schneller – und bemerkt sie auch beim Gegner früher.",
+    "Das häufigste ist das Damenmatt mit Unterstützung: Die Dame steht direkt neben dem König und ist gedeckt, hier vom König h6. Der schwarze König kann sie nicht schlagen."
+   ],
+   "fen": "7k/6Q1/7K/8/8/8/8/8 b - - 0 1"
+  },
+  {
+   "text": [
+    "Das Grundreihenmatt: Der König steht hinter seinen eigenen Bauern, und ein Turm oder die Dame gibt Schach auf der Grundreihe. Dazu gibt es eine eigene Lektion in Block B."
+   ],
+   "fen": "3R2k1/5ppp/8/8/8/8/8/6K1 b - - 0 1"
+  },
+  {
+   "text": [
+    "Das erstickte Matt: Der König ist von eigenen Figuren eingeschlossen, und ein Springer gibt Schach. Dagegen hilft nichts, denn ein Springerschach lässt sich nicht verstellen."
+   ],
+   "fen": "6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1"
+  },
+  {
+   "text": [
+    "Das Treppenmatt: Zwei Türme (oder Turm und Dame) geben abwechselnd Schach und treiben den König Reihe für Reihe an den Rand. Ein Turm sperrt eine Reihe, der andere gibt auf der nächsten Schach."
+   ],
+   "fen": "1R4k1/R7/8/8/8/8/8/6K1 b - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Das Treppenmatt: Die Türme arbeiten abwechselnd.",
+  "orientation": "w",
+  "fen": "8/8/8/6k1/8/R7/1R6/K7 w - - 0 1",
+  "moves": [
+   {
+    "san": "Rb4",
+    "text": "Der Turm b4 sperrt die vierte Reihe. Der schwarze König kann nur noch nach oben.",
+    "arrows": [
+     [
+      "b4",
+      "h4"
+     ]
+    ]
+   },
+   {
+    "san": "Kf5",
+    "text": ""
+   },
+   {
+    "san": "Ra5+",
+    "text": "Schach auf der fünften Reihe. Der Turm b4 sperrt die vierte.",
+    "arrows": [
+     [
+      "a5",
+      "f5"
+     ]
+    ]
+   },
+   {
+    "san": "Kg6",
+    "text": ""
+   },
+   {
+    "san": "Rb6+",
+    "text": "Die Türme wechseln sich ab: jetzt Schach auf der sechsten Reihe."
+   },
+   {
+    "san": "Kg7",
+    "text": ""
+   },
+   {
+    "san": "Ra7+",
+    "text": "Schach auf der siebten Reihe."
+   },
+   {
+    "san": "Kg8",
+    "text": ""
+   },
+   {
+    "san": "Rb8#",
+    "text": "Matt auf der Grundreihe. Kommt der König den Türmen zu nahe, ziehst du einen Turm auf die andere Seite des Bretts und machst dann weiter."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r1bq1rnk/pp3p1n/2pp1P1Q/2b1p3/2B1P3/2NP1N2/PPP3PP/R4R1K w - - 1 15",
+   "pre": {
+    "fen": "r1bq1r1k/pp2np1n/2pp1P1Q/2b1p3/2B1P3/2NP1N2/PPP3PP/R4R1K b - - 0 14",
+    "from": "e7",
+    "to": "g8"
+   },
+   "line": [
+    "h6g7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "zG7G6",
+    "rating": 862,
+    "themes": [
+     "mateIn1"
+    ]
+   },
+   "hints": [
+    "Die Dame braucht ein Feld neben dem König, das gedeckt ist."
+   ],
+   "success": "Dg7# – die Dame wird vom Bauern f6 gedeckt."
+  },
+  {
+   "type": "line",
+   "fen": "6rk/pp4pp/8/1q2N3/3Q4/3P3P/1P1K4/8 w - - 3 44",
+   "pre": {
+    "fen": "6rk/pp4pp/8/4N3/3Q4/1q1P3P/1P1K4/8 b - - 2 43",
+    "from": "b3",
+    "to": "b5"
+   },
+   "line": [
+    "e5f7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "yqurd",
+    "rating": 878,
+    "themes": [
+     "mateIn1",
+     "smotheredMate"
+    ]
+   },
+   "hints": [
+    "Der schwarze König ist von eigenen Figuren eingeschlossen."
+   ],
+   "success": "Sf7# – ein ersticktes Matt."
+  },
+  {
+   "type": "line",
+   "fen": "2kr1bnr/1ppq2pp/4bp2/1P1pp3/1n1P4/2N1P1B1/1PP2PPP/R2QK1NR w KQ - 1 11",
+   "pre": {
+    "fen": "2kr1bnr/1ppq2pp/2n1bp2/1P1pp3/3P4/2N1P1B1/1PP2PPP/R2QK1NR b KQ - 0 10",
+    "from": "c6",
+    "to": "b4"
+   },
+   "line": [
+    "a1a8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "XXRB9",
+    "rating": 684,
+    "themes": [
+     "backRankMate",
+     "mateIn1"
+    ]
+   },
+   "hints": [
+    "Die Grundreihe des schwarzen Königs."
+   ],
+   "success": "Ta8# – ein Matt auf der Grundreihe."
+  },
+  {
+   "type": "move",
+   "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+   "prompt": "Weiß am Zug. Setze mit dem Treppenmatt matt.",
+   "hints": [
+    "Ein Turm sperrt schon die siebte Reihe."
+   ],
+   "success": "Tb8# – der Turm a7 sperrt die siebte Reihe, der Turm b8 gibt Schach auf der achten.",
+   "solutions": [
+    "b1b8"
+   ]
+  },
+  {
+   "type": "line",
+   "fen": "1n1q1r1k/rb1nbpp1/6P1/p1pQ4/1p2P3/4BP2/PPP1N3/RN2KB2 w Q - 0 18",
+   "pre": {
+    "fen": "1n1q1rkR/rb1nbpp1/6P1/p1pQ4/1p2P3/4BP2/PPP1N3/RN2KB2 b Q - 2 17",
+    "from": "g8",
+    "to": "h8"
+   },
+   "line": [
+    "d5h5",
+    "h8g8",
+    "h5h7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "CfnvY",
+    "rating": 853,
+    "themes": [
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Zwei Damenzüge."
+   ],
+   "success": "Dh5+ treibt den König nach g8, dann setzt Dh7# matt – die Dame wird vom Bauern g6 gedeckt."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Achte auf Mattbilder – auch auf solche, die dir selbst drohen."
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "id": "a-opposition",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "B",
+ "title": "Opposition: König und Bauer gegen König",
+ "goals": [
+  "Die Opposition verstehen und nehmen",
+  "König und Bauer gegen König gewinnen – oder als Verteidiger halten"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Opposition heißt: Die Könige stehen sich mit einem Feld Abstand gegenüber. Wer dann nicht am Zug ist, „hat die Opposition“ – der andere muss ausweichen und Felder freigeben.",
+    "Im Bild hat Weiß die Opposition, denn Schwarz ist am Zug."
+   ],
+   "fen": "8/8/4k3/8/4K3/8/8/8 b - - 0 1",
+   "marks": [
+    "e4",
+    "e6"
+   ]
+  },
+  {
+   "text": [
+    "König und Bauer gegen König: Entscheidend ist der König, nicht der Bauer. Er muss vor seinen Bauern.",
+    "Für einen Bauern bis zur vierten Reihe gibt es drei Schlüsselfelder, zwei Reihen vor dem Bauern. Für den Bauern e4 sind es d6, e6 und f6. Erreicht der weiße König eines davon, gewinnt Weiß – egal, wer am Zug ist."
+   ],
+   "fen": "8/8/8/8/4P3/8/8/4K2k w - - 0 1",
+   "marks": [
+    "d6",
+    "e6",
+    "f6"
+   ]
+  },
+  {
+   "text": [
+    "Als Verteidiger stellst du dich vor den Bauern und nimmst selbst die Opposition. Wenn du zurückweichen musst, dann gerade nach hinten, nicht zur Seite.",
+    "Ausnahme Randbauer: Ein a- oder h-Bauer gewinnt oft nicht. Erreicht der Verteidiger die Ecke vor dem Bauern, ist es remis."
+   ],
+   "fen": "7k/8/6KP/8/8/8/8/8 w - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Nur ein Zug gewinnt: der, der die Opposition nimmt.",
+  "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+  "moves": [
+   {
+    "san": "Ke5",
+    "text": "Die Könige stehen sich gegenüber, und Schwarz ist am Zug: Weiß hat die Opposition."
+   },
+   {
+    "san": "Kd7",
+    "text": "Schwarz muss ausweichen."
+   },
+   {
+    "san": "Kf6",
+    "text": "Der weiße König erreicht das Schlüsselfeld f6. Jetzt gewinnt Weiß, egal was Schwarz tut."
+   },
+   {
+    "san": "Ke8",
+    "text": ""
+   },
+   {
+    "san": "Ke6",
+    "text": "Der König geht weiter vor den Bauern."
+   },
+   {
+    "san": "Kf8",
+    "text": ""
+   },
+   {
+    "san": "Kd7",
+    "text": "Der weiße König besetzt die Felder vor dem Bauern. Der schwarze König kommt nicht mehr vor ihn."
+   },
+   {
+    "san": "Kg7",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": "Erst jetzt läuft der Bauer – sein Weg ist frei."
+   },
+   {
+    "san": "Kg6",
+    "text": ""
+   },
+   {
+    "san": "e6",
+    "text": ""
+   },
+   {
+    "san": "Kf5",
+    "text": ""
+   },
+   {
+    "san": "e7",
+    "text": ""
+   },
+   {
+    "san": "Kf4",
+    "text": ""
+   },
+   {
+    "san": "e8=Q",
+    "text": "Der Bauer wird zur Dame."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "8/3k4/8/2K5/3P4/8/8/8 w - - 0 1",
+   "solutions": [
+    "c5d5"
+   ],
+   "prompt": "Weiß am Zug. Nur ein Zug gewinnt. Finde ihn.",
+   "hints": [
+    "Stell deinen König vor den Bauern.",
+    "Nimm die Opposition."
+   ],
+   "success": "Kd5 nimmt die Opposition. Schwarz muss ausweichen, und der weiße König kommt auf ein Schlüsselfeld."
+  },
+  {
+   "type": "move",
+   "fen": "8/4k3/8/3K4/4P3/8/8/8 b - - 0 1",
+   "solutions": [
+    "e7d7"
+   ],
+   "prompt": "Schwarz am Zug. Nur ein Zug hält das Remis. Finde ihn.",
+   "hints": [
+    "Nimm selbst die Opposition."
+   ],
+   "success": "Kd7 nimmt die Opposition. Weiß kommt nicht auf ein Schlüsselfeld."
+  },
+  {
+   "type": "move",
+   "fen": "8/8/4k3/8/3K4/4P3/8/8 b - - 0 1",
+   "solutions": [
+    "e6d6"
+   ],
+   "prompt": "Schwarz am Zug. Nur ein Zug hält das Remis. Finde ihn.",
+   "hints": [
+    "Die Könige sollen sich gegenüberstehen."
+   ],
+   "success": "Kd6 nimmt die Opposition und hält das Remis."
+  },
+  {
+   "type": "choice",
+   "fen": "7k/8/6KP/8/8/8/8/8 w - - 0 1",
+   "options": [
+    "Ja, Weiß gewinnt",
+    "Nein, es ist remis"
+   ],
+   "answer": 1,
+   "prompt": "Weiß am Zug. Kann Weiß diese Stellung gewinnen?",
+   "success": "Remis: Der schwarze König steht in der Ecke vor dem Randbauern. Er kann nicht vertrieben werden, ohne dass es Patt wird."
+  },
+  {
+   "type": "play",
+   "fen": "8/8/4k3/8/3K4/4P3/8/8 b - - 0 1",
+   "goal": "hold",
+   "limit": 12,
+   "orientation": "b",
+   "prompt": "Schwarz am Zug. Halte das Remis zwölf Züge lang.",
+   "hints": [
+    "Bleib vor dem Bauern und nimm die Opposition."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+  "goal": "promote",
+  "limit": 15,
+  "text": "Weiß am Zug. Gewinne die Stellung: erst die Opposition, dann das Schlüsselfeld, dann den Bauern verwandeln."
+ }
+}

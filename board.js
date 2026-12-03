@@ -122,6 +122,7 @@ export class Board {
   // damit der Zug sichtbar gleitet.
   setPosition(fen, { animate = true } = {}) {
     this.fen = fen;
+    this.el.dataset.fen = fen; // für automatische Tests (T5)
     const target = parseFenBoard(fen);
     const old = new Map(this.pieces);
     const next = new Map();

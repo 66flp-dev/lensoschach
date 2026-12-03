@@ -24,6 +24,7 @@ export function material(chess, color) {
   return s;
 }
 const uciMove = (u) => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+const queens = (chess, color) => chess.findPiece({ type: 'q', color }).length;
 const sideName = (c) => (c === 'w' ? 'Weiß' : 'Schwarz');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -72,6 +73,7 @@ export class TaskRunner {
     this.chess = new Chess(task.fen);
     this.color = this.chess.turn();
     this.startMaterial = material(this.chess, this.color);
+    this.startQueens = { w: queens(this.chess, 'w'), b: queens(this.chess, 'b') };
     const b = this.board;
     b.setOrientation(task.orientation || this.color);
     b.setArrows([]);
@@ -213,7 +215,10 @@ export class TaskRunner {
     this.apply(uci);
     this.moves = (this.moves || 0) + 1;
     if (this.checkGoal()) return true;
-    if (this.chess.isGameOver()) { this.finish(false, this.chess.isDraw() ? 'Die Partie endet remis – das Ziel ist verfehlt.' : 'Das Ziel ist verfehlt.'); return true; }
+    if (this.chess.isGameOver()) {
+      if (t.goal === 'hold' && this.chess.isDraw()) { this.finish(true); return true; }
+      this.finish(false, this.chess.isStalemate() ? 'Patt – die Partie endet remis, das Ziel ist verfehlt.' : this.chess.isDraw() ? 'Die Partie endet remis – das Ziel ist verfehlt.' : 'Das Ziel ist verfehlt.'); return true;
+    }
     this.busy = true;
     this.say('hint', 'Der Computer überlegt …');
     const token = this.token;
@@ -226,9 +231,17 @@ export class TaskRunner {
     this.busy = false;
     if (reply) this.apply(reply);
     if (this.checkGoal()) return true;
-    if (this.chess.isGameOver()) { this.finish(false, this.chess.isCheckmate() ? 'Du bist mattgesetzt worden.' : 'Die Partie endet remis – das Ziel ist verfehlt.'); return true; }
-    if (this.moves >= t.limit) { this.finish(false, `Das Ziel ist in ${t.limit} Zügen nicht erreicht. Versuch es noch einmal.`); return true; }
-    this.say('', `Du bist am Zug. Noch ${t.limit - this.moves} ${t.limit - this.moves === 1 ? 'Zug' : 'Züge'}.`);
+    if (this.chess.isGameOver()) {
+      if (t.goal === 'hold' && this.chess.isDraw()) { this.finish(true); return true; }
+      this.finish(false, this.chess.isCheckmate() ? 'Du bist mattgesetzt worden.' : 'Die Partie endet remis – das Ziel ist verfehlt.'); return true;
+    }
+    if (t.goal === 'hold' && queens(this.chess, this.color === 'w' ? 'b' : 'w') > this.startQueens[this.color === 'w' ? 'b' : 'w']) { this.finish(false, 'Der Bauer ist durchgelaufen. Versuch es noch einmal.'); return true; }
+    if (this.moves >= t.limit) {
+      if (t.goal === 'hold') { this.finish(true); return true; }
+      this.finish(false, `Das Ziel ist in ${t.limit} Zügen nicht erreicht. Versuch es noch einmal.`); return true;
+    }
+    const left = t.limit - this.moves;
+    this.say('', t.goal === 'hold' ? `Du bist am Zug. Halte noch ${left} ${left === 1 ? 'Zug' : 'Züge'} durch.` : `Du bist am Zug. Noch ${left} ${left === 1 ? 'Zug' : 'Züge'}.`);
     return true;
   }
 
@@ -236,6 +249,8 @@ export class TaskRunner {
     const t = this.task;
     if (t.goal === 'mate' && this.chess.isCheckmate() && this.chess.turn() !== this.color) { this.finish(true); return true; }
     if (t.goal === 'gain' && this.chess.turn() === this.color && material(this.chess, this.color) - this.startMaterial >= t.target) { this.finish(true); return true; }
+    // Umwandlung gilt erst, wenn die neue Dame die Antwort des Gegners überstanden hat
+    if (t.goal === 'promote' && this.chess.turn() === this.color && queens(this.chess, this.color) > this.startQueens[this.color]) { this.finish(true); return true; }
     return false;
   }
 
@@ -328,6 +343,16 @@ export class TaskRunner {
       const step = this.hintNo++ - own.length;
       if (step === 0) { this.board.setHighlights({ goods: [next.slice(0, 2)], check: kingInCheck(this.chess) }); this.say('hint', 'Diese Figur macht den entscheidenden Zug.'); }
       else { this.board.setArrows([[next.slice(0, 2), next.slice(2, 4)]]); this.say('hint', 'Der Pfeil zeigt den Zug.'); }
+    } else if (t.type === 'play' && this.getEngine) {
+      // Ausspielen: die Engine zeigt den besten Zug in der aktuellen Stellung
+      const fen = this.chess.fen(); const token = this.token;
+      this.say('hint', 'Die Engine sucht einen guten Zug …');
+      this.getEngine().analyse(fen, { depth: 16, movetime: 1500 }).then((r) => {
+        if (token !== this.token || this.finished || this.chess.fen() !== fen || !r?.pv?.length) return;
+        const u = r.pv[0];
+        this.board.setArrows([[u.slice(0, 2), u.slice(2, 4)]]);
+        this.say('hint', 'Der Pfeil zeigt einen guten Zug.');
+      }).catch(() => {});
     } else if (t.type === 'mark') {
       this.say('hint', 'Prüfe für jede Figur: Wird sie angegriffen? Wird sie gedeckt?');
     } else {

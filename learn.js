@@ -50,7 +50,16 @@ export class Learn {
   }
 
   bind() {
-    $('#blocks').addEventListener('click', (e) => { const b = e.target.closest('[data-lesson]'); if (b) this.openLesson(b.dataset.lesson); });
+    $('#blocks').addEventListener('click', (e) => {
+      const go = e.target.closest('[data-unlock]'); if (go) { this.openLesson(go.dataset.unlock); return; }
+      const b = e.target.closest('[data-lesson]'); if (!b) return;
+      if (b.dataset.locked) {
+        document.querySelectorAll('#blocks .lock-note').forEach((n) => n.remove());
+        b.closest('li').insertAdjacentHTML('beforeend', `<p class="lock-note">${esc(b.dataset.locked)} <button class="btn small" type="button" data-unlock="${b.dataset.lesson}">Trotzdem öffnen</button></p>`);
+        return;
+      }
+      this.openLesson(b.dataset.lesson);
+    });
     $('#diag-banner').addEventListener('click', (e) => { if (e.target.closest('[data-diag-start]')) this.startDiagnosis(); });
     $('#close-lesson').onclick = () => this.showOverview();
     $('#close-diag').onclick = () => this.showOverview();
@@ -94,12 +103,15 @@ export class Learn {
         <button class="btn" type="button" data-diag-start>Test wiederholen</button>`;
     }
     const lessonsByBlock = (L) => this.index.filter((x) => x.block === L);
+    const st = this.lessonStates();
     $('#blocks').innerHTML = BLOCKS.map(([l, t, a, v, n]) => {
       const ls = lessonsByBlock(l);
       const items = ls.map((x) => {
-        const p = this.progress.lessons[x.id];
-        const tag = p?.passed ? starsSvg(p.stars, 16) : (d && rec[x.area] ? '<span class="chip warn">empfohlen</span>' : (d && rec[x.area] === false && l === 'A' ? '<span class="chip okc">sicher</span>' : ''));
-        return `<li><button type="button" class="lesson-link" data-lesson="${x.id}"><span>${esc(x.title)}</span>${tag}</button></li>`;
+        const p = this.progress.lessons[x.id]; const s = st[x.id];
+        let tag = p?.passed ? starsSvg(p.stars, 16) : (d && rec[x.area] ? '<span class="chip warn">empfohlen</span>' : (d && rec[x.area] === false && l === 'A' ? '<span class="chip okc">sicher</span>' : ''));
+        if (!p?.passed && s.next) tag = '<span class="chip next">als Nächstes</span>' + tag;
+        if (s.locked) tag = '<span class="lock" aria-hidden="true">🔒</span>';
+        return `<li><button type="button" class="lesson-link${s.locked ? ' locked' : ''}" data-lesson="${x.id}"${s.locked ? ` data-locked="${esc(s.why)}"` : ''}><span>${esc(x.title)}${s.locked ? '<small class="sr-only"> – noch gesperrt</small>' : ''}</span>${tag}</button></li>`;
       }).join('');
       return `<article class="block panel">
         <div class="block-head"><span class="letter">${l}</span><h3>${esc(t)}</h3></div>
@@ -109,6 +121,32 @@ export class Learn {
         <p class="count">${ls.length} von ${n ? 'rund ' + n : 'rund 33'} ${l === 'D' ? 'Einheiten' : 'Lektionen'} verfügbar</p>
       </article>`;
     }).join('');
+  }
+
+  // Freischaltung (Abschnitt 5.1, F275): In Block A schaltet jede bestandene Lektion die nächste frei;
+  // Bereiche, die der Diagnosetest als sicher ausweist, sind sofort frei. Die Aufbaustufen der Blöcke B bis E
+  // werden frei, sobald Block A geschafft ist, die Vertiefung eines Blocks nach seiner Aufbaustufe.
+  // Gesperrte Lektionen lassen sich trotzdem öffnen – die Sperre ist eine Empfehlung.
+  lessonStates() {
+    const P = this.progress.lessons; const rec = this.recommended(); const d = this.progress.diagnosis;
+    const passed = (id) => !!P[id]?.passed; const touched = (id) => !!P[id];
+    const safe = (x) => !!d && rec[x.area] === false;
+    const A = this.index.filter((x) => x.block === 'A');
+    const out = {};
+    let prevOk = true; let nextSet = false;
+    for (const x of A) {
+      const open = prevOk || safe(x) || touched(x.id);
+      out[x.id] = { locked: !open, why: open ? '' : `Wird frei, sobald du „${A[A.indexOf(x) - 1]?.title}“ bestanden hast.` };
+      if (open && !passed(x.id) && !nextSet && !safe(x)) { out[x.id].next = true; nextSet = true; }
+      prevOk = passed(x.id) || safe(x);
+    }
+    const aDone = A.every((x) => passed(x.id) || safe(x));
+    for (const x of this.index.filter((y) => y.block !== 'A')) {
+      const aufbauDone = this.index.filter((y) => y.block === x.block && y.stage === 'aufbau').every((y) => passed(y.id));
+      const open = touched(x.id) || (x.stage === 'aufbau' ? aDone : aufbauDone);
+      out[x.id] = { locked: !open, why: open ? '' : x.stage === 'aufbau' ? 'Wird frei, sobald Block A geschafft ist – bestanden oder im Diagnosetest als sicher erkannt.' : 'Wird frei, sobald die Aufbaustufe dieses Blocks bestanden ist.' };
+    }
+    return out;
   }
 
   // ---------- Lektion ----------
@@ -139,7 +177,7 @@ export class Learn {
           ${this.page === L.explain.length - 1 ? '<button class="btn primary" type="button" id="ex-go">Weiter zur Vorführung</button>' : ''}`;
         b.setOrientation(p.orientation || 'w');
         b.setPosition(p.fen, { animate: false });
-        b.setHighlights({ check: kingCheck(p.fen) });
+        b.setHighlights({ check: kingCheck(p.fen), marks: p.marks });
         b.setArrows(p.arrows || []);
         $('#ex-prev').disabled = this.page === 0;
         $('#ex-next').disabled = this.page === L.explain.length - 1;
@@ -156,9 +194,9 @@ export class Learn {
       const render = () => {
         const c = new Chess(D.fen); let last = null;
         for (let j = 0; j < k; j++) { const m = c.move(D.moves[j].san); last = [m.from, m.to]; }
-        b.setOrientation(new Chess(D.fen).turn());
+        b.setOrientation(D.orientation || new Chess(D.fen).turn());
         b.setPosition(c.fen(), { animate: true });
-        b.setHighlights({ last, check: kingCheck(c.fen()) });
+        b.setHighlights({ last, check: kingCheck(c.fen()), marks: k ? D.moves[k - 1].marks : D.marks });
         b.setArrows(k ? D.moves[k - 1].arrows || [] : []);
         const startNo = Number(D.fen.split(' ')[5]) || 1; const blackStart = new Chess(D.fen).turn() === 'b';
         let label = '';
@@ -314,7 +352,7 @@ export class Learn {
     const total = this.dRes.filter((r) => r.ok).length;
     const rows = Object.entries(this.diag.areas).map(([a, info]) => {
       const r = areas[a] || { correct: 0, total: 0 }; const pct = r.total ? Math.round((r.correct / r.total) * 100) : 0; const weak = pct < 75;
-      const lesson = info.lesson ? this.index.find((x) => x.id === info.lesson) : null;
+      const lesson = this.index.find((x) => x.block === 'A' && x.area === a) || (info.lesson ? this.index.find((x) => x.id === info.lesson) : null);
       return `<div class="bar-row"><div class="bar-label"><strong>${esc(info.name)}</strong><span>${r.correct} von ${r.total}</span></div>
         <div class="bar"><span style="width:${pct}%" class="${weak ? 'weak' : ''}"></span></div>
         <p class="bar-note">${weak ? 'Auffrischen empfohlen' + (lesson ? `: <button class="linklike" type="button" data-lesson="${lesson.id}">${esc(lesson.title)}</button>` : ' – Lektionen folgen') : 'Sitzt – kannst du überspringen.'}</p></div>`;

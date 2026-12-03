@@ -22,6 +22,116 @@
   ]
  },
  {
+  "id": "a-fesselung",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Die Fesselung",
+  "goals": [
+   "Gefesselte Figuren erkennen",
+   "Eine Fesselung ausnutzen – und eine scheinbare Fesselung durchschauen"
+  ]
+ },
+ {
+  "id": "a-spiess",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Der Spieß",
+  "goals": [
+   "Den Spieß als umgekehrte Fesselung erkennen",
+   "König oder Dame vor einer anderen Figur angreifen"
+  ]
+ },
+ {
+  "id": "a-abzug",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Abzug und Doppelschach",
+  "goals": [
+   "Abzugsangriffe und Abzugsschach erkennen",
+   "Das Doppelschach als stärkste Form nutzen"
+  ]
+ },
+ {
+  "id": "a-doppelangriff",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Der Doppelangriff",
+  "goals": [
+   "Mit einem Zug zwei Drohungen schaffen",
+   "Ungedeckte Figuren als Ziele erkennen"
+  ]
+ },
+ {
+  "id": "a-mattbilder",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "M",
+  "title": "Grundmattbilder",
+  "goals": [
+   "Die häufigsten Mattbilder erkennen",
+   "Ein Matt in einem und in zwei Zügen finden"
+  ]
+ },
+ {
+  "id": "a-matt-dame",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "M",
+  "title": "Mattführung mit der Dame",
+  "goals": [
+   "König und Dame gegen König sicher mattsetzen",
+   "Das Patt vermeiden"
+  ]
+ },
+ {
+  "id": "a-matt-turm",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "M",
+  "title": "Mattführung mit dem Turm",
+  "goals": [
+   "König und Turm gegen König mattsetzen",
+   "Abschneiden, Opposition und Wartezug anwenden"
+  ]
+ },
+ {
+  "id": "a-eroeffnung",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "E",
+  "title": "Eröffnungsgrundsätze",
+  "goals": [
+   "Zentrum, Entwicklung und Königssicherheit in der Eröffnung",
+   "Typische Anfängerfallen vermeiden"
+  ]
+ },
+ {
+  "id": "a-quadrat",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "B",
+  "title": "Die Quadratregel",
+  "goals": [
+   "Ohne Rechnen erkennen, ob ein König einen Freibauern einholt",
+   "Den Doppelschritt richtig berücksichtigen"
+  ]
+ },
+ {
+  "id": "a-opposition",
+  "block": "A",
+  "stage": "aufbau",
+  "area": "B",
+  "title": "Opposition: König und Bauer gegen König",
+  "goals": [
+   "Die Opposition verstehen und nehmen",
+   "König und Bauer gegen König gewinnen – oder als Verteidiger halten"
+  ]
+ },
+ {
   "id": "b-grundreihe",
   "block": "B",
   "stage": "aufbau",

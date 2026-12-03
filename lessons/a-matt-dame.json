@@ -1,0 +1,196 @@
+{
+ "id": "a-matt-dame",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "M",
+ "title": "Mattführung mit der Dame",
+ "goals": [
+  "König und Dame gegen König sicher mattsetzen",
+  "Das Patt vermeiden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Mit König und Dame gegen den König gewinnst du immer – wenn du zwei Dinge beachtest.",
+    "Erstens: Die Dame allein setzt nicht matt. Sie drängt den König an den Rand, dann kommt der eigene König zur Hilfe.",
+    "Zweitens: Vorsicht vor dem Patt."
+   ],
+   "fen": "8/8/8/2k5/8/8/8/3QK3 w - - 0 1"
+  },
+  {
+   "text": [
+    "Die Dame engt den König ein, wenn sie einen Springerzug von ihm entfernt steht. Dann bleibt ihm ein immer kleinerer Kasten.",
+    "Im Bild sperrt die Dame d7 die d-Linie und die siebte Reihe. Der König kann nur noch links der d-Linie und unterhalb der siebten Reihe ziehen."
+   ],
+   "fen": "8/3Q4/8/2k5/8/8/8/4K3 b - - 0 1",
+   "arrows": [
+    [
+     "d7",
+     "d1"
+    ],
+    [
+     "d7",
+     "a7"
+    ]
+   ],
+   "marks": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6"
+   ]
+  },
+  {
+   "text": [
+    "Patt: Hier ist Schwarz am Zug, steht nicht im Schach und hat keinen Zug. Die Partie endet remis – obwohl Weiß eine Dame mehr hat.",
+    "Steht der König in der Ecke, lass ihm immer ein Feld, bis dein eigener König da ist."
+   ],
+   "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+   "marks": [
+    "a8"
+   ]
+  },
+  {
+   "text": [
+    "Die Mattbilder am Rand: Die Dame steht direkt vor dem König und wird vom eigenen König gedeckt, oder sie gibt Schach auf der Randreihe, während der eigene König die Fluchtfelder davor bewacht."
+   ],
+   "fen": "k7/1Q6/1K6/8/8/8/8/8 b - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. So läuft die Mattführung ab.",
+  "fen": "8/8/8/2k5/8/8/8/3QK3 w - - 0 1",
+  "moves": [
+   {
+    "san": "Qd7",
+    "text": "Die Dame sperrt die d-Linie und die siebte Reihe. Der König ist auf den linken unteren Teil des Bretts beschränkt.",
+    "arrows": [
+     [
+      "d7",
+      "d1"
+     ],
+     [
+      "d7",
+      "a7"
+     ]
+    ]
+   },
+   {
+    "san": "Kb4",
+    "text": ""
+   },
+   {
+    "san": "Kd2",
+    "text": "Jetzt kommt der weiße König heran. Ohne ihn gibt es kein Matt."
+   },
+   {
+    "san": "Kc4",
+    "text": ""
+   },
+   {
+    "san": "Kc2",
+    "text": ""
+   },
+   {
+    "san": "Kc5",
+    "text": ""
+   },
+   {
+    "san": "Kc3",
+    "text": "Der weiße König nimmt dem schwarzen Felder weg."
+   },
+   {
+    "san": "Kb6",
+    "text": ""
+   },
+   {
+    "san": "Kb4",
+    "text": ""
+   },
+   {
+    "san": "Ka6",
+    "text": "Der schwarze König ist am Rand."
+   },
+   {
+    "san": "Kc5",
+    "text": "Weiß bewacht die Felder b5 und b6 und bereitet das Matt vor. Vorsicht: Ein falscher Damenzug könnte hier Patt sein."
+   },
+   {
+    "san": "Ka5",
+    "text": ""
+   },
+   {
+    "san": "Qb5#",
+    "text": "Matt: Die Dame steht direkt neben dem König und wird vom König c5 gedeckt."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "k7/8/1K6/8/8/8/8/3Q4 w - - 0 1",
+   "prompt": "Weiß am Zug. Setze in einem Zug matt.",
+   "hints": [
+    "Der weiße König bewacht schon die Felder a7 und b7."
+   ],
+   "success": "Die Dame gibt Schach auf der Grundreihe; die Felder davor bewacht der König.",
+   "solutions": [
+    "d1d8"
+   ]
+  },
+  {
+   "type": "choice",
+   "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+   "options": [
+    "Dc7",
+    "Dc8+",
+    "Dh1+"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Einer dieser Züge wäre ein Patt. Welcher?",
+   "success": "Nach Dc7 hat Schwarz keinen Zug und steht nicht im Schach – Patt. Dc8 wäre dagegen matt."
+  },
+  {
+   "type": "play",
+   "fen": "8/8/3k4/8/8/2K5/8/7Q w - - 0 1",
+   "goal": "mate",
+   "limit": 15,
+   "prompt": "Weiß am Zug. Setze den schwarzen König in höchstens 15 Zügen matt.",
+   "hints": [
+    "Stell die Dame einen Springerzug vom König entfernt.",
+    "Bring deinen König heran, sobald der schwarze König am Rand steht."
+   ]
+  },
+  {
+   "type": "play",
+   "fen": "8/8/8/8/4k3/8/8/Q3K3 w - - 0 1",
+   "goal": "mate",
+   "limit": 15,
+   "prompt": "Weiß am Zug. Setze den schwarzen König in höchstens 15 Zügen matt.",
+   "hints": [
+    "Verkleinere den Kasten Schritt für Schritt."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/8/8/3k4/8/8/8/Q6K w - - 0 1",
+  "goal": "mate",
+  "limit": 16,
+  "text": "Setze mit König und Dame in höchstens 16 Zügen matt. Achte auf das Patt."
+ }
+}

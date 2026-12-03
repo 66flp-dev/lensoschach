@@ -1,0 +1,223 @@
+{
+ "id": "a-quadrat",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "B",
+ "title": "Die Quadratregel",
+ "goals": [
+  "Ohne Rechnen erkennen, ob ein König einen Freibauern einholt",
+  "Den Doppelschritt richtig berücksichtigen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Läuft ein Freibauer ohne Hilfe seines Königs, entscheidet die Quadratregel, ob der gegnerische König ihn noch einholt.",
+    "Zeichne in Gedanken ein Quadrat: von dem Bauern bis zum Umwandlungsfeld als eine Seite, die zweite Seite in Richtung des gegnerischen Königs.",
+    "Im Bild ist das Quadrat des Bauern a4 markiert: a4 bis e8."
+   ],
+   "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+   "marks": [
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+   ]
+  },
+  {
+   "text": [
+    "Die Regel: Kann der König am Zug in das Quadrat treten, holt er den Bauern ein. Kann er es nicht, läuft der Bauer durch.",
+    "Hier ist Schwarz am Zug: Der König tritt mit Ke5 in das Quadrat und holt den Bauern ein."
+   ],
+   "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+   "marks": [
+    "a4",
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+   ],
+   "arrows": [
+    [
+     "f5",
+     "e5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Ist dagegen Weiß am Zug, zieht der Bauer zuerst nach a5. Das Quadrat schrumpft auf a5 bis d8, und der König auf f5 erreicht es nicht mehr.",
+    "Achtung, Doppelschritt: Steht der Bauer noch auf seiner Ausgangsreihe, zählt das Quadrat so, als stünde er schon ein Feld weiter."
+   ],
+   "fen": "8/8/8/P4k2/8/8/8/7K b - - 0 1",
+   "marks": [
+    "a5",
+    "a6",
+    "a7",
+    "a8",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "c5",
+    "c6",
+    "c7",
+    "c8",
+    "d5",
+    "d6",
+    "d7",
+    "d8"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Der König steht außerhalb des Quadrats, kann aber hineintreten.",
+  "orientation": "w",
+  "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+  "moves": [
+   {
+    "san": "Ke5",
+    "text": "Der König tritt in das Quadrat a4–e8."
+   },
+   {
+    "san": "a5",
+    "text": "Das Quadrat schrumpft auf a5–d8 …"
+   },
+   {
+    "san": "Kd6",
+    "text": "… und der König bleibt drin."
+   },
+   {
+    "san": "a6",
+    "text": ""
+   },
+   {
+    "san": "Kc7",
+    "text": ""
+   },
+   {
+    "san": "a7",
+    "text": ""
+   },
+   {
+    "san": "Kb7",
+    "text": "Der König erreicht das Umwandlungsfeld."
+   },
+   {
+    "san": "Kg2",
+    "text": ""
+   },
+   {
+    "san": "Kxa7",
+    "text": "Der Bauer fällt. Remis."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "8/8/8/5k2/P7/8/8/7K w - - 0 1",
+   "options": [
+    "Ja, der König holt ihn ein",
+    "Nein, der Bauer läuft durch"
+   ],
+   "answer": 1,
+   "prompt": "Weiß am Zug. Holt der schwarze König den Bauern a4 ein?",
+   "success": "Nach a5 schrumpft das Quadrat auf a5–d8. Der König f5 kann es nicht mehr betreten."
+  },
+  {
+   "type": "choice",
+   "fen": "8/8/8/8/1P2k3/8/8/7K b - - 0 1",
+   "options": [
+    "Ja, der König holt ihn ein",
+    "Nein, der Bauer läuft durch"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Holt der schwarze König den Bauern b4 ein?",
+   "success": "Das Quadrat reicht von b4 bis f8. Der König e4 kann mit Kd5, Ke5 oder Kf5 hineintreten."
+  },
+  {
+   "type": "move",
+   "fen": "8/8/8/5k2/P7/8/8/7K b - - 0 1",
+   "prompt": "Schwarz am Zug. Finde einen Zug, der den Bauern noch einholt.",
+   "hints": [
+    "Das Quadrat reicht von a4 bis e8."
+   ],
+   "success": "Richtig – der König steht jetzt im Quadrat und holt den Bauern ein.",
+   "solutions": [
+    "f5e5",
+    "f5e4",
+    "f5e6"
+   ]
+  },
+  {
+   "type": "play",
+   "fen": "8/8/8/8/1P2k3/8/8/7K b - - 0 1",
+   "goal": "hold",
+   "limit": 8,
+   "orientation": "b",
+   "prompt": "Schwarz am Zug. Hol den Bauern mit deinem König ein.",
+   "hints": [
+    "Tritt in das Quadrat des Bauern."
+   ]
+  },
+  {
+   "type": "play",
+   "fen": "8/8/8/6k1/P7/8/8/7K w - - 0 1",
+   "goal": "promote",
+   "limit": 7,
+   "prompt": "Weiß am Zug. Der schwarze König steht außerhalb des Quadrats. Mach den Bauern zur Dame.",
+   "hints": [
+    "Einfach laufen lassen."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/8/8/8/5k2/8/2P5/7K b - - 0 1",
+  "goal": "hold",
+  "limit": 8,
+  "orientation": "b",
+  "text": "Schwarz am Zug. Hol den Bauern c2 ein – denk an den Doppelschritt."
+ }
+}

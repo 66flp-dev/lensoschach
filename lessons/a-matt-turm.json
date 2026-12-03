@@ -1,0 +1,167 @@
+{
+ "id": "a-matt-turm",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "M",
+ "title": "Mattführung mit dem Turm",
+ "goals": [
+  "König und Turm gegen König mattsetzen",
+  "Abschneiden, Opposition und Wartezug anwenden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Mit König und Turm gegen König gewinnst du ebenfalls immer. Es dauert länger als mit der Dame, weil der Turm nur auf Linien und Reihen wirkt.",
+    "Erster Schritt: Der Turm schneidet den König ab. Im Bild sperrt der Turm a4 die vierte Reihe: Der schwarze König kann nicht mehr nach unten."
+   ],
+   "fen": "8/8/8/3k4/R7/8/8/4K3 b - - 0 1",
+   "arrows": [
+    [
+     "a4",
+     "h4"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Zweiter Schritt: Dein König stellt sich dem gegnerischen gegenüber – beide mit einem Feld Abstand, das heißt Opposition.",
+    "Stehen die Könige so und du bist am Zug, gibt der Turm Schach und drängt den König eine Reihe zurück. Am Rand ist dieses Schach matt – wie im Bild mit Th8."
+   ],
+   "fen": "3k4/8/3K4/8/8/8/8/7R w - - 0 1",
+   "arrows": [
+    [
+     "h1",
+     "h8"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Dritter Schritt, der Wartezug: Steht der gegnerische König nicht in Opposition, ziehst du den Turm auf seiner Linie ein Feld weiter, ohne die Sperre aufzugeben. Dann muss der König ziehen – oft in die Opposition.",
+    "Im Bild genügt Te2: Schwarz kann nur nach c8, und Te8 ist matt."
+   ],
+   "fen": "3k4/8/2K5/8/8/8/8/4R3 w - - 0 1",
+   "arrows": [
+    [
+     "e1",
+     "e2"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der König ist schon auf die beiden oberen Reihen beschränkt.",
+  "fen": "8/2k5/8/2K5/8/8/8/7R w - - 0 1",
+  "moves": [
+   {
+    "san": "Rd1",
+    "text": "Der Turm sperrt die d-Linie: Der schwarze König bleibt links davon.",
+    "arrows": [
+     [
+      "d1",
+      "d8"
+     ]
+    ]
+   },
+   {
+    "san": "Kb7",
+    "text": ""
+   },
+   {
+    "san": "Rd7+",
+    "text": "Schach – jetzt ist der König auf die achte Reihe beschränkt.",
+    "arrows": [
+     [
+      "d7",
+      "a7"
+     ]
+    ]
+   },
+   {
+    "san": "Kc8",
+    "text": ""
+   },
+   {
+    "san": "Kc6",
+    "text": "Der weiße König kommt heran."
+   },
+   {
+    "san": "Kb8",
+    "text": ""
+   },
+   {
+    "san": "Kb6",
+    "text": "Opposition: Die Könige stehen sich gegenüber."
+   },
+   {
+    "san": "Kc8",
+    "text": "Schwarz weicht aus."
+   },
+   {
+    "san": "Rd1",
+    "text": "Ein Wartezug: Der Turm bleibt auf der d-Linie. Schwarz muss wieder ziehen."
+   },
+   {
+    "san": "Kb8",
+    "text": "Der König muss zurück in die Opposition."
+   },
+   {
+    "san": "Rd8#",
+    "text": "Matt auf der Grundreihe."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "1k6/8/1K6/8/8/8/8/7R w - - 0 1",
+   "prompt": "Weiß am Zug. Setze in einem Zug matt.",
+   "hints": [
+    "Die Könige stehen in Opposition."
+   ],
+   "success": "Th8# – der König b6 bewacht die Felder a7, b7 und c7.",
+   "solutions": [
+    "h1h8"
+   ]
+  },
+  {
+   "type": "move",
+   "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+   "prompt": "Weiß am Zug. Setze in einem Zug matt.",
+   "hints": [
+    "Der Turm braucht die achte Reihe."
+   ],
+   "success": "Ta8# – die Könige stehen in Opposition, der König g6 bewacht f7, g7 und h7, und der Turm gibt Schach auf der Grundreihe.",
+   "solutions": [
+    "a1a8"
+   ]
+  },
+  {
+   "type": "play",
+   "fen": "4k3/8/8/4K3/8/8/8/7R w - - 0 1",
+   "goal": "mate",
+   "limit": 8,
+   "prompt": "Weiß am Zug. Setze in höchstens acht Zügen matt.",
+   "hints": [
+    "Nutze Opposition und Wartezüge."
+   ]
+  },
+  {
+   "type": "play",
+   "fen": "8/2k5/8/2K5/8/8/8/7R w - - 0 1",
+   "goal": "mate",
+   "limit": 12,
+   "prompt": "Weiß am Zug. Setze in höchstens zwölf Zügen matt.",
+   "hints": [
+    "Sperr zuerst eine Linie mit dem Turm."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/8/2k5/8/8/8/8/R2K4 w - - 0 1",
+  "goal": "mate",
+  "limit": 30,
+  "text": "Setze mit König und Turm in höchstens 30 Zügen matt: abschneiden, Opposition, Schach."
+ }
+}

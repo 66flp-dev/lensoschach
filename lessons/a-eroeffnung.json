@@ -1,0 +1,179 @@
+{
+ "id": "a-eroeffnung",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "E",
+ "title": "Eröffnungsgrundsätze",
+ "goals": [
+  "Zentrum, Entwicklung und Königssicherheit in der Eröffnung",
+  "Typische Anfängerfallen vermeiden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Die Eröffnung hat drei Ziele: das Zentrum besetzen oder kontrollieren, die Figuren entwickeln und den König mit der Rochade in Sicherheit bringen.",
+    "Die Zentrumsfelder sind d4, e4, d5 und e5. Wer sie beherrscht, hat mehr Platz für seine Figuren."
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "marks": [
+    "d4",
+    "e4",
+    "d5",
+    "e5"
+   ]
+  },
+  {
+   "text": [
+    "Bewährte Faustregeln:",
+    "1. Springer meist vor den Läufern entwickeln.",
+    "2. Keine Figur zweimal ziehen, solange andere noch auf der Grundreihe stehen.",
+    "3. Die Dame nicht zu früh ins Spiel bringen – sie wird angegriffen und verliert Zeit.",
+    "4. Früh rochieren und dann die Türme verbinden."
+   ],
+   "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8"
+  },
+  {
+   "text": [
+    "Faustregeln sind keine Gesetze: Manchmal ist ein früher Damenzug stark, etwa wenn er Material gewinnt. Aber wer sie befolgt, steht nach der Eröffnung fast immer ordentlich."
+   ],
+   "fen": "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8"
+  }
+ ],
+ "demo": {
+  "intro": "Ein Musteraufbau aus dem Damengambit: Jeder Zug folgt einem Grundsatz.",
+  "moves": [
+   {
+    "san": "d4",
+    "text": "Weiß besetzt das Zentrum."
+   },
+   {
+    "san": "d5",
+    "text": "Schwarz hält dagegen."
+   },
+   {
+    "san": "c4",
+    "text": "Das Damengambit greift den Zentrumsbauern d5 an."
+   },
+   {
+    "san": "e6",
+    "text": "Schwarz stützt d5 und öffnet dem Läufer f8 den Weg."
+   },
+   {
+    "san": "Nc3",
+    "text": "Ein Springer wird entwickelt und greift d5 ein weiteres Mal an."
+   },
+   {
+    "san": "Nf6",
+    "text": "Schwarz entwickelt ebenfalls und deckt d5."
+   },
+   {
+    "san": "Bg5",
+    "text": "Der Läufer kommt aktiv ins Spiel und fesselt den Springer f6."
+   },
+   {
+    "san": "Be7",
+    "text": "Schwarz löst die Fesselung und bereitet die Rochade vor."
+   },
+   {
+    "san": "e3",
+    "text": "Weiß öffnet dem Läufer f1 den Weg."
+   },
+   {
+    "san": "O-O",
+    "text": "Schwarz bringt den König in Sicherheit."
+   },
+   {
+    "san": "Nf3",
+    "text": "Der zweite Springer kommt."
+   },
+   {
+    "san": "Nbd7",
+    "text": "Auch Schwarz entwickelt weiter."
+   },
+   {
+    "san": "Rc1",
+    "text": "Der Turm geht auf die c-Linie, die sich bald öffnen kann."
+   },
+   {
+    "san": "c6",
+    "text": "Schwarz festigt d5."
+   },
+   {
+    "san": "Bd3",
+    "text": "Alle Leichtfiguren sind entwickelt. Als Nächstes rochiert Weiß – Zentrum, Entwicklung, Königssicherheit."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+   "prompt": "Schwarz am Zug. Weiß droht Dxf7 matt. Wehre das Matt ab.",
+   "hints": [
+    "Dame h5 und Läufer c4 zielen beide auf f7.",
+    "Vorsicht: 3… Sf6?? verliert sofort."
+   ],
+   "success": "Richtig – f7 ist geschützt. Danach kannst du mit Sf6 die Dame angreifen und dich mit Tempo entwickeln.",
+   "solutions": [
+    "g7g6",
+    "d8e7",
+    "d8f6",
+    "g8h6"
+   ]
+  },
+  {
+   "type": "choice",
+   "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+   "options": [
+    "Sc3 – entwickelt den Springer und greift die Dame an",
+    "Ld3 – entwickelt den Läufer",
+    "Ke2 – bringt den König aus der Mitte"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Die schwarze Dame steht früh im Zentrum. Welcher Zug folgt den Grundsätzen am besten?",
+   "success": "Sc3 entwickelt mit Tempo: Die Dame muss wieder ziehen, und Schwarz verliert Zeit."
+  },
+  {
+   "type": "choice",
+   "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+   "options": [
+    "Sf6 – entwickelt und sperrt die Linie der Dame",
+    "f6 – schützt den Bauern f7",
+    "d5 – greift sofort den Läufer an"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Weiß droht wieder Dxf7 matt. Welcher Zug ist am besten?",
+   "success": "Sf6 wehrt die Drohung ab und entwickelt eine Figur. f6 schwächt dagegen den Königsflügel."
+  },
+  {
+   "type": "choice",
+   "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQ - 2 6",
+   "options": [
+    "Sbd7 – entwickelt den Springer Richtung Zentrum",
+    "Sa6 – entwickelt den Springer an den Rand",
+    "Dd6 – bringt die Dame früh ins Spiel"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Welcher Zug folgt den Eröffnungsgrundsätzen am besten?",
+   "success": "Sbd7 entwickelt die nächste Figur und deckt dabei f6 und e5. Ein Springer am Rand wirkt auf weniger Felder, und die Dame steht auf d6 dem Angriff weißer Figuren im Weg."
+  },
+  {
+   "type": "mark",
+   "fen": "r1bq1rk1/ppp2pp1/2np1n1p/2b1p3/2B1P2B/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 8",
+   "targets": [
+    "c8"
+   ],
+   "prompt": "Schwarz am Zug. Eine schwarze Leichtfigur steht noch auf ihrem Ausgangsfeld. Klicke sie an.",
+   "hints": [
+    "Springer und Läufer zählen als Leichtfiguren."
+   ],
+   "success": "Der Läufer c8 ist als einzige Leichtfigur noch nicht entwickelt – etwa mit Le6 oder Lg4."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Ziel für die ersten zehn Züge: Zentrum, alle Leichtfiguren entwickelt, rochiert. Die Nachanalyse zeigt dir danach eine Eröffnungsbilanz."
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "id": "a-abzug",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Abzug und Doppelschach",
+ "goals": [
+  "Abzugsangriffe und Abzugsschach erkennen",
+  "Das Doppelschach als stärkste Form nutzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Beim Abzug zieht eine Figur weg und gibt dabei die Linie einer anderen Figur frei. So entstehen zwei Angriffe mit einem Zug: den der gezogenen Figur und den der freigelegten.",
+    "Im Bild steht der Springer e5 zwischen der Dame e2 und dem König e8. Zieht er weg, gibt die Dame Schach – und der Springer kann gleichzeitig etwas anderes angreifen."
+   ],
+   "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+   "arrows": [
+    [
+     "e2",
+     "e8"
+    ],
+    [
+     "e5",
+     "c6"
+    ],
+    [
+     "c6",
+     "d8"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Ist der freigelegte Angriff ein Schach, heißt das Abzugsschach. Der Gegner muss sich um seinen König kümmern, und die gezogene Figur nimmt sich, was sie will.",
+    "Geben beide Figuren Schach, ist es ein Doppelschach. Dagegen hilft weder Schlagen noch Dazwischenziehen – nur ein Königszug. Im Bild geben Turm f7 und Läufer d3 zugleich Schach."
+   ],
+   "fen": "r5r1/1p3R1k/p2p3p/3n4/7q/1P1B4/P5PP/R6K b - - 0 28",
+   "arrows": [
+    [
+     "f7",
+     "h7"
+    ],
+    [
+     "d3",
+     "h7"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Eine bekannte Falle aus der Russischen Verteidigung.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "Nf6",
+    "text": "Schwarz greift seinerseits e4 an."
+   },
+   {
+    "san": "Nxe5",
+    "text": "Weiß schlägt den Bauern e5."
+   },
+   {
+    "san": "Nxe4",
+    "text": "Ungenau: Schwarz schlägt sofort zurück. Üblich ist zuerst 3… d6."
+   },
+   {
+    "san": "Qe2",
+    "text": "Die Dame greift den Springer e4 an und steht auf der e-Linie hinter dem Springer e5.",
+    "arrows": [
+     [
+      "e2",
+      "e4"
+     ]
+    ]
+   },
+   {
+    "san": "Nf6",
+    "text": "Der Springer zieht zurück – ein grober Fehler. Nötig war 4… De7."
+   },
+   {
+    "san": "Nc6+",
+    "text": "Abzugsschach: Der Springer gibt die e-Linie frei, die Dame e2 gibt Schach, und der Springer greift die Dame d8 an.",
+    "arrows": [
+     [
+      "e2",
+      "e8"
+     ],
+     [
+      "c6",
+      "d8"
+     ]
+    ]
+   },
+   {
+    "san": "Be7",
+    "text": "Schwarz muss das Schach abwehren."
+   },
+   {
+    "san": "Nxd8",
+    "text": "Weiß gewinnt die Dame."
+   },
+   {
+    "san": "Kxd8",
+    "text": "Schwarz hat für die Dame nur einen Springer bekommen."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "1k1r4/1pp4p/p1n2p2/P7/4P3/2P2RBq/1P2K2P/RN6 w - - 0 25",
+   "pre": {
+    "fen": "1k1r4/1pp4p/p1n2p2/P6q/4P3/2P2RBB/1P2K2P/RN6 b - - 2 24",
+    "from": "h5",
+    "to": "h3"
+   },
+   "line": [
+    "g3c7",
+    "b8c7",
+    "f3h3"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "lsIec",
+    "rating": 935,
+    "themes": [
+     "discoveredAttack"
+    ]
+   },
+   "hints": [
+    "Der Turm f3 und die schwarze Dame h3 stehen auf derselben Reihe – noch steht der Läufer dazwischen."
+   ],
+   "success": "Lxc7+ gibt Schach und räumt die dritte Reihe: Nach Kxc7 schlägt der Turm die Dame."
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/pbp2ppp/1p2p3/3nP3/3q4/P1NB4/1P3PPP/R2Q1RK1 w - - 1 14",
+   "pre": {
+    "fen": "r4rk1/pbp1nppp/1p2p3/4P3/3q4/P1NB4/1P3PPP/R2Q1RK1 b - - 0 13",
+    "from": "e7",
+    "to": "d5"
+   },
+   "line": [
+    "d3h7",
+    "g8h7",
+    "d1d4"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "UbR11",
+    "rating": 1084,
+    "themes": [
+     "discoveredAttack"
+    ]
+   },
+   "hints": [
+    "Die weiße Dame d1 und die schwarze Dame d4 stehen auf derselben Linie. Was steht dazwischen?"
+   ],
+   "success": "Lxh7+ gibt Schach und gibt die d-Linie frei: Nach Kxh7 schlägt die Dame d4."
+  },
+  {
+   "type": "line",
+   "fen": "5R2/pp1k4/2pn4/3p4/3P4/KP3N2/PP3r2/8 w - - 5 40",
+   "pre": {
+    "fen": "5R2/pp1k4/2pn4/3p4/3P4/KP3N2/PP1r4/8 b - - 4 39",
+    "from": "d2",
+    "to": "f2"
+   },
+   "line": [
+    "f3e5",
+    "d7e6",
+    "f8f2"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "668Xn",
+    "rating": 950,
+    "themes": [
+     "discoveredAttack"
+    ]
+   },
+   "hints": [
+    "Der Turm f8 schaut auf den Turm f2 – nur der Springer f3 steht dazwischen."
+   ],
+   "success": "Se5+ gibt Schach und öffnet die f-Linie. Der Turm f2 geht verloren."
+  },
+  {
+   "type": "line",
+   "fen": "6k1/pp6/3Pp3/4b2p/5r2/3N1P2/P3n1PK/1R3R2 b - - 2 29",
+   "pre": {
+    "fen": "6k1/pp6/3Pp3/4b2p/5r2/5P2/P3nNPK/1R3R2 w - - 1 29",
+    "from": "f2",
+    "to": "d3"
+   },
+   "line": [
+    "f4h4"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "Yjzmx",
+    "rating": 839,
+    "themes": [
+     "doubleCheck",
+     "mateIn1"
+    ]
+   },
+   "hints": [
+    "Welcher Zug gibt mit zwei Figuren zugleich Schach?"
+   ],
+   "success": "Th4 gibt Doppelschach mit Turm und Läufer – und der König hat kein Feld mehr."
+  },
+  {
+   "type": "line",
+   "fen": "r5r1/1p3b1k/p2p3p/3n1R2/7q/1P1B4/P5PP/R6K w - - 0 28",
+   "pre": {
+    "fen": "r5r1/1p3b1k/p2p1q1p/3n1R2/7Q/1P1B4/P5PP/R6K b - - 0 27",
+    "from": "f6",
+    "to": "h4"
+   },
+   "line": [
+    "f5f7",
+    "h7h8",
+    "f7h7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "OFiDL",
+    "rating": 894,
+    "themes": [
+     "doubleCheck",
+     "hangingPiece",
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Zieh den Turm so, dass er Schach gibt und zugleich die Diagonale des Läufers d3 öffnet."
+   ],
+   "success": "Txf7+ ist Doppelschach. Nach Kh8 setzt Th7 matt."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Achte darauf, ob eine deiner Figuren eine Linie für Dame, Turm oder Läufer freigeben kann."
+ }
+}

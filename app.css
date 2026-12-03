@@ -586,3 +586,10 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
 .claude-head span { font-weight: 400; color: var(--muted); font-size: 14px; }
 .claude-warn { color: var(--warn-ink); font-size: 14px; }
 .claude-err { color: var(--muted); }
+
+/* Freischaltung der Lektionen */
+.lesson-link.locked { color: var(--muted); background: transparent; border-style: dashed; }
+.lesson-link .lock { font-size: 14px; opacity: .8; }
+.chip.next { background: var(--accent); color: #fff; }
+.lock-note { margin: 6px 2px 4px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

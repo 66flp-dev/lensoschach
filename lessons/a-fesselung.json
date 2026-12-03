@@ -1,0 +1,274 @@
+{
+ "id": "a-fesselung",
+ "block": "A",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Die Fesselung",
+ "goals": [
+  "Gefesselte Figuren erkennen",
+  "Eine Fesselung ausnutzen – und eine scheinbare Fesselung durchschauen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Figur ist gefesselt, wenn sie nicht ziehen kann oder soll, weil hinter ihr eine wertvollere Figur steht.",
+    "Steht dahinter der König, ist die Fesselung absolut: Die Figur darf nach den Regeln gar nicht ziehen. Im Bild ist der Springer c6 an den König e8 gefesselt."
+   ],
+   "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+   "arrows": [
+    [
+     "b5",
+     "e8"
+    ]
+   ],
+   "marks": [
+    "c6"
+   ]
+  },
+  {
+   "text": [
+    "Steht dahinter die Dame oder ein Turm, ist die Fesselung relativ: Die Figur darf ziehen, aber dann geht die Figur dahinter verloren.",
+    "Das kennst du aus dem Damengambit: Nach 4. Lg5 ist der Springer f6 an die Dame d8 gefesselt."
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+   "arrows": [
+    [
+     "g5",
+     "d8"
+    ]
+   ],
+   "marks": [
+    "f6"
+   ]
+  },
+  {
+   "text": [
+    "Eine gefesselte Figur ist ein Angriffsziel: Greif sie ein weiteres Mal an, am besten mit einem Bauern. Sie kann nicht ausweichen.",
+    "Umgekehrt löst du eine Fesselung, indem du eine Figur dazwischenstellst, den König aus der Linie ziehst oder die fesselnde Figur angreifst.",
+    "Im Bild ist der Springer e6 an den König e8 gefesselt. Mit f5 greift Weiß ihn an, und er ist verloren."
+   ],
+   "fen": "4k3/pp3ppp/4n3/8/5P2/8/PP4PP/4R1K1 w - - 0 1",
+   "arrows": [
+    [
+     "e1",
+     "e8"
+    ],
+    [
+     "f4",
+     "f5"
+    ]
+   ],
+   "marks": [
+    "e6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Die „Elefantenfalle“ im Damengambit: Eine relative Fesselung ist nur so stark wie das, was dahinter steht.",
+  "moves": [
+   {
+    "san": "d4",
+    "text": "Damengambit: Weiß besetzt das Zentrum."
+   },
+   {
+    "san": "d5",
+    "text": ""
+   },
+   {
+    "san": "c4",
+    "text": ""
+   },
+   {
+    "san": "e6",
+    "text": "Das abgelehnte Damengambit."
+   },
+   {
+    "san": "Nc3",
+    "text": ""
+   },
+   {
+    "san": "Nf6",
+    "text": ""
+   },
+   {
+    "san": "Bg5",
+    "text": "Der Läufer fesselt den Springer f6 an die Dame d8.",
+    "arrows": [
+     [
+      "g5",
+      "d8"
+     ]
+    ]
+   },
+   {
+    "san": "Nbd7",
+    "text": "Scheinbar ein Fehler: Jetzt hängt d5 doch?"
+   },
+   {
+    "san": "cxd5",
+    "text": ""
+   },
+   {
+    "san": "exd5",
+    "text": ""
+   },
+   {
+    "san": "Nxd5",
+    "text": "Weiß glaubt, der Springer f6 sei gefesselt und könne d5 nicht schlagen. Ein Fehler.",
+    "arrows": [
+     [
+      "g5",
+      "d8"
+     ]
+    ]
+   },
+   {
+    "san": "Nxd5",
+    "text": "Doch! Der Springer schlägt trotz der Fesselung, denn Schwarz hat eine Antwort parat."
+   },
+   {
+    "san": "Bxd8",
+    "text": "Weiß schlägt die Dame …"
+   },
+   {
+    "san": "Bb4+",
+    "text": "… und Schwarz gibt Schach. Weiß kann nur eine Figur dazwischenstellen.",
+    "arrows": [
+     [
+      "b4",
+      "e1"
+     ]
+    ]
+   },
+   {
+    "san": "Qd2",
+    "text": ""
+   },
+   {
+    "san": "Bxd2+",
+    "text": ""
+   },
+   {
+    "san": "Kxd2",
+    "text": ""
+   },
+   {
+    "san": "Kxd8",
+    "text": "Bilanz: Schwarz hat eine Figur mehr. Prüfe also immer, was eine gefesselte Figur kostet, wenn sie doch zieht."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "r1bqk2r/pppp1ppp/2n2n2/1B2p3/1b2P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 1 5",
+   "targets": [
+    "c3"
+   ],
+   "prompt": "Weiß am Zug. Eine weiße Figur ist absolut gefesselt. Klicke sie an.",
+   "hints": [
+    "Absolut gefesselt heißt: Hinter der Figur steht der eigene König."
+   ],
+   "success": "Der Springer c3 steht zwischen dem Läufer b4 und dem König e1. Er darf nicht ziehen."
+  },
+  {
+   "type": "move",
+   "fen": "4k3/pp3ppp/4n3/8/5P2/8/PP4PP/4R1K1 w - - 0 1",
+   "solutions": [
+    "f4f5"
+   ],
+   "prompt": "Weiß am Zug. Nutze die Fesselung und gewinne eine Figur.",
+   "hints": [
+    "Welche schwarze Figur kann nicht ziehen?",
+    "Greif sie mit einem Bauern an."
+   ],
+   "success": "f5 greift den gefesselten Springer an. Er kann nicht ausweichen und geht verloren."
+  },
+  {
+   "type": "line",
+   "fen": "4q1k1/1Q3pp1/2p4p/3p4/1P6/1r4P1/5P1P/R5K1 w - - 2 31",
+   "pre": {
+    "fen": "4q1k1/1Q3pp1/2p4p/3p4/1P6/2r3P1/5P1P/R5K1 b - - 1 30",
+    "from": "c3",
+    "to": "b3"
+   },
+   "line": [
+    "a1a8",
+    "e8a8",
+    "b7a8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "4msxG",
+    "rating": 950,
+    "themes": [
+     "pin"
+    ]
+   },
+   "hints": [
+    "Die schwarze Dame und der König stehen auf derselben Reihe."
+   ],
+   "success": "Ta8 fesselt die Dame an den König. Nach Dxa8 Dxa8+ hat Weiß die Dame gegen einen Turm gewonnen."
+  },
+  {
+   "type": "line",
+   "fen": "r5k1/pp3ppp/4b3/4P1N1/1r3P2/3B2Pq/nPP1Q2P/1K1R3R b - - 3 21",
+   "pre": {
+    "fen": "r5k1/pp3ppp/4b3/4P3/1r3P2/3B1NPq/nPP1Q2P/1K1R3R w - - 2 21",
+    "from": "f3",
+    "to": "g5"
+   },
+   "line": [
+    "a2c3",
+    "b1c1",
+    "c3e2"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "hUAUF",
+    "rating": 1058,
+    "themes": [
+     "pin"
+    ]
+   },
+   "hints": [
+    "Der Bauer b2 steht zwischen dem Turm b4 und dem König b1.",
+    "Kann b2 überhaupt schlagen?"
+   ],
+   "success": "Der Bauer b2 ist an den König gefesselt und kann den Springer c3 nicht schlagen. Danach fällt die Dame e2."
+  },
+  {
+   "type": "line",
+   "fen": "3r4/p1NnRpkp/6p1/2pP4/p7/8/P2r1PP1/4R1K1 w - - 0 30",
+   "pre": {
+    "fen": "3r2k1/p1NnRpPp/6p1/2pP4/p7/8/P2r1PP1/4R1K1 b - - 5 29",
+    "from": "g8",
+    "to": "g7"
+   },
+   "line": [
+    "c7e6",
+    "g7g8",
+    "e6d8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "gx08N",
+    "rating": 1090,
+    "themes": [
+     "pin"
+    ]
+   },
+   "hints": [
+    "Der Bauer f7 ist an den König g7 gefesselt.",
+    "Welches Feld kann er deshalb nicht mehr decken?"
+   ],
+   "success": "Der Bauer f7 darf e6 nicht schlagen, weil er an den König gefesselt ist. Der Springer gabelt König und Turm."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Achte auf Linien, auf denen eine Figur vor König oder Dame steht – bei dir und beim Gegner."
+ }
+}
