@@ -1,0 +1,171 @@
+{
+ "id": "e-philidor",
+ "block": "E",
+ "stage": "aufbau",
+ "area": "R",
+ "title": "Die Philidor-Stellung: Remis halten",
+ "goals": [
+  "Die Philidor-Verteidigung kennen",
+  "Das Remis gegen Turm und Bauer halten"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Turm und Bauer gegen Turm ist oft remis, wenn der Verteidiger richtig steht. Die Philidor-Stellung zeigt wie: Der schwarze König steht vor dem Bauern, der Turm hält die 6. Reihe – aus Sicht von Schwarz die dritte.",
+    "So kann der weiße König nicht nach vorn: Die Felder d6 und e6 bewacht der Turm."
+   ],
+   "fen": "4k3/R7/1r6/3KP3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "arrows": [
+    [
+     "b6",
+     "h6"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Zieht Weiß den Bauern auf die 6. Reihe, kann sich der weiße König nicht mehr vor ihm verstecken. Jetzt geht der Turm sofort weit nach hinten und gibt von dort Schach.",
+    "In dieser Stellung halten laut Endspieltabelle nur …Tb1, …Tb2, …Tb3 und …Tb4 das Remis."
+   ],
+   "fen": "4k3/R7/1r2P3/4K3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "arrows": [
+    [
+     "b6",
+     "b1"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Der typische Fehler ist der passive Turm auf der eigenen Grundreihe: In derselben Stellung verliert …Tb8? laut Endspieltabelle.",
+    "Merke: Erst hält der Turm die 6. Reihe. Rückt der Bauer dorthin vor, geht der Turm ganz nach hinten und gibt Schach von hinten."
+   ],
+   "fen": "4k3/R7/1r2P3/4K3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "arrows": [
+    [
+     "b6",
+     "b8"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. So hält Schwarz das Remis.",
+  "fen": "4k3/R7/1r6/3KP3/8/8/8/8 w - - 0 1",
+  "orientation": "b",
+  "moves": [
+   {
+    "san": "Rh7",
+    "text": "Weiß sucht einen Weg nach vorn."
+   },
+   {
+    "san": "Ra6",
+    "text": "Schwarz wartet auf der 6. Reihe. Der weiße König kommt nicht nach d6 oder e6."
+   },
+   {
+    "san": "e6",
+    "text": "Weiß rückt mit dem Bauern vor. Jetzt wechselt Schwarz die Methode."
+   },
+   {
+    "san": "Ra1",
+    "text": "Der Turm geht ganz nach hinten.",
+    "arrows": [
+     [
+      "a6",
+      "a1"
+     ]
+    ]
+   },
+   {
+    "san": "Kd6",
+    "text": "Weiß droht Th8 matt."
+   },
+   {
+    "san": "Rd1+",
+    "text": "Schach von hinten!"
+   },
+   {
+    "san": "Ke5",
+    "text": "Vor seinem Bauern kann sich der König nicht verstecken: Auf e6 steht der Bauer selbst."
+   },
+   {
+    "san": "Re1+",
+    "text": ""
+   },
+   {
+    "san": "Kd6",
+    "text": ""
+   },
+   {
+    "san": "Rd1+",
+    "text": "Weiß entkommt den Schachs nicht – remis."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "4k3/R7/1r6/3KP3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "Turm auf die 6. Reihe; rückt der Bauer dorthin vor, Turm ganz nach hinten",
+    "Turm auf die eigene Grundreihe, zu seinem König",
+    "Turm hinter den Bauern auf die e-Linie, solange der Bauer auf e5 steht"
+   ],
+   "prompt": "Schwarz am Zug. Welcher Plan ist die Philidor-Verteidigung?",
+   "success": "Richtig. Der Turm auf der 6. Reihe hält den König fern. Erst wenn der Bauer auf die 6. Reihe zieht, wechselt er nach hinten."
+  },
+  {
+   "type": "move",
+   "fen": "4k3/R7/1r2P3/4K3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "solutions": [
+    "b6b1",
+    "b6b2",
+    "b6b3",
+    "b6b4"
+   ],
+   "prompt": "Schwarz am Zug. Der Bauer ist auf e6 vorgerückt. Halte das Remis.",
+   "hints": [
+    "Von wo kann der Turm Schach geben, ohne dass sich der König verstecken kann?"
+   ],
+   "success": "Richtig: Der Turm geht nach hinten und gibt von dort Schach. Am klarsten ist …Tb1 – möglichst weit weg."
+  },
+  {
+   "type": "choice",
+   "fen": "4k3/R7/1r2P3/4K3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "…Tb1 – ganz nach hinten",
+    "…Tb8 – zurück auf die Grundreihe",
+    "…Tb5+ – sofort Schach von der Seite"
+   ],
+   "prompt": "Schwarz am Zug. Nur einer dieser Züge hält das Remis. Welcher?",
+   "success": "Laut Endspieltabelle hält nur …Tb1. Nach …Tb8? oder …Tb5+? gewinnt Weiß."
+  },
+  {
+   "type": "play",
+   "fen": "4k3/R7/1r6/3KP3/8/8/8/8 b - - 0 1",
+   "orientation": "b",
+   "goal": "hold",
+   "limit": 15,
+   "prompt": "Schwarz am Zug. Halte mit der Philidor-Methode 15 Züge lang das Remis.",
+   "hints": [
+    "Turm auf der 6. Reihe lassen. Zieht der Bauer nach e6, Turm nach hinten."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "1r2k3/R7/8/3KP3/8/8/8/8 b - - 0 1",
+  "orientation": "b",
+  "goal": "hold",
+  "limit": 20,
+  "text": "Schwarz am Zug. Dein Turm steht noch passiv. Bring ihn auf die 6. Reihe und halte 20 Züge lang das Remis."
+ }
+}

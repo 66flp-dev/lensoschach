@@ -15,7 +15,7 @@ const BLOCKS = [
   ['B', 'Taktik', 'Ablenkung, Hinlenkung, Überlastung, Grundreihenmatt, Zwischenzug, Matt in zwei und drei Zügen', 'Räumung, Verstellung, Röntgenangriff, Desperado, typische Opfer, Visualisierung', 15],
   ['C', 'Strategie', 'Figurenaktivität, Läufer, offene Linien, Vorposten, Bauernschwächen, Königssicherheit', 'Ungleichgewichte, Bauernstrukturen wie Karlsbad und Igel, Prophylaxe, Blockade', 17],
   ['D', 'Eröffnungen', 'Startrepertoire: Damengambit, 1. … e5, abgelehntes Damengambit', 'Kompendium mit rund 30 Eröffnungen', 0],
-  ['E', 'Endspiel', 'Lucena, Philidor, aktiver Turm, entfernter Freibauer', 'Dreiecksmanöver, Vančura-Stellung, Festungen', 11],
+  ['E', 'Endspiel', 'Lucena, Philidor, aktiver Turm, Turm hinter dem Freibauern, Bauernmehrheit', 'Dreiecksmanöver, Vančura-Stellung, Festungen', 11],
   ['F', 'Anwendung', 'Themenpartien, Analyse eigener Partien', 'Kommentierte Meisterpartien', 8],
 ];
 const PASS = 0.8;

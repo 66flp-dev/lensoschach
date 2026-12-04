@@ -284,5 +284,60 @@
    "Aus einem Stellungsmerkmal einen Plan ableiten",
    "Die schlechteste Figur verbessern"
   ]
+ },
+ {
+  "id": "e-lucena",
+  "block": "E",
+  "stage": "aufbau",
+  "area": "R",
+  "title": "Die Lucena-Stellung: Brückenbau",
+  "goals": [
+   "Die Lucena-Stellung erkennen",
+   "Turm und Bauer gegen Turm mit dem Brückenbau gewinnen"
+  ]
+ },
+ {
+  "id": "e-philidor",
+  "block": "E",
+  "stage": "aufbau",
+  "area": "R",
+  "title": "Die Philidor-Stellung: Remis halten",
+  "goals": [
+   "Die Philidor-Verteidigung kennen",
+   "Das Remis gegen Turm und Bauer halten"
+  ]
+ },
+ {
+  "id": "e-aktiver-turm",
+  "block": "E",
+  "stage": "aufbau",
+  "area": "R",
+  "title": "Der aktive Turm: König abschneiden",
+  "goals": [
+   "Aktive und passive Türme unterscheiden",
+   "Den gegnerischen König mit dem Turm abschneiden"
+  ]
+ },
+ {
+  "id": "e-turm-hinter-freibauer",
+  "block": "E",
+  "stage": "aufbau",
+  "area": "R",
+  "title": "Der Turm gehört hinter den Freibauern",
+  "goals": [
+   "Die Regel von Tarrasch anwenden",
+   "Gegnerische Freibauern von hinten aufhalten"
+  ]
+ },
+ {
+  "id": "e-bauernmehrheit",
+  "block": "E",
+  "stage": "aufbau",
+  "area": "B",
+  "title": "Die Bauernmehrheit",
+  "goals": [
+   "Aus einer Bauernmehrheit einen Freibauern bilden",
+   "Den Kandidaten und den Durchbruch kennen"
+  ]
  }
 ]

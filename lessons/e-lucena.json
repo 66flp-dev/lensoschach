@@ -1,0 +1,177 @@
+{
+ "id": "e-lucena",
+ "block": "E",
+ "stage": "aufbau",
+ "area": "R",
+ "title": "Die Lucena-Stellung: Brückenbau",
+ "goals": [
+  "Die Lucena-Stellung erkennen",
+  "Turm und Bauer gegen Turm mit dem Brückenbau gewinnen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Turm und Bauer gegen Turm: Steht der Bauer auf der 7. Reihe, der eigene König davor auf dem Umwandlungsfeld und ist der gegnerische König mindestens eine Linie abgeschnitten, heißt das Lucena-Stellung. Sie ist gewonnen.",
+    "Das Problem: Verlässt der weiße König das Feld b8, gibt der schwarze Turm Schach."
+   ],
+   "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+   "marks": [
+    "b8",
+    "b7"
+   ]
+  },
+  {
+   "text": [
+    "Die Lösung heißt Brückenbau:",
+    "1. Der Turm geht auf die 4. Reihe.",
+    "2. Der König kommt heraus und geht den Schachs entgegen.",
+    "3. Steht der König auf b5, stellt sich der Turm auf b4 dazwischen – die Brücke. Danach gibt es kein Schach mehr, und der Bauer wird zur Dame."
+   ],
+   "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+   "arrows": [
+    [
+     "d1",
+     "d4"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Steht der schwarze König noch zu nah – hier auf d7 –, kann der weiße König nicht über c7 heraus. Dann vertreibt ihn zuerst ein Turmschach um eine weitere Linie.",
+    "Merke: Schach geben, Turm auf die 4. Reihe, König heraus, Brücke bauen."
+   ],
+   "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+   "marks": [
+    "d7",
+    "c7"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Brückenbau Schritt für Schritt.",
+  "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+  "moves": [
+   {
+    "san": "Rd1+",
+    "text": "Zuerst vertreibt ein Schach den König von d7."
+   },
+   {
+    "san": "Ke7",
+    "text": ""
+   },
+   {
+    "san": "Rd4",
+    "text": "Der Turm geht auf die 4. Reihe. Hier entsteht später die Brücke.",
+    "arrows": [
+     [
+      "d4",
+      "b4"
+     ]
+    ]
+   },
+   {
+    "san": "Ra1",
+    "text": "Den Plan kann Schwarz nicht mehr verhindern."
+   },
+   {
+    "san": "Kc7",
+    "text": "Jetzt kommt der König heraus."
+   },
+   {
+    "san": "Rc1+",
+    "text": ""
+   },
+   {
+    "san": "Kb6",
+    "text": ""
+   },
+   {
+    "san": "Rb1+",
+    "text": ""
+   },
+   {
+    "san": "Kc6",
+    "text": "Der König geht weiter den Schachs entgegen."
+   },
+   {
+    "san": "Rc1+",
+    "text": ""
+   },
+   {
+    "san": "Kb5",
+    "text": ""
+   },
+   {
+    "san": "Rb1+",
+    "text": ""
+   },
+   {
+    "san": "Rb4",
+    "text": "Die Brücke: Der Turm fängt das Schach ab. Schwarz hat kein Schach mehr, der Bauer wird zur Dame.",
+    "arrows": [
+     [
+      "b7",
+      "b8"
+     ]
+    ]
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Turm auf die 4. Reihe, König heraus, dann mit dem Turm die Schachs abfangen",
+    "Nur mit dem König laufen – irgendwann gehen dem Turm die Schachs aus",
+    "Mit Ta1 den Turmtausch anbieten"
+   ],
+   "prompt": "Weiß am Zug. Mit welchem Plan gewinnt Weiß?",
+   "success": "Das ist der Brückenbau. Ohne Brücke findet der König keinen Schutz vor den Schachs, und nach Ta1? schlägt Schwarz einfach den Turm."
+  },
+  {
+   "type": "move",
+   "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+   "solutions": [
+    "d1d4"
+   ],
+   "prompt": "Weiß am Zug. Beginne den Brückenbau – finde den schnellsten Gewinnweg.",
+   "hints": [
+    "Auf welche Reihe gehört der Turm beim Brückenbau?"
+   ],
+   "success": "Td4! Der Turm kann später auf b4 die Brücke bauen. Laut Endspieltabelle ist das der schnellste Gewinnweg."
+  },
+  {
+   "type": "move",
+   "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1",
+   "solutions": [
+    "d4b4"
+   ],
+   "prompt": "Weiß am Zug. Schwarz hat Schach gegeben. Beende die Schachserie mit der Brücke.",
+   "hints": [
+    "Der Turm auf der 4. Reihe kann sich dazwischenstellen."
+   ],
+   "success": "Tb4 – die Brücke steht. Kc6 oder Ka6 würden laut Endspieltabelle zwar auch noch gewinnen, aber nur auf Umwegen."
+  },
+  {
+   "type": "play",
+   "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+   "goal": "gain",
+   "target": 4,
+   "limit": 16,
+   "prompt": "Weiß am Zug. Gewinne mit dem Brückenbau: Mach den Bauern zur Dame oder gewinne den Turm.",
+   "hints": [
+    "Td4, dann Kc7 und den Schachs entgegen – bis die Brücke auf b4 steht."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+  "goal": "gain",
+  "target": 4,
+  "limit": 18,
+  "text": "Weiß am Zug. Dieselbe Idee auf der anderen Seite: Gewinne mit dem Brückenbau. Erst Schach geben, dann die Brücke auf der 4. Reihe."
+ }
+}

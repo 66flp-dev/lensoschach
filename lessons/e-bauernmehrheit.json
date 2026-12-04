@@ -1,0 +1,146 @@
+{
+ "id": "e-bauernmehrheit",
+ "block": "E",
+ "stage": "aufbau",
+ "area": "B",
+ "title": "Die Bauernmehrheit",
+ "goals": [
+  "Aus einer Bauernmehrheit einen Freibauern bilden",
+  "Den Kandidaten und den Durchbruch kennen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Bauernmehrheit hat, wer auf einem Flügel mehr Bauern hat als der Gegner. Hier hat Weiß am Damenflügel zwei Bauern gegen einen.",
+    "Aus einer Mehrheit lässt sich ein Freibauer bilden. Liegt er weit weg, lockt er den gegnerischen König fort – das kennst du aus der Lektion zum Freibauern."
+   ],
+   "fen": "8/p7/4k1p1/8/8/4K1P1/PP6/8 w - - 0 1",
+   "marks": [
+    "a2",
+    "b2",
+    "a7"
+   ]
+  },
+  {
+   "text": [
+    "Der Kandidat ist der Bauer der Mehrheit, vor dem auf seiner Linie kein gegnerischer Bauer steht. Hier ist es c2.",
+    "Faustregel: Der Kandidat geht zuerst. Die anderen Bauern folgen und unterstützen ihn."
+   ],
+   "fen": "8/pp4p1/6k1/8/8/6K1/PPP3P1/8 w - - 0 1",
+   "marks": [
+    "c2"
+   ]
+  },
+  {
+   "text": [
+    "Auch gleich viele Bauern können durchbrechen: Stehen drei Bauern auf der 5. Reihe drei Bauern auf der 7. Reihe gegenüber und ist der gegnerische König weit weg, gewinnt der Durchbruch b6!"
+   ],
+   "fen": "6k1/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+   "arrows": [
+    [
+     "b5",
+     "b6"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Durchbruch mit zwei Opfern.",
+  "fen": "6k1/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+  "moves": [
+   {
+    "san": "b6",
+    "text": "Das erste Opfer. Nach 1… axb6 gewinnt 2. c6! bxc6 3. a6."
+   },
+   {
+    "san": "cxb6",
+    "text": ""
+   },
+   {
+    "san": "a6",
+    "text": "Das zweite Opfer."
+   },
+   {
+    "san": "bxa6",
+    "text": ""
+   },
+   {
+    "san": "c6",
+    "text": "Diesen Bauern hält niemand mehr auf."
+   },
+   {
+    "san": "Kf7",
+    "text": ""
+   },
+   {
+    "san": "c7",
+    "text": ""
+   },
+   {
+    "san": "Ke7",
+    "text": ""
+   },
+   {
+    "san": "c8=Q",
+    "text": "Der Durchbruch ist geglückt."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "8/pp4p1/6k1/8/8/6K1/PPP3P1/8 w - - 0 1",
+   "targets": [
+    "c2"
+   ],
+   "prompt": "Weiß am Zug. Welcher weiße Bauer ist der Kandidat? Klicke ihn an.",
+   "hints": [
+    "Suche den Bauern der Mehrheit, vor dem kein schwarzer Bauer steht."
+   ],
+   "success": "c2 hat kein Gegenüber – aus ihm wird der Freibauer."
+  },
+  {
+   "type": "move",
+   "fen": "1k6/5ppp/8/5PPP/8/8/8/K7 w - - 0 1",
+   "solutions": [
+    "g5g6"
+   ],
+   "prompt": "Weiß am Zug. Nur ein Zug gewinnt. Finde den Durchbruch.",
+   "hints": [
+    "Ein Bauernopfer in der Mitte der drei Bauern."
+   ],
+   "success": "g6! Nach … hxg6 folgt f6!, nach … fxg6 h6! – ein Bauer läuft durch."
+  },
+  {
+   "type": "choice",
+   "fen": "8/p7/4k1p1/8/8/4K1P1/PP6/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Aus ihr entsteht ein Freibauer, der den gegnerischen König bindet",
+    "Mehr Bauern schützen den eigenen König besser",
+    "Im Endspiel sind Bauern mehr wert als Türme"
+   ],
+   "prompt": "Warum ist eine Bauernmehrheit im Endspiel oft ein Vorteil?",
+   "success": "Genau. Während der König den Freibauern aufhält, schlägt der eigene König auf der anderen Seite zu."
+  },
+  {
+   "type": "play",
+   "fen": "8/p7/4k1p1/8/8/4K1P1/PP6/8 w - - 0 1",
+   "goal": "promote",
+   "limit": 28,
+   "prompt": "Weiß am Zug. Bilde mit der Mehrheit einen Freibauern und gewinne: Mach einen Bauern zur Dame.",
+   "hints": [
+    "Der Kandidat b2 geht zuerst. Lockt der Freibauer den König weg, holt dein König den Bauern g6."
+   ],
+   "tbWin": true
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/p5k1/6p1/8/8/6P1/PP4K1/8 w - - 0 1",
+  "goal": "promote",
+  "limit": 28,
+  "text": "Weiß am Zug. Nutze die Mehrheit am Damenflügel: Bilde einen Freibauern und mach einen Bauern zur Dame.",
+  "tbWin": true
+ }
+}

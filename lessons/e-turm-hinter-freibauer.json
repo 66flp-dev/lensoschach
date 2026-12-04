@@ -1,0 +1,179 @@
+{
+ "id": "e-turm-hinter-freibauer",
+ "block": "E",
+ "stage": "aufbau",
+ "area": "R",
+ "title": "Der Turm gehört hinter den Freibauern",
+ "goals": [
+  "Die Regel von Tarrasch anwenden",
+  "Gegnerische Freibauern von hinten aufhalten"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Regel von Tarrasch: Türme gehören hinter die Freibauern – hinter die eigenen wie hinter die gegnerischen.",
+    "Hinter dem eigenen Freibauern wird der Turm mit jedem Schritt des Bauern aktiver: Er schiebt ihn und deckt ihn zugleich."
+   ],
+   "fen": "1r4k1/5p2/8/8/8/8/P4P2/3R2K1 w - - 0 1",
+   "arrows": [
+    [
+     "d1",
+     "a1"
+    ]
+   ],
+   "marks": [
+    "a2"
+   ]
+  },
+  {
+   "text": [
+    "Vor dem Freibauern wird ein Turm dagegen immer passiver: Je weiter der Bauer läuft, desto weniger Platz bleibt ihm.",
+    "Hier gewinnt Weiß laut Endspieltabelle nur mit Ta1 oder a4. Der scheinbar aktive Td7 auf der 7. Reihe reicht nur zum Remis."
+   ],
+   "fen": "1r4k1/5p2/8/8/8/8/P4P2/3R2K1 w - - 0 1",
+   "arrows": [
+    [
+     "d1",
+     "a1"
+    ],
+    [
+     "d1",
+     "d7"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Die Regel gilt auch für den Verteidiger: Gegen einen gegnerischen Freibauern steht der Turm am besten dahinter. Von dort hält er den Bauern auf, ohne passiv zu werden."
+   ],
+   "fen": "8/6k1/P7/8/8/2R5/5K2/3r4 b - - 0 1",
+   "orientation": "b",
+   "arrows": [
+    [
+     "d1",
+     "a1"
+    ]
+   ],
+   "marks": [
+    "a6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der Turm geht hinter den Freibauern, dann kommt der König.",
+  "fen": "1r4k1/5p2/8/8/8/8/P4P2/3R2K1 w - - 0 1",
+  "moves": [
+   {
+    "san": "Ra1",
+    "text": "Der Turm geht hinter den Freibauern."
+   },
+   {
+    "san": "Ra8",
+    "text": "Schwarz blockiert von vorn."
+   },
+   {
+    "san": "a4",
+    "text": "Der Bauer rückt vor, gedeckt vom Turm."
+   },
+   {
+    "san": "Ra5",
+    "text": "Der schwarze Turm hält den Bauern auf – aber nur noch passiv."
+   },
+   {
+    "san": "Kf1",
+    "text": "Jetzt kommt der weiße König."
+   },
+   {
+    "san": "Kf8",
+    "text": ""
+   },
+   {
+    "san": "Ke2",
+    "text": ""
+   },
+   {
+    "san": "Ke7",
+    "text": ""
+   },
+   {
+    "san": "Kd3",
+    "text": ""
+   },
+   {
+    "san": "Kd6",
+    "text": ""
+   },
+   {
+    "san": "Kc4",
+    "text": ""
+   },
+   {
+    "san": "Kc6",
+    "text": ""
+   },
+   {
+    "san": "Kb4",
+    "text": "Der König greift den Turm an und drängt Schwarz immer weiter zurück. Laut Endspieltabelle gewinnt Weiß."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "1r4k1/5p2/8/8/8/8/P4P2/3R2K1 w - - 0 1",
+   "solutions": [
+    "d1a1",
+    "a2a4"
+   ],
+   "prompt": "Weiß am Zug. Nur zwei Züge gewinnen. Finde einen davon.",
+   "hints": [
+    "Denk an die Regel von Tarrasch."
+   ],
+   "success": "Ta1 stellt den Turm hinter den Freibauern, auch a4 gewinnt. Td7? auf die 7. Reihe reicht laut Endspieltabelle nur zum Remis."
+  },
+  {
+   "type": "choice",
+   "fen": "8/6k1/P7/8/8/2R5/5K2/3r4 b - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "…Ta1 – hinter den Freibauern",
+    "…Td6 – vor den Bauern",
+    "…Th1 – auf die h-Linie"
+   ],
+   "prompt": "Schwarz am Zug. Nur einer dieser Züge hält das Remis. Welcher?",
+   "success": "…Ta1! Der Turm steht hinter dem Bauern. …Td6? und …Th1? verlieren laut Endspieltabelle."
+  },
+  {
+   "type": "play",
+   "fen": "8/6k1/P7/8/8/2R5/5K2/3r4 b - - 0 1",
+   "orientation": "b",
+   "goal": "hold",
+   "limit": 20,
+   "prompt": "Schwarz am Zug. Halte 20 Züge lang das Remis – mit dem Turm hinter dem Freibauern.",
+   "hints": [
+    "…Ta1 und dann den Bauern von hinten im Blick behalten."
+   ]
+  },
+  {
+   "type": "choice",
+   "fen": "1r4k1/5p2/8/8/8/8/P4P2/3R2K1 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Hinter dem Freibauern – dort wird er mit jedem Bauernschritt aktiver",
+    "Vor dem Freibauern – dort blockiert er ihn",
+    "Neben dem Freibauern auf derselben Reihe"
+   ],
+   "prompt": "Wo steht ein Turm am besten, wenn er einen eigenen Freibauern unterstützt?",
+   "success": "Richtig – die Regel von Tarrasch. Vor dem Bauern würde der Turm ihm nur den Weg versperren."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/1k6/7P/8/8/5R2/2K5/4r3 b - - 0 1",
+  "orientation": "b",
+  "goal": "hold",
+  "limit": 20,
+  "text": "Schwarz am Zug. Dieselbe Verteidigung auf der anderen Seite: Stell den Turm hinter den Freibauern und halte 20 Züge lang das Remis."
+ }
+}

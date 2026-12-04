@@ -1,0 +1,182 @@
+{
+ "id": "e-aktiver-turm",
+ "block": "E",
+ "stage": "aufbau",
+ "area": "R",
+ "title": "Der aktive Turm: König abschneiden",
+ "goals": [
+  "Aktive und passive Türme unterscheiden",
+  "Den gegnerischen König mit dem Turm abschneiden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Im Turmendspiel entscheidet oft die Aktivität. Ein aktiver Turm greift Bauern an, gibt Schach oder schneidet den gegnerischen König ab. Ein Turm, der nur einen Bauern deckt, ist passiv.",
+    "Faustregel: Ein aktiver Turm ist oft mehr wert als ein Bauer."
+   ],
+   "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1"
+  },
+  {
+   "text": [
+    "König abschneiden: Der Turm stellt sich auf eine Linie zwischen den gegnerischen König und den Bauern. Der König kommt nicht mehr heran, und der eigene König führt den Bauern nach vorn.",
+    "Hier gewinnt laut Endspieltabelle nur Tg1: Der schwarze König bleibt auf der h-Linie gefangen."
+   ],
+   "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1",
+   "arrows": [
+    [
+     "a1",
+     "g1"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Wie weit? Je weiter der König vom Bauern abgeschnitten ist, desto besser. Nach Tf1? könnte der König hier bis zur g-Linie heran – das reicht laut Endspieltabelle schon zum Remis."
+   ],
+   "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1",
+   "arrows": [
+    [
+     "a1",
+     "f1"
+    ]
+   ],
+   "marks": [
+    "g6",
+    "g5"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Abschneiden, dann mit König und Bauer vorrücken.",
+  "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1",
+  "moves": [
+   {
+    "san": "Rg1",
+    "text": "Der Turm hält den König auf der h-Linie fest.",
+    "arrows": [
+     [
+      "g1",
+      "g8"
+     ]
+    ]
+   },
+   {
+    "san": "Kh7",
+    "text": ""
+   },
+   {
+    "san": "Kf4",
+    "text": "Der König führt den Bauern."
+   },
+   {
+    "san": "Rf8+",
+    "text": "Schwarz gibt Schach, wo er kann."
+   },
+   {
+    "san": "Ke5",
+    "text": ""
+   },
+   {
+    "san": "Re8+",
+    "text": ""
+   },
+   {
+    "san": "Kd5",
+    "text": "Der König weicht nach vorn aus."
+   },
+   {
+    "san": "Kh6",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Rd8+",
+    "text": ""
+   },
+   {
+    "san": "Ke6",
+    "text": ""
+   },
+   {
+    "san": "Rd2",
+    "text": ""
+   },
+   {
+    "san": "Ke7",
+    "text": "Der König stellt sich vor den Bauern."
+   },
+   {
+    "san": "Rd4",
+    "text": ""
+   },
+   {
+    "san": "e6",
+    "text": ""
+   },
+   {
+    "san": "Kh5",
+    "text": "Der schwarze König ist weiter abgeschnitten. Laut Endspieltabelle gewinnt Weiß."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1",
+   "solutions": [
+    "a1g1"
+   ],
+   "prompt": "Weiß am Zug. Nur ein Zug gewinnt: Schneide den schwarzen König ab.",
+   "hints": [
+    "Der König soll so weit wie möglich vom Bauern entfernt bleiben."
+   ],
+   "success": "Tg1! Der König bleibt auf der h-Linie. Tf1? reicht laut Endspieltabelle nur zum Remis."
+  },
+  {
+   "type": "move",
+   "fen": "1r6/8/6k1/8/3P4/3K4/8/R7 w - - 0 1",
+   "solutions": [
+    "a1f1"
+   ],
+   "prompt": "Weiß am Zug. Nur ein Zug gewinnt. Finde ihn.",
+   "hints": [
+    "Welche Linie trennt den schwarzen König vom Bauern d4?"
+   ],
+   "success": "Tf1! Der König bleibt auf der g- und h-Linie. Alle anderen Züge geben den Gewinn laut Endspieltabelle aus der Hand."
+  },
+  {
+   "type": "choice",
+   "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Er greift an, gibt Schach oder schneidet den König ab",
+    "Er deckt einen eigenen Bauern von der Seite",
+    "Er bleibt auf der Grundreihe und schützt den König"
+   ],
+   "prompt": "Was macht einen Turm im Endspiel aktiv?",
+   "success": "Genau. Ein Turm, der nur deckt, ist passiv und an seinen Posten gebunden."
+  },
+  {
+   "type": "play",
+   "fen": "8/4K3/4P3/7k/3r4/8/8/6R1 w - - 0 1",
+   "goal": "gain",
+   "target": 4,
+   "limit": 20,
+   "prompt": "Weiß am Zug. Das ist die Endstellung der Vorführung. Spiel sie zu Ende: Mach den Bauern zur Dame oder gewinne den Turm.",
+   "hints": [
+    "Halte den König abgeschnitten, bring den Bauern nach e7 und denk an den Brückenbau."
+   ]
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "1r6/8/7k/8/4P3/4K3/8/R7 w - - 0 1",
+  "goal": "gain",
+  "target": 4,
+  "limit": 36,
+  "text": "Weiß am Zug. Schneide den König ab und gewinne: Mach den Bauern zur Dame oder gewinne den Turm."
+ }
+}
