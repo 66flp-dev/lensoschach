@@ -1,0 +1,155 @@
+{
+ "id": "f-themen-linie",
+ "block": "F",
+ "stage": "aufbau",
+ "area": "S",
+ "title": "Themenpartie: Die offene Linie",
+ "goals": [
+  "Die offene Linie in einer Partie besetzen",
+  "Mit dem Turm auf die 7. Reihe eindringen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine offene Linie hat keine Bauern. Für Türme ist sie die Straße ins gegnerische Lager. Hier ist die c-Linie offen."
+   ],
+   "fen": "r4rk1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/R4RK1 w - - 0 1",
+   "marks": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8"
+   ]
+  },
+  {
+   "text": [
+    "Der Plan: Erst den Turm auf die offene Linie stellen, oft beide Türme hintereinander. Dann auf der 7. Reihe eindringen, wo die gegnerischen Bauern und der König stehen.",
+    "Wer die Linie zuerst besetzt, zwingt den Gegner, sie zu bestreiten oder die Türme zu tauschen."
+   ],
+   "fen": "r4rk1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/R4RK1 w - - 0 1",
+   "arrows": [
+    [
+     "f1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c7"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Die Themenpartie prüft zwei Ziele: ein Turm auf der c-Linie und ein Turm auf der 7. Reihe. Wiederholung dazu: die Lektion „Die offene Linie“ in Block C."
+   ],
+   "fen": "r4rk1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/R4RK1 w - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Die weißen Türme beherrschen schon die c-Linie – jetzt geht es auf die 7. Reihe.",
+  "fen": "r3r1k1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/2R2RK1 w - - 0 1",
+  "moves": [
+   {
+    "san": "Rc7",
+    "text": "Der Turm dringt auf der offenen Linie bis zur 7. Reihe vor und greift b7 und e7 an.",
+    "arrows": [
+     [
+      "c7",
+      "b7"
+     ],
+     [
+      "c7",
+      "e7"
+     ]
+    ]
+   },
+   {
+    "san": "Rab8",
+    "text": "Schwarz muss passiv decken."
+   },
+   {
+    "san": "Rfc1",
+    "text": "Der zweite Turm folgt: Weiß beherrscht die c-Linie."
+   },
+   {
+    "san": "Bd6",
+    "text": "Schwarz vertreibt den Eindringling."
+   },
+   {
+    "san": "R7c2",
+    "text": "Der Turm weicht aus, die c-Linie bleibt in weißer Hand. Laut Engine ist die Stellung ausgeglichen, aber Schwarz hat zu tun."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "r4rk1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/R4RK1 w - - 0 1",
+   "any": true,
+   "targets": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8"
+   ],
+   "prompt": "Weiß am Zug. Welche Linie ist offen? Klicke ein Feld dieser Linie an.",
+   "hints": [
+    "Auf welcher Linie steht kein einziger Bauer?"
+   ],
+   "success": "Die c-Linie: Auf ihr steht kein Bauer."
+  },
+  {
+   "type": "choice",
+   "fen": "r4rk1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/R4RK1 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Auf die offene c-Linie",
+    "Auf die f-Linie für einen Königsangriff",
+    "Auf der Grundreihe lassen, bis sich die Stellung klärt"
+   ],
+   "prompt": "Weiß am Zug. Wohin gehören die weißen Türme?",
+   "success": "Richtig. Auf der offenen Linie wirkt der Turm bis ins gegnerische Lager."
+  },
+  {
+   "type": "choice",
+   "fen": "r3r1k1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/2R2RK1 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Dort stehen Bauern und König des Gegners – der Turm greift an und schränkt ein",
+    "Von dort deckt der Turm die eigenen Bauern",
+    "Dort ist der Turm vor Angriffen sicher"
+   ],
+   "prompt": "Warum ist die 7. Reihe für einen Turm so wertvoll?",
+   "success": "Genau. Ein Turm auf der 7. Reihe greift Bauern an und hält oft den König auf der Grundreihe fest."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r4rk1/pp2bppp/4pn2/3p4/3P4/3BPN2/PP3PPP/R4RK1 w - - 0 1",
+  "level": "auto",
+  "text": "Spiele diese Stellung gegen den Computer. Besetze die offene c-Linie und dringe mit einem Turm auf der 7. Reihe ein.",
+  "task": "Besetze die c-Linie und dringe auf der 7. Reihe ein.",
+  "goals": [
+   {
+    "kind": "file",
+    "file": "c",
+    "piece": "r",
+    "text": "Ein Turm steht auf der c-Linie"
+   },
+   {
+    "kind": "rank",
+    "rank": 7,
+    "piece": "r",
+    "text": "Ein Turm dringt auf der 7. Reihe ein"
+   }
+  ]
+ }
+}

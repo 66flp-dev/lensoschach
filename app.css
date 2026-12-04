@@ -628,3 +628,11 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
 #opening .lesson-panel .actions .btn { flex: 1 1 auto; }
 .lesson-list .lesson-link > span:first-child { min-width: 0; }
 .lesson-list .lesson-link > .chip { flex: none; }
+
+/* ---------- Themenpartien (F440) ---------- */
+.goal-list { list-style: none; margin: 6px 0 0; padding: 0; font-size: 15px; }
+.goal-list li { display: flex; gap: 8px; align-items: baseline; margin: 2px 0; }
+.goal-list li > span[aria-hidden] { width: 1.1em; flex: none; font-weight: 700; }
+.goal-list li.ok > span[aria-hidden] { color: var(--good); }
+.goal-list li.no > span[aria-hidden] { color: var(--bad); }
+.goal-list li.open > span[aria-hidden] { color: var(--muted); }

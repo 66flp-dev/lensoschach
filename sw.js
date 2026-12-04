@@ -1,6 +1,6 @@
 // LensoSchach – Service Worker: hält alle Dateien für den Offline-Betrieb vor.
-// Version 4d0b6d8cf971 (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
-const CACHE = 'lensoschach-4d0b6d8cf971';
+// Version 5084b6851c7b (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
+const CACHE = 'lensoschach-5084b6851c7b';
 const FILES = [
  "./",
  "analysis.js",
@@ -13,6 +13,7 @@ const FILES = [
  "evalbar.js",
  "explain.js",
  "features.js",
+ "goals.js",
  "index.html",
  "learn.js",
  "levels.js",
@@ -80,6 +81,10 @@ const FILES = [
  "lessons/e-lucena.json",
  "lessons/e-philidor.json",
  "lessons/e-turm-hinter-freibauer.json",
+ "lessons/f-analyse.json",
+ "lessons/f-themen-endspiel.json",
+ "lessons/f-themen-linie.json",
+ "lessons/f-themen-taktik.json",
  "lessons/index.json",
  "lib/LICENSE-chess.js.txt",
  "lib/chess.js",

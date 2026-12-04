@@ -1,0 +1,135 @@
+{
+ "id": "f-themen-endspiel",
+ "block": "F",
+ "stage": "aufbau",
+ "area": "R",
+ "title": "Themenpartie: Turmendspiel mit Freibauer",
+ "goals": [
+  "Ein gewonnenes Turmendspiel bis zum Ende spielen",
+  "Die Regeln aus Block E in der Partie anwenden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Weiß hat einen Freibauern am Damenflügel. Jetzt gilt alles aus Block E: Turm hinter den Freibauern, König aktivieren, den gegnerischen König vom Bauern fernhalten."
+   ],
+   "fen": "1r4k1/5pp1/7p/P7/8/6P1/5P1P/3R2K1 w - - 0 1",
+   "marks": [
+    "a5"
+   ]
+  },
+  {
+   "text": [
+    "Ein typischer Weg: Ta1 und a6. Der schwarze Turm muss den Bauern von vorn bewachen und wird passiv. Dann kommt der weiße König ins Spiel.",
+    "Laut Engine steht Weiß klar auf Gewinn – aber gewinnen musst du die Partie selbst."
+   ],
+   "fen": "1r4k1/5pp1/7p/P7/8/6P1/5P1P/3R2K1 w - - 0 1",
+   "arrows": [
+    [
+     "d1",
+     "a1"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Die Themenpartie prüft drei Ziele: Turm hinter dem Freibauern, Bauer umgewandelt, Partie gewonnen."
+   ],
+   "fen": "1r4k1/5pp1/7p/P7/8/6P1/5P1P/3R2K1 w - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. So beginnt der Gewinnplan.",
+  "fen": "1r4k1/5pp1/7p/P7/8/6P1/5P1P/3R2K1 w - - 0 1",
+  "moves": [
+   {
+    "san": "a6",
+    "text": "Der Freibauer rückt sofort vor."
+   },
+   {
+    "san": "Ra8",
+    "text": "Schwarz stellt den Turm vor den Bauern."
+   },
+   {
+    "san": "Ra1",
+    "text": "Der weiße Turm geht hinter den Freibauern."
+   },
+   {
+    "san": "Ra7",
+    "text": "Der schwarze Turm ist jetzt an den Bauern gebunden."
+   },
+   {
+    "san": "Kg2",
+    "text": "Der König kommt ins Spiel."
+   },
+   {
+    "san": "f5",
+    "text": ""
+   },
+   {
+    "san": "Kf3",
+    "text": ""
+   },
+   {
+    "san": "Kf7",
+    "text": ""
+   },
+   {
+    "san": "Ke3",
+    "text": ""
+   },
+   {
+    "san": "Ke6",
+    "text": "Beide Könige sind unterwegs. Weiß hat den aktiveren Turm und den Freibauern; laut Engine steht Weiß klar auf Gewinn."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "1k4r1/2p5/8/8/8/8/2P4P/1K2R3 w - - 0 1",
+   "solutions": [
+    "e1h1",
+    "h2h4"
+   ],
+   "prompt": "Weiß am Zug. Nur zwei Züge gewinnen. Finde einen davon.",
+   "hints": [
+    "Denk an die Regel von Tarrasch."
+   ],
+   "success": "Th1 stellt den Turm hinter den Freibauern, auch h4 gewinnt – das zeigt die Endspieltabelle. Diese Stellung kennst du gespiegelt aus Block E."
+  },
+  {
+   "type": "choice",
+   "fen": "1r4k1/5pp1/7p/P7/8/6P1/5P1P/3R2K1 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Der König – im Endspiel ist er eine starke Figur",
+    "Der Turm allein reicht, der König bleibt in Deckung",
+    "Die Bauern am Königsflügel sollten zuerst vorrücken"
+   ],
+   "prompt": "Welche Figur muss im Turmendspiel unbedingt mitspielen?",
+   "success": "Richtig. Ohne König lässt sich der Freibauer meist nicht durchbringen."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "1r4k1/5pp1/7p/P7/8/6P1/5P1P/3R2K1 w - - 0 1",
+  "level": "auto",
+  "text": "Spiele das Turmendspiel gegen den Computer bis zum Ende. Ziele: Turm hinter den Freibauern, Bauern umwandeln, Partie gewinnen.",
+  "task": "Turm hinter den Freibauern, umwandeln, gewinnen.",
+  "goals": [
+   {
+    "kind": "behind",
+    "text": "Turm hinter dem eigenen Freibauern"
+   },
+   {
+    "kind": "promote",
+    "text": "Bauer zur Dame umgewandelt"
+   },
+   {
+    "kind": "win",
+    "text": "Partie gewonnen"
+   }
+  ]
+ }
+}

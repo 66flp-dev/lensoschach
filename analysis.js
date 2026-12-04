@@ -13,6 +13,7 @@ import { openingReport } from './trainer.js';
 import { positionFeatures, featureDiff } from './features.js';
 import { getSample, explainWithClaude, noteFailure, claudeDisabled } from './claude.js';
 import { explainMove } from './explain.js';
+import { evalGoals, goalsHtml } from './goals.js';
 import { playMove } from './sound.js';
 
 const MATE = 100000;
@@ -334,7 +335,9 @@ export class Analysis {
     // Theorieabgleich mit dem Repertoire (F294); einmal je Partie berechnet
     if (this.theoryFor !== this.game.id || !this.theoryHtml) { this.theoryHtml = this.theory ? this.theory(this.game) : ''; this.theoryFor = this.game.id; }
     const item = (ok, text) => `<li class="${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${text}</li>`;
-    const html = (r ? `<h2 class="sub">Deine Eröffnung</h2><ul class="checklist">
+    const gl = this.game.goals ? evalGoals(this.game.goals, this.game) : [];
+    const task = gl.length ? `<h2 class="sub">Auftrag der Themenpartie</h2><p class="fine">${esc(this.game.task || '')}</p>${goalsHtml(gl, esc)}` : '';
+    const html = task + (r ? `<h2 class="sub">Deine Eröffnung</h2><ul class="checklist">
       ${item(r.developed >= 3, `Leichtfiguren entwickelt: ${r.developed} von 4`)}
       ${item(!!r.castled, r.castled ? `Rochiert im ${r.castled}. Zug` : 'Nicht rochiert in den ersten zehn Zügen')}
       ${item(r.center, r.center ? 'Zentrum mit einem Bauern besetzt' : 'Kein Zentrumsbauer auf d4/e4 bzw. d5/e5')}

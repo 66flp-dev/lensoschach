@@ -1,0 +1,189 @@
+{
+ "id": "f-themen-taktik",
+ "block": "F",
+ "stage": "aufbau",
+ "area": "T",
+ "title": "Themenpartie: Taktik in der Partie",
+ "goals": [
+  "Taktische Chancen in einer ganzen Partie erkennen",
+  "Den Kontrollblick vor jedem Zug anwenden"
+ ],
+ "explain": [
+  {
+   "text": [
+    "In Aufgaben weißt du, dass es eine Taktik gibt. In der Partie sagt dir das niemand.",
+    "Deshalb gehört vor jeden Zug der Kontrollblick: Welche Schachs, Schlagzüge und Drohungen gibt es – für dich und für den Gegner?"
+   ],
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7"
+  },
+  {
+   "text": [
+    "Warnsignale für Taktik: ungedeckte Figuren, König und Dame auf einer Linie oder Diagonale, ein schlecht geschützter König, ein Verteidiger mit zwei Aufgaben.",
+    "Siehst du ein Warnsignal, suche Kandidatenzüge und rechne sie durch."
+   ],
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7"
+  },
+  {
+   "text": [
+    "Gleich übst du gemischte Aufgaben, ohne dass das Motiv verraten wird – wie in der Partie.",
+    "Danach spielst du eine Themenpartie aus dieser Stellung. Ziel: Gewinne mindestens eine Leichtfigur an Material."
+   ],
+   "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7"
+  }
+ ],
+ "demo": {
+  "intro": "Das Seekadettenmatt: eine berühmte Falle für alle, die den Kontrollblick vergessen.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "d6",
+    "text": ""
+   },
+   {
+    "san": "Bc4",
+    "text": ""
+   },
+   {
+    "san": "Bg4",
+    "text": "Der Läufer fesselt den Springer f3 an die Dame – scheinbar."
+   },
+   {
+    "san": "Nc3",
+    "text": ""
+   },
+   {
+    "san": "g6",
+    "text": "Ein harmlos wirkender Zug. Schwarz übersieht, was Weiß jetzt kann."
+   },
+   {
+    "san": "Nxe5",
+    "text": "Weiß lässt die Dame stehen. Das ist kein Versehen: Weiß hat die Schachs gezählt."
+   },
+   {
+    "san": "Bxd1",
+    "text": "Schwarz nimmt die Dame, ohne nach den weißen Schachs zu fragen."
+   },
+   {
+    "san": "Bxf7+",
+    "text": "Schach!"
+   },
+   {
+    "san": "Ke7",
+    "text": "Der einzige Zug."
+   },
+   {
+    "san": "Nd5#",
+    "text": "Matt. Ein Blick auf die Schachs von Weiß hätte Schwarz die Falle gezeigt."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r2k1b1r/ppp3pp/2n5/8/4RBb1/2P2N2/PPP2PPP/R2K4 w - - 1 13",
+   "pre": {
+    "fen": "r1bk1b1r/ppp3pp/2n5/8/4RB2/2P2N2/PPP2PPP/R2K4 b - - 0 12",
+    "from": "c8",
+    "to": "g4"
+   },
+   "line": [
+    "f4g5",
+    "d8d7",
+    "e4g4"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "lIprX",
+    "rating": 1251,
+    "themes": [
+     "discoveredAttack"
+    ]
+   },
+   "hints": [
+    "Welcher weiße Zug gibt Schach und öffnet zugleich eine Linie?"
+   ],
+   "success": "Lg5+ gibt Schach und räumt die 4. Reihe. Nach dem Königszug schlägt der Turm e4 den Läufer g4 – ein Abzugsangriff."
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/pb3pp1/1p2p2p/8/3pq3/8/PPP1BPP1/R2Q1RK1 w - - 2 18",
+   "pre": {
+    "fen": "r1b2rk1/p4pp1/1p2p2p/8/3pq3/8/PPP1BPP1/R2Q1RK1 b - - 1 17",
+    "from": "c8",
+    "to": "b7"
+   },
+   "line": [
+    "e2f3",
+    "e4e5",
+    "f3b7"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "FDROe",
+    "rating": 1388,
+    "themes": [
+     "skewer"
+    ]
+   },
+   "hints": [
+    "Dame und Läufer stehen auf derselben Diagonale."
+   ],
+   "success": "Lf3 greift die Dame an. Weicht sie aus, fällt der Läufer b7 dahinter – ein Spieß."
+  },
+  {
+   "type": "line",
+   "fen": "8/1b1p2k1/3qn3/6r1/1p5N/4Q2P/1P3PP1/4R2K w - - 13 34",
+   "pre": {
+    "fen": "8/1bqp2k1/4n3/6r1/1p5N/4Q2P/1P3PP1/4R2K b - - 12 33",
+    "from": "c7",
+    "to": "d6"
+   },
+   "line": [
+    "e3g5",
+    "e6g5",
+    "h4f5",
+    "g7f6",
+    "f5d6"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "4PMxS",
+    "rating": 1479,
+    "themes": [
+     "fork",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Ein Opfer lockt eine schwarze Figur auf ein ungünstiges Feld."
+   ],
+   "success": "Dxg5+! gibt die Dame für den Turm. Nach … Sxg5 gabelt Sf5+ König und Dame, und Sxd6 holt die Dame zurück – unterm Strich gewinnt Weiß einen Turm."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+  "level": "auto",
+  "text": "Spiele diese Stellung gegen den Computer. Vor jedem Zug: Kontrollblick. Ziel der Themenpartie: Gewinne mindestens eine Leichtfigur an Material.",
+  "task": "Kontrollblick vor jedem Zug – gewinne Material.",
+  "goals": [
+   {
+    "kind": "gain",
+    "target": 3,
+    "text": "Mindestens 3 Punkte Material gewonnen (eine Leichtfigur)"
+   }
+  ]
+ }
+}

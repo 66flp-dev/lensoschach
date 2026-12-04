@@ -339,5 +339,49 @@
    "Aus einer Bauernmehrheit einen Freibauern bilden",
    "Den Kandidaten und den Durchbruch kennen"
   ]
+ },
+ {
+  "id": "f-themen-taktik",
+  "block": "F",
+  "stage": "aufbau",
+  "area": "T",
+  "title": "Themenpartie: Taktik in der Partie",
+  "goals": [
+   "Taktische Chancen in einer ganzen Partie erkennen",
+   "Den Kontrollblick vor jedem Zug anwenden"
+  ]
+ },
+ {
+  "id": "f-themen-linie",
+  "block": "F",
+  "stage": "aufbau",
+  "area": "S",
+  "title": "Themenpartie: Die offene Linie",
+  "goals": [
+   "Die offene Linie in einer Partie besetzen",
+   "Mit dem Turm auf die 7. Reihe eindringen"
+  ]
+ },
+ {
+  "id": "f-themen-endspiel",
+  "block": "F",
+  "stage": "aufbau",
+  "area": "R",
+  "title": "Themenpartie: Turmendspiel mit Freibauer",
+  "goals": [
+   "Ein gewonnenes Turmendspiel bis zum Ende spielen",
+   "Die Regeln aus Block E in der Partie anwenden"
+  ]
+ },
+ {
+  "id": "f-analyse",
+  "block": "F",
+  "stage": "aufbau",
+  "area": "K",
+  "title": "Eigene Partien auswerten",
+  "goals": [
+   "Eine eigene Partie in drei Schritten auswerten",
+   "Fehler einordnen und daraus ein Lernziel ableiten"
+  ]
  }
 ]

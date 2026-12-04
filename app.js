@@ -5,6 +5,7 @@ import { EngineController } from './engine.js';
 import { LEVELS, levelById, MAX_LEVEL, OLD_TO_NEW, ADAPT_KEY, adaptDefaults, adaptAfterGame, adaptStatus } from './levels.js';
 import { Learn } from './learn.js';
 import { Openings, STATUS } from './openings.js';
+import { evalGoals, goalsHtml } from './goals.js';
 import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
 import { EvalBar } from './evalbar.js';
 import { setupBackup } from './backup.js';
@@ -286,20 +287,20 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && !G.checking && G.chess.turn() === G.color;
 
   // preset: Zahl der vorgegebenen Eröffnungszüge (F293), die nicht zurückgenommen werden; task: Planauftrag
-  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id, preset = 0, task = '' } = {}) {
+  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id, preset = 0, task = '', goals = null } = {}) {
     const chess = new Chess(fen);
     for (const m of moves) { try { chess.move(m); } catch (_) { break; } }
-    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false, preset: Math.min(preset, chess.history().length), task };
+    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false, preset: Math.min(preset, chess.history().length), task, goals };
   }
 
   function saveGame() {
-    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, preset: G.preset, task: G.task });
+    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, preset: G.preset, task: G.task, goals: G.goals });
   }
 
-  async function newGame({ color = 'w', level = adapt.level, fen = START, moves = [], task = '' } = {}) {
+  async function newGame({ color = 'w', level = adapt.level, fen = START, moves = [], task = '', goals = null } = {}) {
     const c = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     if (G) { G.token++; G.thinking = false; }
-    G = makeGame({ color: c, level, fen, moves, preset: moves.length, task });
+    G = makeGame({ color: c, level, fen, moves, preset: moves.length, task, goals });
     trainer.reset(); if (trChoice) trChoice('keep');
     engine.newGame();
     playBoard.setArrows([]);
@@ -350,14 +351,23 @@ import { claudeBoxInner, claudeError } from './analysis.js';
       if (r.change > 0) { G.adaptMsg = `Zwei Siege in Folge – nächste Partie auf Stufe ${adapt.level}.`; toast('Stufe ' + adapt.level, `Zwei Siege in Folge: Der Computer spielt ab jetzt auf Stufe ${adapt.level} (${levelById(adapt.level).name}).`); }
       else if (r.change < 0) G.adaptMsg = `Nächste Partie auf Stufe ${adapt.level}, damit es wieder ausgeglichener wird.`;
     }
+    // Themenpartie (F440): Auftrag erfüllt?
+    const gl = goalState();
+    G.goalMsg = '';
+    if (gl.length) {
+      const ok = gl.every((x) => x.done);
+      G.goalMsg = ok ? 'Auftrag erfüllt!' : `Auftrag: ${gl.filter((x) => x.done).length} von ${gl.length} Zielen erreicht.`;
+      if (ok) { rewards.task({ solved: true, firstTry: true }); toast('Auftrag erfüllt', 'Du hast alle Ziele der Themenpartie erreicht.'); }
+    }
     if (o === 'sieg') {
       G.points = rewards.game(G.level, o, G.id);
       celebrate($('#play-board').parentElement, { big: true, enabled: settings.effects });
     }
   }
+  const goalState = () => (G.goals ? evalGoals(G.goals, { startFen: G.startFen, moves: G.chess.history(), color: G.color, outcome: outcome() }) : []);
   // Beendete Partie als Datensatz (auch für die Nachanalyse)
   function gameRecord() {
-    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome(), ...(G.preset ? { preset: G.preset, task: G.task } : {}) };
+    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome(), ...(G.preset ? { preset: G.preset } : {}), ...(G.task ? { task: G.task } : {}), ...(G.goals ? { goals: G.goals } : {}) };
   }
   function unrecord() {
     store.set('lenso.games', store.get('lenso.games', []).filter((g) => g.id !== G.id));
@@ -443,7 +453,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
         '50-Züge-Regel': 'Remis nach der 50-Züge-Regel.',
       };
       const bonus = o === 'sieg' && G.points ? ` +${G.points} Punkte.` : '';
-      return { t: (map[G.reason] || G.result) + bonus + (G.adaptMsg ? ' ' + G.adaptMsg : ''), c: o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : '' };
+      return { t: (map[G.reason] || G.result) + bonus + (G.goalMsg ? ' ' + G.goalMsg : '') + (G.adaptMsg ? ' ' + G.adaptMsg : ''), c: o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : '' };
     }
     if (G.checking) return { t: 'Der Trainer prüft deinen Zug …', c: '' };
     if (G.thinking) return { t: 'Der Computer denkt …', c: '' };
@@ -487,7 +497,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     $('#btn-analyse').hidden = !G.result || !hist.length;
     $('#btn-undo').disabled = !hist.slice(G.preset || 0).some((m) => m.color === G.color) && !G.result;
     $('#game-task').hidden = !G.task;
-    if (G.task) $('#game-task').innerHTML = `<b>Auftrag:</b> ${esc(G.task)}`;
+    if (G.task) $('#game-task').innerHTML = `<b>Auftrag:</b> ${esc(G.task)}${goalsHtml(goalState(), esc)}`;
     $('#btn-resign').disabled = !!G.result || !hist.length;
   }
 
@@ -554,7 +564,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   const learn = new Learn({
     store, newBoard, rewards, settings,
     getEngine: getTrainEngine,
-    startGame: ({ color, level, fen }) => { newGame({ color, level: level === 'auto' || !level ? adapt.level : level, fen }); location.hash = 'spielen'; },
+    startGame: ({ color, level, fen, task, goals }) => { newGame({ color, level: level === 'auto' || !level ? adapt.level : level, fen, task, goals }); location.hash = 'spielen'; },
     currentLevel: () => adapt.level,
   });
   learn.load();

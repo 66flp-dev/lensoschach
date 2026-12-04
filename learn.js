@@ -298,10 +298,14 @@ export class Learn {
   runApply() {
     const A = this.L.apply;
     if (A.type === 'game') {
-      $('#lesson-body').innerHTML = `<p class="kicker">Anwenden</p><p class="prompt">${esc(A.text)}</p>
-        <button class="btn primary big" type="button" id="apply-game">Partie gegen Stufe ${this.applyLevel(A)} starten</button>`;
-      this.lessonBoard.setOrientation('w'); this.lessonBoard.setPosition(new Chess().fen(), { animate: false });
-      $('#apply-game').onclick = () => this.startGame({ color: 'w', level: this.applyLevel(A) });
+      // Themenpartie (F440): Partie ab einer Lektionsstellung mit Auftrag und prüfbaren Zielen
+      const color = A.color || (A.fen ? new Chess(A.fen).turn() : 'w');
+      const goals = A.goals ? `<ul class="goal-list">${A.goals.map((g) => `<li class="open"><span aria-hidden="true">○</span> ${esc(g.text)}</li>`).join('')}</ul>` : '';
+      $('#lesson-body').innerHTML = `<p class="kicker">${A.goals ? 'Themenpartie' : 'Anwenden'}</p><p class="prompt">${esc(A.text)}</p>${goals}
+        <button class="btn primary big" type="button" id="apply-game">Partie gegen Stufe ${this.applyLevel(A)} starten</button>
+        ${A.goals ? '<p class="fine">Die App prüft die Ziele während der Partie und zeigt sie neben dem Brett.</p>' : ''}`;
+      this.lessonBoard.setOrientation(color); this.lessonBoard.setPosition(A.fen || new Chess().fen(), { animate: false });
+      $('#apply-game').onclick = () => this.startGame({ color, level: this.applyLevel(A), fen: A.fen, task: A.task, goals: A.goals });
       return;
     }
     this.taskPanel('Anwenden gegen den Computer', A.text);

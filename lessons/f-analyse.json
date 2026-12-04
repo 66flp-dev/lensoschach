@@ -1,0 +1,160 @@
+{
+ "id": "f-analyse",
+ "block": "F",
+ "stage": "aufbau",
+ "area": "K",
+ "title": "Eigene Partien auswerten",
+ "goals": [
+  "Eine eigene Partie in drei Schritten auswerten",
+  "Fehler einordnen und daraus ein Lernziel ableiten"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Aus eigenen Partien lernst du am meisten – wenn du sie richtig auswertest.",
+    "Schritt 1: Gleich nach der Partie, noch ohne Engine, notierst du zwei oder drei Momente, in denen du unsicher warst oder die Partie gekippt ist."
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+   "text": [
+    "Schritt 2: Erst dann die Auswertung der App unter Fortschritt → Auswerten: Bewertungskurve, Schlüsselmomente, bessere Züge. Vergleiche mit deinen Notizen: Was hast du gesehen, was nicht?"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+   "text": [
+    "Schritt 3: Ordne jeden Fehler ein – Taktik übersehen, falscher Plan, Eröffnung, Endspieltechnik – und wiederhole die passende Lektion. Ein Lernziel pro Partie reicht."
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  }
+ ],
+ "demo": {
+  "intro": "Eine kurze Partie, ausgewertet. Schwarz stellt im 3. Zug eine Falle.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "Nc6",
+    "text": ""
+   },
+   {
+    "san": "Bc4",
+    "text": ""
+   },
+   {
+    "san": "Nd4",
+    "text": "Ein seltener Zug. Bei der Auswertung lohnt die Frage: Was will Schwarz damit?"
+   },
+   {
+    "san": "Nxe5",
+    "text": "Weiß nimmt den Bauern. Das ist riskant, aber noch nicht verloren – jetzt muss Weiß genau hinschauen."
+   },
+   {
+    "san": "Qg5",
+    "text": "Die Dame greift den Springer e5 und den Bauern g2 zugleich an.",
+    "arrows": [
+     [
+      "g5",
+      "e5"
+     ],
+     [
+      "g5",
+      "g2"
+     ]
+    ]
+   },
+   {
+    "san": "Nxf7",
+    "text": "Hier kippt die Partie: Weiß greift Dame und Turm an und übersieht die Drohung auf g2. Das ist der Schlüsselmoment."
+   },
+   {
+    "san": "Qxg2",
+    "text": "Schwarz droht jetzt Dxh1."
+   },
+   {
+    "san": "Rf1",
+    "text": ""
+   },
+   {
+    "san": "Qxe4+",
+    "text": "Schach – und der Springer d4 wartet auf f3."
+   },
+   {
+    "san": "Be2",
+    "text": "Der Läufer stellt sich dazwischen …"
+   },
+   {
+    "san": "Nf3#",
+    "text": "Matt. Einordnung von 5. Sxf7?: Taktik übersehen – Weiß hat nicht geprüft, was … Dxg2 droht."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "answer": 0,
+   "options": [
+    "5. Sxf7",
+    "5. 0-0",
+    "5. Lxf7+"
+   ],
+   "prompt": "Weiß am Zug. Welcher dieser drei Züge ist der Fehler?",
+   "success": "5. Sxf7? verliert nach 5… Dxg2. Laut Engine halten nur 5. 0-0 und 5. Lxf7+ den Schaden gering."
+  },
+  {
+   "type": "move",
+   "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "solutions": [
+    "e1g1",
+    "c4f7"
+   ],
+   "prompt": "Weiß am Zug. Der Springer e5 und der Bauer g2 hängen. Finde einen Zug, der die Stellung hält.",
+   "hints": [
+    "Kannst du g2 indirekt schützen – oder mit Schach Zeit gewinnen?"
+   ],
+   "success": "Richtig. Nach 5. 0-0 ist g2 geschützt; 5. Lxf7+ gewinnt mit Schach einen Bauern zurück. Laut Engine steht Weiß in beiden Fällen nur etwas schlechter."
+  },
+  {
+   "type": "choice",
+   "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 5",
+   "answer": 0,
+   "options": [
+    "Taktik übersehen",
+    "Falscher Plan im Mittelspiel",
+    "Fehler in der Endspieltechnik"
+   ],
+   "prompt": "Wie ordnest du den Fehler 5. Sxf7? ein?",
+   "success": "Taktik übersehen: Weiß hat die Drohung nach … Dxg2 nicht geprüft. Passende Wiederholung: „Kontrollblick“ und „Doppelangriff“ in Block A."
+  },
+  {
+   "type": "choice",
+   "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "answer": 0,
+   "options": [
+    "Selbst die kritischen Momente notieren, dann die Auswertung der App ansehen",
+    "Sofort die Engine laufen lassen und die beste Variante auswendig lernen",
+    "Nur verlorene Partien ansehen"
+   ],
+   "prompt": "Was tust du zuerst nach einer Partie?",
+   "success": "Genau. Wer erst selbst nachdenkt, merkt, was er übersehen hat – und lernt mehr als aus der fertigen Engine-Variante."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer. Notiere danach ohne Engine zwei kritische Momente und vergleiche sie dann mit der Auswertung unter Fortschritt → Auswerten."
+ }
+}
