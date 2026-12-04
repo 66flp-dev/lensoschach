@@ -331,13 +331,15 @@ export class Analysis {
   renderOpening() {
     const el = this.$('#an-opening');
     const r = openingReport(this.P.moves, this.game.color, this.P.fens[0]);
-    if (!r) { el.innerHTML = ''; return; }
+    // Theorieabgleich mit dem Repertoire (F294); einmal je Partie berechnet
+    if (this.theoryFor !== this.game.id || !this.theoryHtml) { this.theoryHtml = this.theory ? this.theory(this.game) : ''; this.theoryFor = this.game.id; }
     const item = (ok, text) => `<li class="${ok ? 'ok' : 'no'}"><span aria-hidden="true">${ok ? '✓' : '✗'}</span> ${text}</li>`;
-    el.innerHTML = `<h2 class="sub">Deine Eröffnung</h2><ul class="checklist">
+    const html = (r ? `<h2 class="sub">Deine Eröffnung</h2><ul class="checklist">
       ${item(r.developed >= 3, `Leichtfiguren entwickelt: ${r.developed} von 4`)}
       ${item(!!r.castled, r.castled ? `Rochiert im ${r.castled}. Zug` : 'Nicht rochiert in den ersten zehn Zügen')}
       ${item(r.center, r.center ? 'Zentrum mit einem Bauern besetzt' : 'Kein Zentrumsbauer auf d4/e4 bzw. d5/e5')}
-      ${item(!r.earlyQueen, r.earlyQueen ? 'Dame schon in den ersten fünf Zügen gezogen' : 'Dame nicht zu früh gezogen')}</ul>`;
+      ${item(!r.earlyQueen, r.earlyQueen ? 'Dame schon in den ersten fünf Zügen gezogen' : 'Dame nicht zu früh gezogen')}</ul>` : '') + (this.theoryHtml || '');
+    if (el.innerHTML !== html) el.innerHTML = html;
   }
 
   // Eigene Fehler und Patzer in die Wiederholungsliste übernehmen (Üben → Meine Fehler)

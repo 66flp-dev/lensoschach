@@ -593,3 +593,38 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
 .chip.next { background: var(--accent); color: #fff; }
 .lock-note { margin: 6px 2px 4px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Eröffnungen (Block D) ---------- */
+.lesson-link small.op-sub { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+.op-list { margin: 0 0 12px; padding-left: 1.2em; }
+.op-list li { margin: 0 0 4px; }
+.proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.proscons h3 { font-size: 16px; margin: 4px 0 6px; }
+@media (max-width: 560px) { .proscons { grid-template-columns: 1fr; } }
+.op-status { margin: 4px 0 8px; }
+.op-prog { font-size: 15px; margin: 6px 0 10px; }
+.op-actions { margin-bottom: 10px; }
+.op-path { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
+.op-path .mv { border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); border-radius: 6px; padding: 3px 7px; font: 500 14px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; min-height: 32px; }
+.op-path .mv.cur { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.op-name { margin: 0 0 8px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.op-branch, .op-end, .op-playbox { border-left: 4px solid var(--accent); background: var(--panel-2); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; }
+.op-end { border-left-color: var(--good); }
+.op-branch p, .op-end p, .op-playbox p { margin: 0 0 6px; }
+.op-playbox .btn { width: 100%; }
+.lesson-list .lesson-link small { font-weight: 500; color: var(--muted); font-size: 13px; }
+.op-lines { margin: 10px 0 0; }
+.op-lines summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.op-lines ol { margin: 6px 0 0; padding-left: 1.4em; font-size: 15px; }
+.op-lines li { margin: 0 0 4px; }
+.op-moves { font-variant-numeric: tabular-nums; line-height: 1.8; }
+.op-moves span { color: var(--muted); }
+.op-moves span.done { color: var(--ink); }
+.op-moves span.cur { font-weight: 700; text-decoration: underline; }
+.chip.motif.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.game-task { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--panel-2); border-radius: var(--radius); font-size: 15px; }
+.an-theory { margin: 4px 0 6px; }
+#opening .lesson-panel .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#opening .lesson-panel .actions .btn { flex: 1 1 auto; }
+.lesson-list .lesson-link > span:first-child { min-width: 0; }
+.lesson-list .lesson-link > .chip { flex: none; }

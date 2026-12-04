@@ -1,0 +1,26 @@
+[
+ {
+  "id": "rep-damengambit",
+  "color": "w",
+  "title": "Damengambit",
+  "sub": "mit Weiß: 1. d4 d5 2. c4",
+  "eco": "A40–D46",
+  "lines": 9
+ },
+ {
+  "id": "rep-e5",
+  "color": "b",
+  "title": "1… e5",
+  "sub": "mit Schwarz gegen 1. e4",
+  "eco": "B00–C92",
+  "lines": 14
+ },
+ {
+  "id": "rep-qgd",
+  "color": "b",
+  "title": "Abgelehntes Damengambit",
+  "sub": "mit Schwarz gegen 1. d4",
+  "eco": "A40–E06",
+  "lines": 9
+ }
+]

@@ -52,6 +52,16 @@ export class Learn {
   bind() {
     $('#blocks').addEventListener('click', (e) => {
       const go = e.target.closest('[data-unlock]'); if (go) { this.openLesson(go.dataset.unlock); return; }
+      const goOp = e.target.closest('[data-unlock-op]'); if (goOp) { this.openings?.open(goOp.dataset.unlockOp); return; }
+      const op = e.target.closest('[data-opening]');
+      if (op) {
+        if (op.dataset.locked) {
+          document.querySelectorAll('#blocks .lock-note').forEach((n) => n.remove());
+          op.closest('li').insertAdjacentHTML('beforeend', `<p class="lock-note">${esc(op.dataset.locked)} <button class="btn small" type="button" data-unlock-op="${op.dataset.opening}">Trotzdem öffnen</button></p>`);
+          return;
+        }
+        this.openings?.open(op.dataset.opening); return;
+      }
       const b = e.target.closest('[data-lesson]'); if (!b) return;
       if (b.dataset.locked) {
         document.querySelectorAll('#blocks .lock-note').forEach((n) => n.remove());
@@ -78,7 +88,7 @@ export class Learn {
   // ---------- Übersicht ----------
   showOverview() {
     this.lessonRunner.stop(); this.diagRunner.stop();
-    $('#lesson').hidden = true; $('#diagnose').hidden = true; $('#learn-overview').hidden = false;
+    $('#lesson').hidden = true; $('#diagnose').hidden = true; $('#opening').hidden = true; $('#learn-overview').hidden = false;
     this.renderOverview();
   }
 
@@ -106,7 +116,7 @@ export class Learn {
     const st = this.lessonStates();
     $('#blocks').innerHTML = BLOCKS.map(([l, t, a, v, n]) => {
       const ls = lessonsByBlock(l);
-      const items = ls.map((x) => {
+      const items = l === 'D' && this.openings ? this.openings.listItems(!this.aDone && !this.openings.index?.some((o) => this.openings.status(o.id))) : ls.map((x) => {
         const p = this.progress.lessons[x.id]; const s = st[x.id];
         let tag = p?.passed ? starsSvg(p.stars, 16) : (d && rec[x.area] ? '<span class="chip warn">empfohlen</span>' : (d && rec[x.area] === false && l === 'A' ? '<span class="chip okc">sicher</span>' : ''));
         if (!p?.passed && s.next) tag = '<span class="chip next">als Nächstes</span>' + tag;
@@ -118,7 +128,7 @@ export class Learn {
         ${items ? `<ul class="lesson-list">${items}</ul>` : ''}
         <div class="stage"><p class="stage-name">Aufbau</p><p>${esc(a)}</p></div>
         <div class="stage"><p class="stage-name">Vertiefung</p><p>${esc(v)}</p></div>
-        <p class="count">${ls.length} von ${n ? 'rund ' + n : 'rund 33'} ${l === 'D' ? 'Einheiten' : 'Lektionen'} verfügbar</p>
+        <p class="count">${l === 'D' ? `${this.openings?.index?.length || 0} von rund 33 Eröffnungen verfügbar` : `${ls.length} von rund ${n} Lektionen verfügbar`}</p>
       </article>`;
     }).join('');
   }
@@ -140,7 +150,7 @@ export class Learn {
       if (open && !passed(x.id) && !nextSet && !safe(x)) { out[x.id].next = true; nextSet = true; }
       prevOk = passed(x.id) || safe(x);
     }
-    const aDone = A.every((x) => passed(x.id) || safe(x));
+    const aDone = this.aDone = A.every((x) => passed(x.id) || safe(x));
     for (const x of this.index.filter((y) => y.block !== 'A')) {
       const aufbauDone = this.index.filter((y) => y.block === x.block && y.stage === 'aufbau').every((y) => passed(y.id));
       const open = touched(x.id) || (x.stage === 'aufbau' ? aDone : aufbauDone);
@@ -152,7 +162,7 @@ export class Learn {
   // ---------- Lektion ----------
   async openLesson(id) {
     try { this.L = await (await fetch(`lessons/${id}.json`)).json(); } catch (e) { console.error(e); return; }
-    $('#learn-overview').hidden = true; $('#diagnose').hidden = true; $('#lesson').hidden = false;
+    $('#learn-overview').hidden = true; $('#diagnose').hidden = true; $('#opening').hidden = true; $('#lesson').hidden = false;
     $('#lesson-kicker').textContent = `Block ${this.L.block} · ${this.L.stage === 'aufbau' ? 'Aufbaustufe' : 'Vertiefung'}`;
     $('#lesson-title').textContent = this.L.title;
     this.results = [];
@@ -311,7 +321,7 @@ export class Learn {
   // ---------- Diagnosetest (F270) ----------
   startDiagnosis() {
     if (!this.diag) return;
-    $('#learn-overview').hidden = true; $('#lesson').hidden = true; $('#diagnose').hidden = false;
+    $('#learn-overview').hidden = true; $('#lesson').hidden = true; $('#opening').hidden = true; $('#diagnose').hidden = false;
     $('#diag-run').hidden = false; $('#diag-result').hidden = true;
     $('#close-diag').textContent = '‹ Test abbrechen';
     this.dIdx = 0; this.dRes = [];

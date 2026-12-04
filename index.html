@@ -54,6 +54,7 @@
         <p class="who" id="who">Du spielst Weiß · Computer: Stufe 1</p>
         <p class="status" id="status" aria-live="polite">Du bist am Zug.</p>
         <p class="eval-line" id="play-eval" hidden></p>
+        <p class="game-task" id="game-task" hidden></p>
       </div>
       <div class="trainer-msg" id="trainer-msg" aria-live="polite" hidden></div>
       <div class="big-row">
@@ -152,7 +153,7 @@
       </div>
       <article class="panel diag-banner" id="diag-banner"></article>
       <div class="blocks" id="blocks"></div>
-      <p class="draft-note">Meilenstein 2: fünf Beispiellektionen. Weitere Lektionen folgen in den nächsten Meilensteinen.</p>
+      <p class="draft-note">Stand Meilenstein 4: Block A vollständig, Aufbaustufen von B und C, Startrepertoire in Block D. Vertiefungsstufen, Block E und F sowie das Eröffnungskompendium folgen.</p>
     </div>
 
     <div class="lesson" id="lesson" hidden>
@@ -169,6 +170,24 @@
             <li><button type="button" role="tab" data-step="3">Anwenden</button></li>
           </ol>
           <div class="step-body" id="lesson-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opening" id="opening" hidden>
+      <button class="btn ghost back" type="button" id="close-opening">‹ Zur Übersicht</button>
+      <div class="lesson-grid">
+        <div class="board-col"><div class="board-frame"><div id="op-board"></div></div></div>
+        <div class="panel lesson-panel">
+          <p class="kicker" id="op-kicker"></p>
+          <h1 id="op-title"></h1>
+          <ol class="steps" id="op-tabs" role="tablist" aria-label="Teile der Eröffnung">
+            <li><button type="button" role="tab" data-tab="ueberblick">Überblick</button></li>
+            <li><button type="button" role="tab" data-tab="baum">Zugbaum</button></li>
+            <li><button type="button" role="tab" data-tab="fallen">Fallen</button></li>
+            <li><button type="button" role="tab" data-tab="training">Training</button></li>
+          </ol>
+          <div class="step-body" id="op-body"></div>
         </div>
       </div>
     </div>
@@ -231,7 +250,7 @@
     <div class="modes">
       <div class="mode panel"><h3>Diagnosetest</h3><p>24 Aufgaben bestimmen, welche Teile von Block A du auffrischen solltest.</p><button class="btn" type="button" data-diag-start>Test starten</button></div>
       <div class="mode panel"><h3>Taktik nach Themen</h3><p>2355 ausgewählte Aufgaben aus der Lichess-Sammlung, nach Motiv und Schwierigkeit.</p><p class="soon">oben auf dieser Seite</p></div>
-      <div class="mode panel"><h3>Repertoire-Training</h3><p>Damengambit, 1. … e5 und abgelehntes Damengambit; Fehler kehren in wachsenden Abständen wieder.</p><p class="soon">ab Meilenstein 4</p></div>
+      <div class="mode panel" id="rep-mode"><h3>Repertoire-Training</h3><p>Damengambit, 1. … e5 und abgelehntes Damengambit; Fehler kehren in wachsenden Abständen wieder.</p><div id="rep-mode-state"></div></div>
       <div class="mode panel"><h3>Endspiele ausspielen</h3><p>Lucena, Philidor und Bauernendspiele gegen den Computer gewinnen oder halten.</p><p class="soon">ab Meilenstein 4</p></div>
     </div>
   </section>

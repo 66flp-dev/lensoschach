@@ -4,6 +4,7 @@ import { Board, germanSan } from './board.js';
 import { EngineController } from './engine.js';
 import { LEVELS, levelById, MAX_LEVEL, OLD_TO_NEW, ADAPT_KEY, adaptDefaults, adaptAfterGame, adaptStatus } from './levels.js';
 import { Learn } from './learn.js';
+import { Openings, STATUS } from './openings.js';
 import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
 import { EvalBar } from './evalbar.js';
 import { setupBackup } from './backup.js';
@@ -284,20 +285,21 @@ import { claudeBoxInner, claudeError } from './analysis.js';
 
   const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && !G.checking && G.chess.turn() === G.color;
 
-  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id } = {}) {
+  // preset: Zahl der vorgegebenen Eröffnungszüge (F293), die nicht zurückgenommen werden; task: Planauftrag
+  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id, preset = 0, task = '' } = {}) {
     const chess = new Chess(fen);
     for (const m of moves) { try { chess.move(m); } catch (_) { break; } }
-    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false };
+    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false, preset: Math.min(preset, chess.history().length), task };
   }
 
   function saveGame() {
-    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason });
+    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, preset: G.preset, task: G.task });
   }
 
-  async function newGame({ color = 'w', level = adapt.level, fen = START } = {}) {
+  async function newGame({ color = 'w', level = adapt.level, fen = START, moves = [], task = '' } = {}) {
     const c = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     if (G) { G.token++; G.thinking = false; }
-    G = makeGame({ color: c, level, fen });
+    G = makeGame({ color: c, level, fen, moves, preset: moves.length, task });
     trainer.reset(); if (trChoice) trChoice('keep');
     engine.newGame();
     playBoard.setArrows([]);
@@ -339,7 +341,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     const o = outcome();
     setTimeout(() => play(G.reason === 'Patt' ? 'patt' : o === 'sieg' ? 'win' : o === 'niederlage' ? 'loss' : 'draw'), 260);
     // Automatische Anpassung der Stufe; der vorige Stand bleibt für ein Zurücknehmen erhalten
-    const own = G.chess.history({ verbose: true }).filter((m) => m.color === G.color).length;
+    const own = G.chess.history({ verbose: true }).slice(G.preset || 0).filter((m) => m.color === G.color).length;
     const prev = adapt;
     const r = adaptAfterGame(adapt, { level: G.level, outcome: o, ownMoves: own, id: G.id });
     G.adaptMsg = '';
@@ -355,7 +357,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   }
   // Beendete Partie als Datensatz (auch für die Nachanalyse)
   function gameRecord() {
-    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome() };
+    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome(), ...(G.preset ? { preset: G.preset, task: G.task } : {}) };
   }
   function unrecord() {
     store.set('lenso.games', store.get('lenso.games', []).filter((g) => g.id !== G.id));
@@ -390,15 +392,17 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     if ((settings.trainer === 'aktiv' || settings.trainer === 'rueckmeldung') && last && !game.result) trainer.watchComputer({ prevFen: fen, fen: game.chess.fen(), san: germanSan(last.san), color: game.color });
   }
 
+  const ownMovesAfterPreset = () => G.chess.history({ verbose: true }).slice(G.preset || 0).filter((m) => m.color === G.color).length;
   function takeBack() {
-    if (!G.chess.history().length && !G.result) return;
+    const base = G.preset || 0; // vorgegebene Eröffnungszüge bleiben stehen
+    if (!ownMovesAfterPreset() && !G.result) return;
     G.token++; G.thinking = false; engine.stop();
     trainer.reset(); G.hintMarks = null; G.checking = false; G.moveSeq = (G.moveSeq || 0) + 1; if (trChoice) trChoice('keep');
     if (G.result) { unrecord(); }
     if (G.reason === 'Aufgegeben') { G.result = null; G.reason = ''; saveGame(); renderGame(false); return; }
     G.result = null; G.reason = '';
-    if (G.chess.history().length && G.chess.turn() === G.color) G.chess.undo();
-    if (G.chess.history().length && G.chess.turn() !== G.color) G.chess.undo();
+    if (G.chess.history().length > base && G.chess.turn() === G.color) G.chess.undo();
+    if (G.chess.history().length > base && G.chess.turn() !== G.color) G.chess.undo();
     G.viewPly = null;
     saveGame();
     renderGame(false);
@@ -481,7 +485,9 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     if (G.viewPly === null) { const w = $('#view-spielen .sheet-wrap'); w.scrollTop = w.scrollHeight; }
     else $('#sheet .cur')?.scrollIntoView({ block: 'nearest' });
     $('#btn-analyse').hidden = !G.result || !hist.length;
-    $('#btn-undo').disabled = !hist.length && !G.result;
+    $('#btn-undo').disabled = !hist.slice(G.preset || 0).some((m) => m.color === G.color) && !G.result;
+    $('#game-task').hidden = !G.task;
+    if (G.task) $('#game-task').innerHTML = `<b>Auftrag:</b> ${esc(G.task)}`;
     $('#btn-resign').disabled = !!G.result || !hist.length;
   }
 
@@ -553,8 +559,41 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   });
   learn.load();
 
+  // ---------- Eröffnungen (Block D) ----------
+  const openings = new Openings({
+    store, newBoard, rewards, settings,
+    startGame: ({ color, moves, task }) => { newGame({ color, level: adapt.level, moves, task }); location.hash = 'spielen'; },
+    openLesson: (id) => learn.openLesson(id),
+    onLeave: () => learn.showOverview(),
+    lessonTitle: (id) => (learn.index || []).find((x) => x.id === id)?.title || null,
+  });
+  learn.openings = openings;
+  openings.load().then(() => {
+    learn.renderOverview();
+    if (currentView === 'ueben') renderRepMode();
+    if (analysis.P) analysis.renderOpening();
+  });
+  // Karte „Repertoire-Training“ in Üben (F292)
+  function renderRepMode() {
+    const el = $('#rep-mode-state'); if (!el) return;
+    if (!openings.ready()) { el.innerHTML = '<p class="soon">wird geladen …</p>'; return; }
+    const d = openings.dueSummary();
+    if (!d.ids.length) {
+      el.innerHTML = '<p class="soon">Lege zuerst in Lernen → Block D eine Eröffnung als Hauptrepertoire fest.</p><button class="btn" type="button" data-rep-open>Zu den Eröffnungen</button>';
+      return;
+    }
+    const names = d.ids.map((id) => openings.data[id].title).join(', ');
+    el.innerHTML = `<p class="soon">${esc(STATUS.haupt)}: ${esc(names)}</p><p>${d.due ? `<b>${d.due} ${d.due === 1 ? 'Zug' : 'Züge'} fällig</b>` : 'Keine Wiederholung fällig'}${d.fresh ? ` · ${d.fresh} neue Züge` : ''}</p>` +
+      (d.due || d.fresh ? '<button class="btn primary" type="button" data-rep-start>Training starten</button>' : '');
+  }
+  $('#rep-mode').addEventListener('click', (e) => {
+    if (e.target.closest('[data-rep-start]')) { location.hash = 'lernen'; openings.startGlobalDrill(); }
+    if (e.target.closest('[data-rep-open]')) { location.hash = 'lernen'; learn.showOverview(); setTimeout(() => document.querySelector('[data-opening]')?.scrollIntoView({ block: 'center' }), 50); }
+  });
+
   // ---------- Nachanalyse (Abschnitt 6.3) ----------
   const analysis = new Analysis({ store, newBoard, getEngine: getAnEngine, claudeOn: () => settings.claude });
+  analysis.theory = (game) => openings.theoryHtml(game);
   analysis.onLesson = (id) => { location.hash = 'lernen'; learn.openLesson(id); };
   function openAnalysis(game, from) {
     analysis.from = from;
@@ -635,7 +674,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     document.querySelectorAll('main > .view').forEach((s) => { s.hidden = s.dataset.view !== currentView; });
     document.querySelectorAll('.nav a').forEach((a) => { if (a.dataset.view === currentView) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (currentView === 'fortschritt') renderProgress();
-    if (currentView === 'ueben') learn.enterTrain();
+    if (currentView === 'ueben') { learn.enterTrain(); renderRepMode(); }
   }
   window.addEventListener('hashchange', route);
 
