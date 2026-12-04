@@ -12,7 +12,7 @@ const kingCheck = (fen) => { const c = new Chess(fen); return c.inCheck() ? c.fi
 
 const BLOCKS = [
   ['A', 'Fundament', 'Kontrollblick, Grundtaktik, Mattbilder, Eröffnungsgrundsätze, Bauernendspiele', 'entfällt – Block A frischt auf', 12],
-  ['B', 'Taktik', 'Ablenkung, Hinlenkung, Überlastung, Grundreihenmatt, Zwischenzug, Matt in zwei und drei Zügen', 'Räumung, Verstellung, Röntgenangriff, Desperado, typische Opfer, Visualisierung', 15],
+  ['B', 'Taktik', 'Ablenkung, Hinlenkung, Überlastung, Grundreihenmatt, Zwischenzug, Matt in zwei und drei Zügen', 'Räumung, Verstellung, Röntgenangriff, stille Züge, typische Opfer, Desperado und Pattfalle, Visualisierung', 15],
   ['C', 'Strategie', 'Figurenaktivität, Läufer, offene Linien, Vorposten, Bauernschwächen, Königssicherheit', 'Ungleichgewichte, Bauernstrukturen wie Karlsbad und Igel, Prophylaxe, Blockade', 17],
   ['D', 'Eröffnungen', 'Startrepertoire: Damengambit, 1. … e5, abgelehntes Damengambit', 'Kompendium mit rund 30 Eröffnungen', 0],
   ['E', 'Endspiel', 'Lucena, Philidor, aktiver Turm, Turm hinter dem Freibauern, Bauernmehrheit', 'Dreiecksmanöver, Vančura-Stellung, Festungen', 11],
@@ -116,12 +116,14 @@ export class Learn {
     const st = this.lessonStates();
     $('#blocks').innerHTML = BLOCKS.map(([l, t, a, v, n]) => {
       const ls = lessonsByBlock(l);
-      const items = l === 'D' && this.openings ? this.openings.listItems(!this.aDone && !this.openings.index?.some((o) => this.openings.status(o.id))) : ls.map((x) => {
+      const items = l === 'D' && this.openings ? this.openings.listItems(!this.aDone && !this.openings.index?.some((o) => this.openings.status(o.id))) : ls.map((x, i) => {
         const p = this.progress.lessons[x.id]; const s = st[x.id];
         let tag = p?.passed ? starsSvg(p.stars, 16) : (d && rec[x.area] ? '<span class="chip warn">empfohlen</span>' : (d && rec[x.area] === false && l === 'A' ? '<span class="chip okc">sicher</span>' : ''));
         if (!p?.passed && s.next) tag = '<span class="chip next">als Nächstes</span>' + tag;
         if (s.locked) tag = '<span class="lock" aria-hidden="true">🔒</span>';
-        return `<li><button type="button" class="lesson-link${s.locked ? ' locked' : ''}" data-lesson="${x.id}"${s.locked ? ` data-locked="${esc(s.why)}"` : ''}><span>${esc(x.title)}${s.locked ? '<small class="sr-only"> – noch gesperrt</small>' : ''}</span>${tag}</button></li>`;
+        // Trennzeile vor der ersten Lektion der Vertiefungsstufe
+        const sep = x.stage === 'vertiefung' && ls[i - 1]?.stage !== 'vertiefung' ? '<li class="stage-sep" aria-hidden="true">Vertiefung</li>' : '';
+        return `${sep}<li><button type="button" class="lesson-link${s.locked ? ' locked' : ''}" data-lesson="${x.id}"${s.locked ? ` data-locked="${esc(s.why)}"` : ''}><span>${esc(x.title)}${s.locked ? '<small class="sr-only"> – noch gesperrt</small>' : ''}${x.stage === 'vertiefung' ? '<small class="sr-only"> (Vertiefung)</small>' : ''}</span>${tag}</button></li>`;
       }).join('');
       return `<article class="block panel">
         <div class="block-head"><span class="letter">${l}</span><h3>${esc(t)}</h3></div>

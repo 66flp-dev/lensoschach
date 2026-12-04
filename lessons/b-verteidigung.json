@@ -1,0 +1,158 @@
+{
+ "id": "b-verteidigung",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Verteidigen: Desperado und Pattfalle",
+ "goals": [
+  "Eine ohnehin verlorene Figur noch teuer verkaufen (Desperado)",
+  "In verlorenen Stellungen Pattfallen und Dauerschach suchen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Desperado: Eine Figur ist ohnehin verloren. Bevor sie fällt, schlägt sie noch so viel wie möglich. Prüfe deshalb vor jedem Zurückschlagen, ob eine eigene Figur hängt."
+   ],
+   "fen": "4r1k1/4qpp1/pp1p1B1p/3P1B2/2P5/3n4/PP4PP/5RK1 w - - 0 27",
+   "arrows": [
+    [
+     "f6",
+     "e7"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Pattfalle: Kann der eigene König nicht mehr ziehen und hat man sonst keine Züge, ist es Patt, sobald die letzte bewegliche Figur verschwindet. Ein Turm, der unablässig Schach gibt, ist dann nicht zu schlagen – nimmt der Gegner ihn, ist es Patt."
+   ],
+   "fen": "1k6/2R5/8/8/6q1/7p/7P/7K w - - 0 1",
+   "marks": [
+    "h1",
+    "h2"
+   ],
+   "arrows": [
+    [
+     "c7",
+     "b7"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Merke: In verlorenen Stellungen nicht aufgeben, sondern Rettungen suchen – Patt, Dauerschach, Festung, Gegenangriff. Laut Endspieltabelle hält hier nur Tb7+ das Remis."
+   ],
+   "fen": "1k6/2R5/8/8/6q1/7p/7P/7K w - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Schwarz hat eine Dame mehr – aber der weiße König kann nicht ziehen.",
+  "fen": "1k6/2R5/8/8/6q1/7p/7P/7K w - - 0 1",
+  "moves": [
+   {
+    "san": "Rb7+",
+    "text": "Der Turm gibt Schach. Nimmt der König, ist es Patt."
+   },
+   {
+    "san": "Ka8",
+    "text": "Schwarz weicht aus."
+   },
+   {
+    "san": "Ra7+",
+    "text": "Wieder Schach."
+   },
+   {
+    "san": "Kxa7",
+    "text": "Schwarz schlägt – Patt. Weiß hat keinen Zug mehr, die Partie endet remis."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "4r1k1/4qpp1/pp1p1B1p/3P1B2/2P5/3n4/PP4PP/5RK1 w - - 0 27",
+   "pre": {
+    "fen": "4r1k1/4qpp1/pp1p1B1p/2nP1B2/2P5/3Q4/PP4PP/5RK1 b - - 0 26",
+    "from": "c5",
+    "to": "d3"
+   },
+   "line": [
+    "f6e7",
+    "e8e7",
+    "f5d3"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "0caHa",
+    "rating": 1170,
+    "themes": [
+     "intermezzo"
+    ]
+   },
+   "hints": [
+    "Dein Läufer f6 ist angegriffen. Kann er vorher noch etwas schlagen?"
+   ],
+   "success": "Lxe7! Der Läufer f6 war ohnehin verloren – also nimmt er vorher die Dame. Nach … Txe7 schlägt Lxd3 den Springer zurück."
+  },
+  {
+   "type": "line",
+   "fen": "8/6k1/3B2p1/2p5/1p2N1PP/pP2K3/1r6/8 w - - 2 44",
+   "pre": {
+    "fen": "8/6k1/3B2p1/2p5/1p2N1PP/pP2K3/r7/8 b - - 1 43",
+    "from": "a2",
+    "to": "b2"
+   },
+   "line": [
+    "d6e5",
+    "g7f7",
+    "e5b2",
+    "a3b2",
+    "e4d2"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "Q73jX",
+    "rating": 1394,
+    "themes": [
+     "defensiveMove",
+     "fork",
+     "master"
+    ]
+   },
+   "hints": [
+    "Gewinne den Turm mit Schach – und denk dann an den Bauern b2."
+   ],
+   "success": "Le5+ gewinnt mit Schach den Turm b2. Nach … axb2 hält Sd2 den Bauern auf, denn der Springer deckt b1."
+  },
+  {
+   "type": "move",
+   "fen": "1k6/2R5/8/8/6q1/7p/7P/7K w - - 0 1",
+   "solutions": [
+    "c7b7"
+   ],
+   "prompt": "Weiß am Zug. Schwarz droht matt. Nur ein Zug rettet das Remis.",
+   "hints": [
+    "Dein König kann nicht ziehen. Was passiert, wenn dein Turm verschwindet?"
+   ],
+   "success": "Tb7+! Der Turm gibt Schach um Schach; schlägt der König ihn, ist es Patt. Laut Endspieltabelle hält nur dieser Zug das Remis."
+  },
+  {
+   "type": "choice",
+   "fen": "1k6/2R5/8/8/6q1/7p/7P/7K w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Nach Patt, Dauerschach und Figuren, die vor ihrem Fall noch etwas schlagen können",
+    "Nach der schnellsten Möglichkeit aufzugeben",
+    "Nur nach Bauernzügen"
+   ],
+   "prompt": "Du stehst auf Verlust. Wonach suchst du?",
+   "success": "Richtig. Gerade gegen einen siegessicheren Gegner wirken solche Rettungen oft."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "6k1/5R2/8/8/1q6/p7/P7/K7 w - - 0 1",
+  "goal": "hold",
+  "limit": 10,
+  "text": "Weiß am Zug. Dieselbe Rettung auf der anderen Seite: Halte 10 Züge lang das Remis."
+ }
+}

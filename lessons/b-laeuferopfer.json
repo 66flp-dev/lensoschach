@@ -1,0 +1,222 @@
+{
+ "id": "b-laeuferopfer",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Das Läuferopfer auf h7",
+ "goals": [
+  "Die Voraussetzungen für das Läuferopfer auf h7 kennen",
+  "Das Doppelläuferopfer verstehen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Das Läuferopfer auf h7: Der Läufer schlägt mit Schach auf h7, der König nimmt, und Dame und Springer greifen an. Typisch ist Lxh7+ Kxh7, dann Sg5+ und Dh5 – oder umgekehrt."
+   ],
+   "fen": "r4rk1/1pqbnppp/2n1p3/3pP1Q1/8/b1BB1N2/2P2PPP/RR4K1 w - - 6 17",
+   "arrows": [
+    [
+     "d3",
+     "h7"
+    ],
+    [
+     "f3",
+     "g5"
+    ],
+    [
+     "g5",
+     "h5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Es funktioniert meist nur, wenn kein schwarzer Springer auf f6 steht, der weiße Springer nach g5 und die Dame nach h5 kommt – und der schwarze König nicht einfach entkommt. Prüfe die Folge immer bis zum Ende."
+   ],
+   "fen": "r4rk1/1pqbnppp/2n1p3/3pP1Q1/8/b1BB1N2/2P2PPP/RR4K1 w - - 6 17",
+   "marks": [
+    "f6",
+    "g5",
+    "h5"
+   ]
+  },
+  {
+   "text": [
+    "Noch weiter geht das Doppelläuferopfer: Nach Lxh7+ opfert der zweite Läufer auf g7. Damit fällt die ganze Bauerndeckung des Königs. Berühmt ist die Partie Lasker – Bauer, Amsterdam 1889."
+   ],
+   "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+   "arrows": [
+    [
+     "d3",
+     "h7"
+    ],
+    [
+     "e5",
+     "g7"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Lasker – Bauer, Amsterdam 1889. Weiß am Zug: das berühmte Doppelläuferopfer.",
+  "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+  "moves": [
+   {
+    "san": "Bxh7+",
+    "text": "Das erste Läuferopfer."
+   },
+   {
+    "san": "Kxh7",
+    "text": ""
+   },
+   {
+    "san": "Qxh5+",
+    "text": "Die Dame holt den Springer zurück – mit Schach."
+   },
+   {
+    "san": "Kg8",
+    "text": ""
+   },
+   {
+    "san": "Bxg7",
+    "text": "Das zweite Läuferopfer reißt die letzte Deckung weg."
+   },
+   {
+    "san": "Kxg7",
+    "text": ""
+   },
+   {
+    "san": "Qg4+",
+    "text": ""
+   },
+   {
+    "san": "Kh7",
+    "text": ""
+   },
+   {
+    "san": "Rf3",
+    "text": "Der Turm kommt über die 3. Reihe nach h3. Um nicht mattgesetzt zu werden, muss Schwarz bald die Dame geben."
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Rh3+",
+    "text": ""
+   },
+   {
+    "san": "Qh6",
+    "text": "Schwarz muss die Dame geben."
+   },
+   {
+    "san": "Rxh6+",
+    "text": ""
+   },
+   {
+    "san": "Kxh6",
+    "text": ""
+   },
+   {
+    "san": "Qd7",
+    "text": "Doppelangriff auf beide Läufer."
+   },
+   {
+    "san": "Bf6",
+    "text": ""
+   },
+   {
+    "san": "Qxb7",
+    "text": "Weiß gewinnt einen Läufer und steht klar auf Gewinn."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r4rk1/1pqbnppp/2n1p3/3pP1Q1/8/b1BB1N2/2P2PPP/RR4K1 w - - 6 17",
+   "pre": {
+    "fen": "r1b2rk1/1pq1nppp/2n1p3/3pP1Q1/8/b1BB1N2/2P2PPP/RR4K1 b - - 5 16",
+    "from": "c8",
+    "to": "d7"
+   },
+   "line": [
+    "d3h7",
+    "g8h7",
+    "g5h5",
+    "h7g8",
+    "f3g5"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "7Jn7C",
+    "rating": 1623,
+    "themes": [
+     "attraction",
+     "greek",
+     "kingsideAttack",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Kein Springer auf f6 – Zeit für das klassische Opfer."
+   ],
+   "success": "Lxh7+ Kxh7 Dh5+ Kg8 Sg5 – Dame und Springer greifen h7 an, und Matt droht."
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/pb1p1ppp/2p1p3/4q3/5R2/1P1B2Q1/2P3PP/5R1K w - - 5 21",
+   "pre": {
+    "fen": "r1b2rk1/p2p1ppp/2p1p3/4q3/5R2/1P1B2Q1/2P3PP/5R1K b - - 4 20",
+    "from": "c8",
+    "to": "b7"
+   },
+   "line": [
+    "d3h7",
+    "g8h7",
+    "f4h4",
+    "h7g8",
+    "g3e5"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "QAqMt",
+    "rating": 1485,
+    "themes": [
+     "attraction",
+     "discoveredAttack",
+     "greek",
+     "kingsideAttack",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Der König auf h7 steht einem Turmschach im Weg – und die Dame e5 hängt dann."
+   ],
+   "success": "Lxh7+! lockt den König nach h7. Th4+ kommt dann mit Schach und öffnet die Diagonale g3–e5: Die schwarze Dame fällt."
+  },
+  {
+   "type": "choice",
+   "fen": "r4rk1/1pqbnppp/2n1p3/3pP1Q1/8/b1BB1N2/2P2PPP/RR4K1 w - - 6 17",
+   "answer": 0,
+   "options": [
+    "Kein schwarzer Springer auf f6, der weiße Springer kann nach g5, die Dame nach h5",
+    "Der schwarze König steht noch in der Mitte",
+    "Beide weißen Türme stehen auf der h-Linie"
+   ],
+   "prompt": "Wann klappt das Läuferopfer auf h7 typischerweise?",
+   "success": "Richtig. Fehlt eine dieser Voraussetzungen, musst du besonders genau rechnen – sonst ist der Läufer einfach weg."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "rn1q1rk1/1bp1nppp/1p6/p2pQ3/P7/2PB1N2/2P2PPP/R1B1K2R w KQ - 1 12",
+  "source": {
+   "id": "A4PCh"
+  },
+  "goal": "gain",
+  "target": 3,
+  "limit": 12,
+  "text": "Weiß am Zug. Greif mit dem Läuferopfer an und gewinne mindestens 3 Punkte Material mehr, als du jetzt hast."
+ }
+}

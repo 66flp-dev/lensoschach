@@ -1,0 +1,139 @@
+{
+ "id": "b-verstellung",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Verstellung",
+ "goals": [
+  "Verteidigungslinien des Gegners unterbrechen",
+  "Verstellung mit Schach oder Angriff kombinieren"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Verstellung heißt: Eine Figur stellt sich zwischen eine gegnerische Figur und das, was sie deckt. Die Deckung ist unterbrochen, und das Ziel fällt."
+   ],
+   "fen": "5rk1/1p3ppp/p7/3nB3/3P4/3B1q1P/PPP5/4R1KR w - - 4 22",
+   "arrows": [
+    [
+     "f3",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Hier deckt die schwarze Dame f3 den Springer d5 über e4. Ein weißer Läufer auf e4 unterbricht diese Linie – und greift zugleich die Dame an."
+   ],
+   "fen": "5rk1/1p3ppp/p7/3nB3/3P4/3B1q1P/PPP5/4R1KR w - - 4 22",
+   "marks": [
+    "e4",
+    "d5"
+   ]
+  },
+  {
+   "text": [
+    "Besonders stark ist die Verstellung mit Schach oder Angriff: Der Gegner hat keine Zeit, die Deckung wiederherzustellen."
+   ],
+   "fen": "5rk1/1p3ppp/p7/3nB3/3P4/3B1q1P/PPP5/4R1KR w - - 4 22"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Die Dame f3 deckt den Springer d5.",
+  "fen": "5rk1/1p3ppp/p7/3nB3/3P4/3B1q1P/PPP5/4R1KR w - - 4 22",
+  "moves": [
+   {
+    "san": "Be4",
+    "text": "Der Läufer verstellt die Diagonale f3–d5 und greift die Dame an."
+   },
+   {
+    "san": "Qh5",
+    "text": "Die Dame muss weichen."
+   },
+   {
+    "san": "Bxd5",
+    "text": "Der Springer ist nicht mehr gedeckt."
+   }
+  ],
+  "source": {
+   "id": "T2wjC"
+  }
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "4rr2/pbp1Npbk/1p1p4/6B1/8/1PPP3P/1P4P1/R4RK1 b - - 0 23",
+   "pre": {
+    "fen": "4rr2/pbp1Npbk/1p1p4/6B1/8/1P1P3P/1PP3P1/R4RK1 w - - 1 23",
+    "from": "c2",
+    "to": "c3"
+   },
+   "line": [
+    "f7f6",
+    "g5f4",
+    "e8e7"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "iMCFE",
+    "rating": 1304,
+    "themes": [
+     "interference"
+    ]
+   },
+   "hints": [
+    "Wer deckt den weißen Springer e7 – und wie kannst du die Linie unterbrechen?"
+   ],
+   "success": "… f6! greift den Läufer an und verstellt ihm die Diagonale zum Springer e7. Weicht der Läufer aus, fällt der Springer."
+  },
+  {
+   "type": "line",
+   "fen": "7r/p3Q3/1p3np1/2p3k1/3q4/5PK1/PP4P1/4R3 w - - 4 34",
+   "pre": {
+    "fen": "7r/p3Q3/1p3np1/2pq2k1/8/5PK1/PP4P1/4R3 b - - 3 33",
+    "from": "d5",
+    "to": "d4"
+   },
+   "line": [
+    "e1e5",
+    "g5h6",
+    "e7f6"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "td4gF",
+    "rating": 1359,
+    "themes": [
+     "deflection",
+     "interference"
+    ]
+   },
+   "hints": [
+    "Die Dame d4 deckt den Springer f6. Gibt es ein Schach, das diese Linie unterbricht?"
+   ],
+   "success": "Te5+! gibt Schach und verstellt der Dame d4 die Diagonale zum Springer f6. Nach … Kh6 fällt der Springer."
+  },
+  {
+   "type": "choice",
+   "fen": "5rk1/1p3ppp/p7/3nB3/3P4/3B1q1P/PPP5/4R1KR w - - 4 22",
+   "answer": 0,
+   "options": [
+    "Eine Figur wird zwischen eine gegnerische Figur und das, was sie deckt, gestellt",
+    "Eine Figur wird gegen eine stärkere getauscht",
+    "Ein Bauer blockiert einen Freibauern"
+   ],
+   "prompt": "Was ist eine Verstellung?",
+   "success": "Richtig. Achte auf Figuren, die über eine lange Linie decken – sie sind verwundbar."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "2r1kb1r/ppQ1pppp/5n2/3P1b2/4q3/1P6/P2B1PPP/n2K1BNR w k - 1 13",
+  "source": {
+   "id": "QljPh"
+  },
+  "goal": "mate",
+  "limit": 6,
+  "text": "Weiß am Zug. Setze in höchstens 6 Zügen matt. Tipp: Zwinge Schwarz, sich selbst eine Linie zu verstellen."
+ }
+}

@@ -209,6 +209,94 @@
   ]
  },
  {
+  "id": "b-raeumung",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Räumung und Linienöffnung",
+  "goals": [
+   "Felder und Linien für die eigenen Figuren freimachen",
+   "Räumungsopfer mit Tempo erkennen"
+  ]
+ },
+ {
+  "id": "b-verstellung",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Verstellung",
+  "goals": [
+   "Verteidigungslinien des Gegners unterbrechen",
+   "Verstellung mit Schach oder Angriff kombinieren"
+  ]
+ },
+ {
+  "id": "b-roentgen",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Der Röntgenangriff",
+  "goals": [
+   "Linienfiguren erkennen, die durch eine andere Figur hindurch wirken",
+   "Röntgenangriffe in Matt- und Abtauschkombinationen nutzen"
+  ]
+ },
+ {
+  "id": "b-stille-zuege",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Stille Züge",
+  "goals": [
+   "Stille Züge in Kombinationen finden",
+   "Bei der Zugsuche nicht nur Schachs und Schlagzüge prüfen"
+  ]
+ },
+ {
+  "id": "b-laeuferopfer",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Das Läuferopfer auf h7",
+  "goals": [
+   "Die Voraussetzungen für das Läuferopfer auf h7 kennen",
+   "Das Doppelläuferopfer verstehen"
+  ]
+ },
+ {
+  "id": "b-opfer",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Opfer auf f7 und das Qualitätsopfer",
+  "goals": [
+   "Den schwachen Punkt f7 (f2) angreifen",
+   "Mit dem Qualitätsopfer den König freilegen"
+  ]
+ },
+ {
+  "id": "b-verteidigung",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Verteidigen: Desperado und Pattfalle",
+  "goals": [
+   "Eine ohnehin verlorene Figur noch teuer verkaufen (Desperado)",
+   "In verlorenen Stellungen Pattfallen und Dauerschach suchen"
+  ]
+ },
+ {
+  "id": "b-visualisierung",
+  "block": "B",
+  "stage": "vertiefung",
+  "area": "T",
+  "title": "Visualisierung: Rechnen ohne Ziehen",
+  "goals": [
+   "Zugfolgen im Kopf vorausberechnen",
+   "Die Stellung nach mehreren Zügen richtig vor Augen haben"
+  ]
+ },
+ {
   "id": "c-offene-linie",
   "block": "C",
   "stage": "aufbau",

@@ -268,6 +268,8 @@ legend { font-weight: 600; margin-bottom: 6px; }
 .chip.warn { background: var(--warn-bg); color: var(--warn-ink); }
 .chip.okc { background: var(--ok-bg); color: var(--good); }
 .lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lesson-list .stage-sep { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.lesson-list .stage-sep::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .lesson-link { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); color: var(--ink); font: 600 15px var(--body); text-align: left; cursor: pointer; }
 .lesson-link:hover { border-color: var(--accent); }
 .lesson-link:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

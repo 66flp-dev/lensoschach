@@ -1,0 +1,166 @@
+{
+ "id": "b-visualisierung",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Visualisierung: Rechnen ohne Ziehen",
+ "goals": [
+  "Zugfolgen im Kopf vorausberechnen",
+  "Die Stellung nach mehreren Zügen richtig vor Augen haben"
+ ],
+ "explain": [
+  {
+   "text": [
+    "In der Partie darfst du die Figuren nicht ziehen, während du rechnest. Visualisierung heißt: Du stellst dir die Stellung nach mehreren Zügen vor und prüfst sie dort."
+   ],
+   "fen": "3r3r/pk3p2/1p2p3/6Q1/8/P1P5/4nPPP/R4R1K b - - 0 22",
+   "orientation": "b"
+  },
+  {
+   "text": [
+    "Hilfen: Sag dir die Züge innerlich vor. Setze jede gezogene Figur bewusst auf ihr neues Feld. Frage nach jedem Zug: Welche Linien sind jetzt offen, wo steht der König, welche Felder deckt er noch?"
+   ],
+   "fen": "3r3r/pk3p2/1p2p3/6Q1/8/P1P5/4nPPP/R4R1K b - - 0 22",
+   "orientation": "b"
+  },
+  {
+   "text": [
+    "Übe mit kurzen Folgen und steigere dich: erst zwei Halbzüge, dann vier. In den Übungen bleibt das Brett stehen – die Folge spielt sich nur in deinem Kopf ab."
+   ],
+   "fen": "3r3r/pk3p2/1p2p3/6Q1/8/P1P5/4nPPP/R4R1K b - - 0 22",
+   "orientation": "b"
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Erst im Kopf rechnen, dann ziehen: ein Matt in drei Zügen.",
+  "fen": "3r3r/pk3p2/1p2p3/6Q1/8/P1P5/4nPPP/R4R1K b - - 0 22",
+  "moves": [
+   {
+    "san": "Rxh2+",
+    "text": "Das Opfer öffnet die h-Linie."
+   },
+   {
+    "san": "Kxh2",
+    "text": ""
+   },
+   {
+    "san": "Rh8+",
+    "text": "Der zweite Turm kommt mit Schach."
+   },
+   {
+    "san": "Qh4",
+    "text": "Weiß kann nur dazwischenziehen."
+   },
+   {
+    "san": "Rxh4#",
+    "text": "Matt – der Springer e2 deckt g1."
+   }
+  ],
+  "source": {
+   "id": "Z6pek"
+  },
+  "orientation": "b"
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "1r5k/r2p1p2/2p2p2/4p2p/4P3/2PP2Pq/P2Q1P2/1R4K1 w - - 0 25",
+   "source": {
+    "id": "tgAAi"
+   },
+   "prompt": "Weiß am Zug. Stell dir die Folge vor, ohne zu ziehen: Dh6+, … Kg8. Welcher Zug setzt danach matt?",
+   "options": [
+    "Txb8",
+    "Dg6",
+    "Dh7"
+   ],
+   "answer": 0,
+   "hints": [
+    "Stell die gezogenen Figuren im Kopf auf ihre neuen Felder. Welche Linien sind jetzt offen?"
+   ],
+   "success": "Richtig: Txb8# ist matt."
+  },
+  {
+   "type": "choice",
+   "fen": "b4rk1/5pp1/p3p1Np/1pQ5/1Pp1q3/7P/6RK/8 w - - 4 42",
+   "source": {
+    "id": "Wjft4"
+   },
+   "prompt": "Weiß am Zug. Stell dir die Folge vor, ohne zu ziehen: Dxf8+, … Kh7. Welcher Zug setzt danach matt?",
+   "options": [
+    "Dg8",
+    "Dh8",
+    "Dxg7"
+   ],
+   "answer": 1,
+   "hints": [
+    "Stell die gezogenen Figuren im Kopf auf ihre neuen Felder. Welche Linien sind jetzt offen?"
+   ],
+   "success": "Richtig: Dh8# ist matt."
+  },
+  {
+   "type": "choice",
+   "fen": "1r4k1/p1p1bppp/b2p4/6P1/n2NPP1P/2B5/1NKQ3R/q2R4 b - - 11 27",
+   "source": {
+    "id": "ZztCo"
+   },
+   "prompt": "Schwarz am Zug. Stell dir die Folge vor, ohne zu ziehen: Txb2+, … Lxb2. Welcher Zug setzt danach matt?",
+   "options": [
+    "Db1",
+    "Dc1",
+    "Dxb2"
+   ],
+   "answer": 2,
+   "hints": [
+    "Stell die gezogenen Figuren im Kopf auf ihre neuen Felder. Welche Linien sind jetzt offen?"
+   ],
+   "success": "Richtig: Dxb2# ist matt."
+  },
+  {
+   "type": "choice",
+   "fen": "3Q4/5rkp/3p2p1/2p5/1p1qPp2/1P1P1P1R/r1P1K1P1/2R5 w - - 5 32",
+   "source": {
+    "id": "1zx3Y"
+   },
+   "prompt": "Weiß am Zug. Stell dir die Folge vor, ohne zu ziehen: Txh7+, … Kxh7, Th1+, … Kg7. Welcher Zug setzt danach matt?",
+   "options": [
+    "Dh8",
+    "Df8",
+    "Dg8"
+   ],
+   "answer": 0,
+   "hints": [
+    "Stell die gezogenen Figuren im Kopf auf ihre neuen Felder. Welche Linien sind jetzt offen?"
+   ],
+   "success": "Richtig: Dh8# ist matt."
+  },
+  {
+   "type": "choice",
+   "fen": "2r5/2r2p1k/p1q2Qp1/4R1Rp/7P/5P2/5P2/5K2 w - - 0 33",
+   "source": {
+    "id": "MZZdi"
+   },
+   "prompt": "Weiß am Zug. Stell dir die Folge vor, ohne zu ziehen: Txh5+, … gxh5, Txh5+, … Kg8. Welcher Zug setzt danach matt?",
+   "options": [
+    "Dd8",
+    "Dg7",
+    "Th8"
+   ],
+   "answer": 2,
+   "hints": [
+    "Stell die gezogenen Figuren im Kopf auf ihre neuen Felder. Welche Linien sind jetzt offen?"
+   ],
+   "success": "Richtig: Th8# ist matt."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "r4rk1/1p3ppp/p7/3N4/4Pp2/4Q2R/PPq3PP/6K1 w - - 0 22",
+  "source": {
+   "id": "RX7U0"
+  },
+  "goal": "mate",
+  "limit": 7,
+  "text": "Weiß am Zug. Rechne die Folge erst ganz im Kopf, dann zieh: Setze in höchstens 7 Zügen matt."
+ }
+}

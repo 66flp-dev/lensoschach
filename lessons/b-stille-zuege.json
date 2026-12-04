@@ -1,0 +1,145 @@
+{
+ "id": "b-stille-zuege",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Stille Züge",
+ "goals": [
+  "Stille Züge in Kombinationen finden",
+  "Bei der Zugsuche nicht nur Schachs und Schlagzüge prüfen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein stiller Zug gibt kein Schach und schlägt nichts – und schafft trotzdem eine Drohung, die der Gegner nicht mehr abwehren kann.",
+    "Gerade weil er unscheinbar ist, wird er leicht übersehen: beim Rechnen wie beim Verteidigen."
+   ],
+   "fen": "8/8/8/r7/2P5/3P2k1/6p1/3R2K1 b - - 1 51",
+   "orientation": "b"
+  },
+  {
+   "text": [
+    "Hier hat Schwarz kein Schach, das matt setzt. Der stille Turmzug nach h5 droht aber Th1 matt – und Weiß kann es nicht verhindern."
+   ],
+   "fen": "8/8/8/r7/2P5/3P2k1/6p1/3R2K1 b - - 1 51",
+   "orientation": "b",
+   "arrows": [
+    [
+     "a5",
+     "h5"
+    ],
+    [
+     "h5",
+     "h1"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Merke für den Kontrollblick: Erst Schachs, Schlagzüge und Drohungen – dann noch die Frage: Gibt es einen ruhigen Zug, der alles entscheidet?"
+   ],
+   "fen": "8/8/8/r7/2P5/3P2k1/6p1/3R2K1 b - - 1 51",
+   "orientation": "b"
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Kein Schach führt zum Ziel – ein stiller Zug schon.",
+  "fen": "8/8/8/r7/2P5/3P2k1/6p1/3R2K1 b - - 1 51",
+  "moves": [
+   {
+    "san": "Rh5",
+    "text": "Der stille Zug: Th1 matt droht."
+   },
+   {
+    "san": "d4",
+    "text": "Weiß hat keine Abwehr."
+   },
+   {
+    "san": "Rh1#",
+    "text": "Matt."
+   }
+  ],
+  "source": {
+   "id": "89OlB"
+  }
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "7k/3P3p/1p2B1p1/2p1p3/3rP3/p3K2P/8/8 w - - 0 44",
+   "pre": {
+    "fen": "7k/3P3p/1p2B1p1/2p1p3/p2rP3/4K2P/8/8 b - - 1 43",
+    "from": "a4",
+    "to": "a3"
+   },
+   "line": [
+    "e6d5",
+    "d4d5",
+    "e4d5"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "yIu8E",
+    "rating": 1325,
+    "themes": [
+     "master",
+     "quietMove"
+    ]
+   },
+   "hints": [
+    "Wie stoppst du den Turm und den a-Bauern zugleich?"
+   ],
+   "success": "Ld5! verstellt dem Turm die d-Linie und hält zugleich den a-Bauern auf, denn der Läufer deckt a2. Nach … Txd5 exd5 läuft der d-Bauer durch."
+  },
+  {
+   "type": "line",
+   "fen": "4q1k1/5pp1/4p3/2p3P1/3p4/1p3P1R/P1P3P1/2KR4 w - - 0 31",
+   "pre": {
+    "fen": "4q1k1/5pp1/4p3/2p3P1/p2p4/1P3P1R/P1P3P1/2KR4 b - - 1 30",
+    "from": "a4",
+    "to": "b3"
+   },
+   "line": [
+    "d1h1",
+    "f7f6",
+    "h3h8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "rbivE",
+    "rating": 1579,
+    "themes": [
+     "queenRookEndgame",
+     "quietMove"
+    ]
+   },
+   "hints": [
+    "Kein Schach – aber ein zweiter Turm würde helfen."
+   ],
+   "success": "Tdh1! verdoppelt die Türme auf der h-Linie. Ein stiller Zug – den Einbruch auf h8 kann Schwarz nicht mehr abwehren."
+  },
+  {
+   "type": "choice",
+   "fen": "8/8/8/r7/2P5/3P2k1/6p1/3R2K1 b - - 1 51",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "Ein Zug ohne Schach und ohne Schlagen, der trotzdem eine unabwehrbare Drohung schafft",
+    "Ein Zug, bei dem man nichts riskiert",
+    "Ein Zug, der den eigenen König in Sicherheit bringt"
+   ],
+   "prompt": "Was ist ein stiller Zug in einer Kombination?",
+   "success": "Genau. Prüfe beim Rechnen auch solche ruhigen Züge – der Gegner tut es oft nicht."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/8/4p3/5pp1/PpP1k2p/7P/3K2P1/8 w - - 0 38",
+  "source": {
+   "id": "icYBZ"
+  },
+  "goal": "promote",
+  "limit": 10,
+  "text": "Weiß am Zug. Mach einen Bauern zur Dame. Der erste Zug ist ruhig – aber entscheidend."
+ }
+}

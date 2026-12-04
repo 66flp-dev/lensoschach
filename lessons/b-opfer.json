@@ -1,0 +1,164 @@
+{
+ "id": "b-opfer",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Opfer auf f7 und das Qualitätsopfer",
+ "goals": [
+  "Den schwachen Punkt f7 (f2) angreifen",
+  "Mit dem Qualitätsopfer den König freilegen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "In der Ausgangsstellung ist der Bauer f7 nur vom König gedeckt – bei Weiß ebenso f2. Steht der König noch auf e8, ist f7 oft ein Ziel für Läufer, Springer und Dame."
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "marks": [
+    "f7",
+    "f2"
+   ]
+  },
+  {
+   "text": [
+    "Ein Opfer auf f7 lockt den König heraus. Hier folgt nach Lxf7+ Kxf7 ein Abzugsschach durch die Dame f3, und der Läufer greift zugleich die Dame d4 an."
+   ],
+   "fen": "r3kb1r/pp2pppb/2p4p/7P/2BqnBP1/5Q2/PPP2P2/R3K1NR w KQkq - 0 14",
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ],
+    [
+     "f3",
+     "f7"
+    ],
+    [
+     "e5",
+     "d4"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Beim Qualitätsopfer gibt man einen Turm für eine Leichtfigur. Das lohnt sich, wenn danach der König offen steht oder Material zurückkommt."
+   ],
+   "fen": "r4rk1/pp3ppp/1qpn1b2/8/3P4/1P1Q3P/P1P3B1/RN3RK1 w - - 3 20",
+   "arrows": [
+    [
+     "f1",
+     "f6"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Das Opfer auf f7 mit Abzugsschach.",
+  "fen": "r3kb1r/pp2pppb/2p4p/7P/2BqnBP1/5Q2/PPP2P2/R3K1NR w KQkq - 0 14",
+  "moves": [
+   {
+    "san": "Bxf7+",
+    "text": "Das Opfer: Der König wird auf die f-Linie gelockt."
+   },
+   {
+    "san": "Kxf7",
+    "text": ""
+   },
+   {
+    "san": "Be5+",
+    "text": "Abzugsschach durch die Dame f3 – und der Läufer greift die Dame d4 an."
+   },
+   {
+    "san": "Nf6",
+    "text": "Schwarz muss das Schach abwehren."
+   },
+   {
+    "san": "Bxd4",
+    "text": "Die Dame fällt."
+   }
+  ],
+  "source": {
+   "id": "0YTZr"
+  }
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "r3k1nr/pb1p1p1p/2pP4/1p4p1/3P3q/1BP1pQ2/PP3P1P/R3K2R w KQkq - 0 17",
+   "pre": {
+    "fen": "r3k1nr/pb1p1p1p/2pP4/1p4p1/3P1p1q/1BP1BQ2/PP3P1P/R3K2R b KQkq - 3 16",
+    "from": "f4",
+    "to": "e3"
+   },
+   "line": [
+    "f3f7",
+    "e8d8",
+    "f7f8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "R8I0H",
+    "rating": 1385,
+    "themes": [
+     "attackingF2F7",
+     "mateIn2"
+    ]
+   },
+   "hints": [
+    "Welcher Bauer ist nur vom König gedeckt?"
+   ],
+   "success": "Dxf7+! Nach … Kd8 setzt Df8 matt – der Bauer d6 nimmt dem König die Felder c7 und e7."
+  },
+  {
+   "type": "line",
+   "fen": "r4rk1/pp3ppp/1qpn1b2/8/3P4/1P1Q3P/P1P3B1/RN3RK1 w - - 3 20",
+   "pre": {
+    "fen": "r2q1rk1/pp3ppp/2pn1b2/8/3P4/1P1Q3P/P1P3B1/RN3RK1 b - - 2 19",
+    "from": "d8",
+    "to": "b6"
+   },
+   "line": [
+    "f1f6",
+    "g7f6",
+    "d3g3",
+    "g8h8",
+    "g3d6"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "JCpSd",
+    "rating": 1269,
+    "themes": [
+     "fork",
+     "sacrifice"
+    ]
+   },
+   "hints": [
+    "Ein Turm für einen Läufer – und dann steht der König offen."
+   ],
+   "success": "Txf6! gibt die Qualität. Nach … gxf6 steht der König offen, Dg3+ gibt Schach, und Dxd6 holt den Springer: Weiß hat für den Turm zwei Leichtfiguren bekommen."
+  },
+  {
+   "type": "choice",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "answer": 0,
+   "options": [
+    "Weil er in der Ausgangsstellung nur vom König gedeckt ist",
+    "Weil er der wertvollste Bauer ist",
+    "Weil der Läufer ihn immer deckt"
+   ],
+   "prompt": "Warum ist f7 (bei Weiß f2) in der Eröffnung so oft ein Ziel?",
+   "success": "Genau. Erst nach der Rochade deckt ihn auch der Turm."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "3r3k/1p1r1p1n/2p4R/4q3/2p1P3/pPP2P2/P5QP/1K4R1 w - - 0 29",
+  "source": {
+   "id": "usLTL"
+  },
+  "goal": "mate",
+  "limit": 7,
+  "text": "Weiß am Zug. Setze in höchstens 7 Zügen matt. Tipp: Ein Qualitätsopfer öffnet die h-Linie."
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "id": "b-roentgen",
+ "block": "B",
+ "stage": "vertiefung",
+ "area": "T",
+ "title": "Der Röntgenangriff",
+ "goals": [
+  "Linienfiguren erkennen, die durch eine andere Figur hindurch wirken",
+  "Röntgenangriffe in Matt- und Abtauschkombinationen nutzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein Röntgenangriff: Eine Linienfigur wirkt durch eine andere Figur hindurch. Sobald diese Figur zieht oder geschlagen wird, ist die Wirkung da."
+   ],
+   "fen": "R2r2k1/5ppp/2Q5/6q1/3P4/P6P/r4P2/5n1K w - - 0 27",
+   "arrows": [
+    [
+     "a8",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Hier steht der weiße Turm a8 hinter dem schwarzen Turm d8. Schlägt der Turm d8 auf e8, rückt der Turm a8 nach – die 8. Reihe gehört Weiß."
+   ],
+   "fen": "R2r2k1/5ppp/2Q5/6q1/3P4/P6P/r4P2/5n1K w - - 0 27",
+   "marks": [
+    "a8",
+    "d8",
+    "e8"
+   ]
+  },
+  {
+   "text": [
+    "Röntgen gibt es auch beim Abtausch: Wer mehr Figuren hintereinander auf einer Linie hat, behält oft das letzte Wort."
+   ],
+   "fen": "R2r2k1/5ppp/2Q5/6q1/3P4/P6P/r4P2/5n1K w - - 0 27"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Die 8. Reihe ist das Ziel.",
+  "fen": "R2r2k1/5ppp/2Q5/6q1/3P4/P6P/r4P2/5n1K w - - 0 27",
+  "moves": [
+   {
+    "san": "Qe8+",
+    "text": "Die Dame opfert sich mit Schach."
+   },
+   {
+    "san": "Rxe8",
+    "text": "Der Turm d8 muss schlagen …"
+   },
+   {
+    "san": "Rxe8#",
+    "text": "… und der Turm a8 wirkt durch ihn hindurch: Matt auf der Grundreihe."
+   }
+  ],
+  "source": {
+   "id": "BFx0h"
+  }
+ },
+ "practice": [
+  {
+   "type": "line",
+   "fen": "R2q3k/5Qpp/1p6/2p5/2P5/1P5P/5PPK/3qr3 w - - 4 33",
+   "pre": {
+    "fen": "R6k/5Qpp/1p6/2p5/2Pq4/1P5P/5PPK/3qr3 b - - 3 32",
+    "from": "d4",
+    "to": "d8"
+   },
+   "line": [
+    "f7f8",
+    "d8f8",
+    "a8f8"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "Q6ckh",
+    "rating": 1281,
+    "themes": [
+     "backRankMate",
+     "mateIn2",
+     "xRayAttack"
+    ]
+   },
+   "hints": [
+    "Der Turm a8 steht hinter der schwarzen Dame."
+   ],
+   "success": "Df8+! Der Turm a8 wirkt durch die Dame d8 hindurch auf die 8. Reihe. Nach … Dxf8 setzt Txf8 matt."
+  },
+  {
+   "type": "line",
+   "fen": "2r3k1/pp3p1p/6p1/3p3P/3P4/q1rR4/PQ3PP1/1K5R w - - 0 24",
+   "pre": {
+    "fen": "2r3k1/pp3p1p/6p1/3p3P/2rP4/q1PR4/PQ3PP1/1K5R b - - 2 23",
+    "from": "c4",
+    "to": "c3"
+   },
+   "line": [
+    "b2a3",
+    "c3a3",
+    "d3a3"
+   ],
+   "prompt": "Weiß am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "Y7uR4",
+    "rating": 1459,
+    "themes": [
+     "xRayAttack"
+    ]
+   },
+   "hints": [
+    "Zähle die Figuren auf der 3. Reihe."
+   ],
+   "success": "Dxa3! Der Turm d3 wirkt durch den Turm c3 hindurch bis a3. Nach … Txa3 Txa3 hat Weiß einen Turm gewonnen."
+  },
+  {
+   "type": "line",
+   "fen": "4r2k/p5p1/1p4p1/8/1q6/8/P3R1QP/4R2K b - - 0 33",
+   "pre": {
+    "fen": "4r2k/p5p1/1p4p1/8/1q6/8/P1R1p1QP/4R2K w - - 2 33",
+    "from": "c2",
+    "to": "e2"
+   },
+   "line": [
+    "b4e1",
+    "e2e1",
+    "e8e1",
+    "g2g1",
+    "e1g1"
+   ],
+   "prompt": "Schwarz am Zug. Finde den stärksten Zug.",
+   "source": {
+    "id": "G4KzQ",
+    "rating": 1214,
+    "themes": [
+     "xRayAttack"
+    ]
+   },
+   "hints": [
+    "Der Turm e8 sieht durch den Turm e2 hindurch."
+   ],
+   "success": "… Dxe1+! Nach Txe1 Txe1+ Dg1 Txg1+ Kxg1 sind alle Figuren getauscht, und Schwarz hat im Bauernendspiel zwei Bauern mehr."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "3r2k1/2R1Ppbp/1p4p1/p5N1/6q1/8/PP1Q1PPP/6K1 b - - 0 24",
+  "source": {
+   "id": "hG8vc"
+  },
+  "goal": "mate",
+  "limit": 6,
+  "orientation": "b",
+  "text": "Schwarz am Zug. Setze in höchstens 6 Zügen matt – der Turm d8 wirkt durch eine Figur hindurch."
+ }
+}
