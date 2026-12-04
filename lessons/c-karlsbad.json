@@ -1,0 +1,194 @@
+{
+ "id": "c-karlsbad",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Karlsbader Struktur und Minoritätsangriff",
+ "goals": [
+  "Die Karlsbader Struktur erkennen",
+  "Den Minoritätsangriff als Plan einsetzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Nach 1. d4 d5 2. c4 e6 3. Sc3 Sf6 4. cxd5 exd5 entsteht die Karlsbader Struktur. Sie ist typisch für das Abtauschdamengambit.",
+    "Weiß hat die halboffene c-Linie, Schwarz die halboffene e-Linie."
+   ],
+   "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+   "marks": [
+    "c6",
+    "d5",
+    "d4",
+    "e3"
+   ]
+  },
+  {
+   "text": [
+    "Der Minoritätsangriff: Weiß schickt zwei Bauern (a und b) gegen drei schwarze (a, b und c) – mit b4, b5 und bxc6.",
+    "Ziel ist ein schwacher Bauer. Nimmt Schwarz mit dem b-Bauern auf c6 zurück, bleibt c6 rückständig auf der halboffenen c-Linie. Schlägt Schwarz auf b5 mit dem c-Bauern, wird d5 zum Isolani."
+   ],
+   "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+   "arrows": [
+    [
+     "b2",
+     "b4"
+    ],
+    [
+     "b4",
+     "b5"
+    ],
+    [
+     "b5",
+     "c6"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Schwarz sucht Gegenspiel am Königsflügel und im Zentrum: Figuren Richtung König, ein Springer auf e4, manchmal … f5.",
+    "Merke: Wer die Struktur kennt, kennt die Pläne – Weiß am Damenflügel, Schwarz am Königsflügel."
+   ],
+   "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+   "arrows": [
+    [
+     "f6",
+     "e4"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Abtauschdamengambit nach 11. Tab1: Der Turm steht schon hinter dem b-Bauern.",
+  "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 9 11",
+  "moves": [
+   {
+    "san": "Ng6",
+    "text": ""
+   },
+   {
+    "san": "b4",
+    "text": "Der Minoritätsangriff beginnt."
+   },
+   {
+    "san": "a6",
+    "text": "Schwarz erschwert b5."
+   },
+   {
+    "san": "a4",
+    "text": "Weiß unterstützt b5 mit dem a-Bauern."
+   },
+   {
+    "san": "Bf8",
+    "text": ""
+   },
+   {
+    "san": "b5",
+    "text": ""
+   },
+   {
+    "san": "axb5",
+    "text": ""
+   },
+   {
+    "san": "axb5",
+    "text": ""
+   },
+   {
+    "san": "Bd6",
+    "text": ""
+   },
+   {
+    "san": "Ne2",
+    "text": ""
+   },
+   {
+    "san": "Bd7",
+    "text": ""
+   },
+   {
+    "san": "bxc6",
+    "text": "Jetzt muss Schwarz zurücknehmen."
+   },
+   {
+    "san": "bxc6",
+    "text": "Der Bauer c6 ist rückständig: Kein Bauer kann ihn mehr decken, und d4 kontrolliert das Feld vor ihm. Laut Engine steht Weiß etwas besser."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+   "options": [
+    "b4",
+    "Lxg6",
+    "Lh4"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welcher Zug setzt den Minoritätsangriff in Gang?",
+   "hints": [
+    "Der Turm b1 steht schon bereit."
+   ],
+   "success": "b4 bereitet b5 vor. Laut Engine ist es hier zugleich der stärkste Zug."
+  },
+  {
+   "type": "choice",
+   "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+   "options": [
+    "Einen schwachen schwarzen Bauern schaffen – auf c6 oder d5",
+    "Einen eigenen Freibauern auf der b-Linie bilden",
+    "Den schwarzen König am Damenflügel mattsetzen"
+   ],
+   "answer": 0,
+   "prompt": "Was ist das Ziel des Minoritätsangriffs?",
+   "success": "Zwei Bauern greifen drei an, um die schwarze Struktur aufzubrechen: Danach ist c6 rückständig oder d5 isoliert."
+  },
+  {
+   "type": "mark",
+   "fen": "r2qr1k1/3b1ppp/2pb1nn1/3p2B1/3P4/3BPN2/2Q1NPPP/1R3RK1 w - - 0 18",
+   "targets": [
+    "c6"
+   ],
+   "prompt": "Weiß am Zug. Welcher schwarze Bauer ist nach dem Minoritätsangriff schwach? Klicke ihn an.",
+   "hints": [
+    "Welcher Bauer steht auf der halboffenen c-Linie?"
+   ],
+   "success": "c6 ist rückständig: Kein Bauer kann ihn mehr decken, und d4 kontrolliert das Feld c5. Weiß greift ihn über die c-Linie an."
+  },
+  {
+   "type": "choice",
+   "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+   "options": [
+    "Am Königsflügel und im Zentrum, etwa mit einem Springer auf e4",
+    "Auf der c-Linie – sie ist für Schwarz halboffen",
+    "Mit dem König in der Brettmitte"
+   ],
+   "answer": 0,
+   "prompt": "Wo sucht Schwarz in dieser Struktur sein Gegenspiel?",
+   "success": "Am Königsflügel und mit Figuren im Zentrum, etwa Se4. Die c-Linie ist für Schwarz gerade nicht halboffen – dort steht sein Bauer c6."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r1bqr1k1/pp2bppp/2p2nn1/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 w - - 10 12",
+  "level": "auto",
+  "text": "Spiele die Karlsbader Struktur gegen den Computer. Führe den Minoritätsangriff: b4, b5 und danach Druck über die c-Linie.",
+  "task": "Minoritätsangriff: b4–b5, dann Druck über die c-Linie.",
+  "goals": [
+   {
+    "kind": "square",
+    "piece": "p",
+    "squares": [
+     "b5"
+    ],
+    "text": "Ein weißer Bauer steht auf b5"
+   },
+   {
+    "kind": "file",
+    "file": "c",
+    "piece": "r",
+    "text": "Ein Turm steht auf der c-Linie"
+   }
+  ]
+ }
+}

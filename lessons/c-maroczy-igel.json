@@ -1,0 +1,225 @@
+{
+ "id": "c-maroczy-igel",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Maróczy-Aufbau und Igel",
+ "goals": [
+  "Den Maróczy-Aufbau und den Igel erkennen",
+  "Die Befreiungszüge … b5 und … d5 kennen und verhindern"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Der Maróczy-Aufbau, benannt nach Géza Maróczy: Weiß stellt Bauern auf c4 und e4. Beide decken d5 – Schwarz kommt nur schwer zum Befreiungszug … d5.",
+    "Er entsteht vor allem gegen Sizilianisch, hier im Beschleunigten Drachen."
+   ],
+   "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/2PNP3/8/PP3PPP/RNBQKB1R b KQkq - 0 5",
+   "arrows": [
+    [
+     "c4",
+     "d5"
+    ],
+    [
+     "e4",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Der Igel: Schwarz stellt seine Bauern auf a6, b6, d6 und e6 und die Figuren dahinter. Das wirkt eng, ist aber elastisch.",
+    "Schwarz wartet auf den richtigen Moment für … b5 oder … d5. Gelingt einer dieser Hebel, ist der weiße Raumvorteil oft dahin."
+   ],
+   "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN1BNP1/P4PBP/R2R2K1 w - - 3 13",
+   "marks": [
+    "a6",
+    "b6",
+    "d6",
+    "e6"
+   ],
+   "arrows": [
+    [
+     "b6",
+     "b5"
+    ],
+    [
+     "d6",
+     "d5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Die Pläne in beiden Aufbauten:",
+    "Weiß: Raum halten, die Hebel … b5 und … d5 verhindern, etwa mit a4, und unnötige Tausche meiden – der beengten Seite hilft jeder Tausch.",
+    "Schwarz: Geduld, die Figuren aktiv hinter den Bauern aufstellen und den Hebel vorbereiten, bis er funktioniert."
+   ],
+   "fen": "r1r3k1/1p2ppbp/p2pbnp1/q7/2P1P3/1PN1B3/P2QBPPP/2R2RK1 w - - 0 14"
+  }
+ ],
+ "demo": {
+  "intro": "Sizilianisch, Beschleunigter Drache: Weiß baut den Maróczy-Aufbau.",
+  "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+  "moves": [
+   {
+    "san": "c4",
+    "text": "Der Maróczy-Aufbau: c4 und e4 kontrollieren d5.",
+    "arrows": [
+     [
+      "c4",
+      "d5"
+     ],
+     [
+      "e4",
+      "d5"
+     ]
+    ]
+   },
+   {
+    "san": "Nf6",
+    "text": ""
+   },
+   {
+    "san": "Nc3",
+    "text": "Noch eine Figur gegen d5."
+   },
+   {
+    "san": "d6",
+    "text": ""
+   },
+   {
+    "san": "Be2",
+    "text": ""
+   },
+   {
+    "san": "Nxd4",
+    "text": "Schwarz tauscht – der beengten Seite hilft jeder Tausch."
+   },
+   {
+    "san": "Qxd4",
+    "text": ""
+   },
+   {
+    "san": "Bg7",
+    "text": ""
+   },
+   {
+    "san": "Be3",
+    "text": ""
+   },
+   {
+    "san": "O-O",
+    "text": ""
+   },
+   {
+    "san": "Qd2",
+    "text": ""
+   },
+   {
+    "san": "Be6",
+    "text": "Der Läufer zielt auf c4."
+   },
+   {
+    "san": "O-O",
+    "text": ""
+   },
+   {
+    "san": "Qa5",
+    "text": ""
+   },
+   {
+    "san": "Rac1",
+    "text": ""
+   },
+   {
+    "san": "Rfc8",
+    "text": "Der Turm richtet sich über die c-Linie gegen c4."
+   },
+   {
+    "san": "b3",
+    "text": "Weiß deckt c4 mit einem Bauern."
+   },
+   {
+    "san": "a6",
+    "text": "Schwarz bereitet … b5 vor, den Hebel gegen c4.",
+    "arrows": [
+     [
+      "b7",
+      "b5"
+     ]
+    ]
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/2PNP3/8/PP3PPP/RNBQKB1R b KQkq - 0 5",
+   "options": [
+    "d5",
+    "f5",
+    "b5"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Welches Feld kontrollieren die weißen Bauern c4 und e4 gemeinsam?",
+   "success": "d5: Beide Bauern decken es. Deshalb ist … d5 im Maróczy-Aufbau so schwer durchzusetzen."
+  },
+  {
+   "type": "choice",
+   "fen": "r1r3k1/1p2ppbp/p2pbnp1/q7/2P1P3/1PN1B3/P2QBPPP/2R2RK1 w - - 0 14",
+   "options": [
+    "a4",
+    "b4",
+    "Sa4"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Schwarz hat gerade … a6 gespielt und will … b5. Welcher Zug verhindert das?",
+   "hints": [
+    "Welcher Bauer kann das Feld b5 kontrollieren?"
+   ],
+   "success": "a4 kontrolliert b5. Laut Engine gehört es hier zu den stärksten Zügen."
+  },
+  {
+   "type": "choice",
+   "fen": "r4rk1/1bqnbppp/pp1ppn2/8/2PQP3/1PN1BNP1/P4PBP/R2R2K1 w - - 3 13",
+   "options": [
+    "… b5 und … d5",
+    "… f5 und … g5",
+    "… h5 und … h4"
+   ],
+   "answer": 0,
+   "prompt": "Welche Hebel sucht Schwarz im Igel?",
+   "success": "… b5 und … d5 greifen die weißen Bauern c4 und e4 an. Gelingt einer, bekommen die schwarzen Figuren Luft."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r1r3k1/1p2ppbp/p2pbnp1/q7/2P1P3/1PN1B3/P2QBPPP/2R2RK1 w - - 0 14",
+  "level": "auto",
+  "text": "Spiele den Maróczy-Aufbau gegen den Computer. Halte den Raumvorteil: Verhindere … b5 und … d5, und bring wenn möglich einen Springer nach d5.",
+  "task": "Raum halten: … b5 und … d5 verhindern, Springer nach d5.",
+  "goals": [
+   {
+    "kind": "square",
+    "piece": "p",
+    "squares": [
+     "a4"
+    ],
+    "text": "Bauer auf a4 – … b5 erschwert"
+   },
+   {
+    "kind": "square",
+    "piece": "n",
+    "squares": [
+     "d5"
+    ],
+    "text": "Ein Springer steht auf d5"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}

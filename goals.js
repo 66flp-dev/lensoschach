@@ -24,6 +24,7 @@ function holds(g, c, col, start) {
     }
     case 'gain': return c.turn() === col && material(c, col) - start.mat >= g.target;
     case 'promote': return c.turn() === col && pieces(c, col, 'q').length > start.queens;
+    case 'passed': return passed(c, col).some((s) => !g.files || g.files.includes(s[0])); // Freibauer, wahlweise auf bestimmten Linien
     default: return false;
   }
 }

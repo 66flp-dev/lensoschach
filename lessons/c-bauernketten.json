@@ -1,0 +1,179 @@
+{
+ "id": "c-bauernketten",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Bauernketten und Stonewall",
+ "goals": [
+  "Spitze und Basis einer Bauernkette erkennen",
+  "Auf dem Flügel spielen, zu dem die eigene Kette zeigt",
+  "Stärken und Schwächen des Stonewall kennen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Bauernkette besteht aus Bauern, die schräg hintereinander stehen und sich decken: hier d4 und e5 für Weiß, f7, e6 und d5 für Schwarz.",
+    "Der hinterste Bauer ist die Basis, der vorderste die Spitze. Angegriffen wird meist die Basis: Fällt sie, verliert die Kette ihren Halt."
+   ],
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+   "marks": [
+    "d4",
+    "e5"
+   ]
+  },
+  {
+   "text": [
+    "Faustregel: Greif auf dem Flügel an, zu dem deine Kette zeigt.",
+    "Im Königsindischen zeigt die weiße Kette e4–d5 zum Damenflügel: Weiß spielt c4–c5. Die schwarze Kette d6–e5 zeigt zum Königsflügel: Schwarz spielt … f5, … f4 und … g5."
+   ],
+   "fen": "r1bq1rk1/ppp1n1bp/3p1np1/3Pp3/2P1Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 13",
+   "arrows": [
+    [
+     "c4",
+     "c5"
+    ],
+    [
+     "g7",
+     "g5"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Der Stonewall (Steinmauer): Schwarz stellt Bauern auf c6, d5, e6 und f5. Ein schwarzer Springer findet auf e4 einen festen Platz, gedeckt von d5 und f5.",
+    "Der Preis: Das Feld e5 kann kein schwarzer Bauer mehr angreifen – ein Loch für einen weißen Springer. Und der Läufer c8 ist eingesperrt, denn alle Mittelbauern stehen auf hellen Feldern."
+   ],
+   "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
+   "marks": [
+    "c6",
+    "d5",
+    "e6",
+    "f5",
+    "e5"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Königsindisch, Mar-del-Plata-Variante. Die Ketten stehen fest: e4–d5 für Weiß, d6–e5 für Schwarz.",
+  "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+  "moves": [
+   {
+    "san": "Ne1",
+    "text": "Der Springer will nach d3. Von dort unterstützt er den Vorstoß c4–c5."
+   },
+   {
+    "san": "Nd7",
+    "text": "Platz für den f-Bauern."
+   },
+   {
+    "san": "Nd3",
+    "text": ""
+   },
+   {
+    "san": "f5",
+    "text": "Schwarz greift die Basis der weißen Kette an: den Bauern e4.",
+    "arrows": [
+     [
+      "f5",
+      "e4"
+     ]
+    ]
+   },
+   {
+    "san": "Bd2",
+    "text": ""
+   },
+   {
+    "san": "Nf6",
+    "text": ""
+   },
+   {
+    "san": "f3",
+    "text": "Weiß stützt e4."
+   },
+   {
+    "san": "f4",
+    "text": "Schwarz legt den Königsflügel fest und bereitet … g5–g4 vor. Sein Angriff zielt auf den weißen König."
+   },
+   {
+    "san": "c5",
+    "text": "Weiß greift dort an, wohin seine Kette zeigt: c5 zielt auf d6, die Basis der schwarzen Kette.",
+    "arrows": [
+     [
+      "c5",
+      "d6"
+     ]
+    ]
+   },
+   {
+    "san": "g5",
+    "text": "Ein Wettlauf auf beiden Flügeln. Laut Engine steht Weiß etwas besser."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+   "targets": [
+    "d4"
+   ],
+   "prompt": "Weiß am Zug. Klicke die Basis der weißen Bauernkette an.",
+   "hints": [
+    "Welcher Bauer deckt einen anderen, wird aber selbst von keinem Bauern gedeckt?"
+   ],
+   "success": "d4 ist die Basis: Er deckt e5, wird selbst aber von keinem Bauern gedeckt. Deshalb greift Schwarz ihn mit … c5 an."
+  },
+  {
+   "type": "choice",
+   "fen": "r1bq1rk1/ppp1n1bp/3p1np1/3Pp3/2P1Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 13",
+   "options": [
+    "Am Damenflügel, etwa mit c5 oder a4",
+    "In der Mitte mit dem Vorstoß e4–e5",
+    "Gar nicht – Weiß sollte nur abwarten"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Auf welchem Flügel sollte Weiß angreifen?",
+   "hints": [
+    "Wohin zeigt die weiße Kette e4–d5?"
+   ],
+   "success": "Die weiße Kette zeigt zum Damenflügel – dort hat Weiß Raum und greift mit c5 die Basis d6 an. In der Mitte geht nichts: e5 ist von einem schwarzen Bauern besetzt."
+  },
+  {
+   "type": "choice",
+   "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
+   "options": [
+    "e5",
+    "e4",
+    "c5"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welches Feld ist das Loch im schwarzen Stonewall?",
+   "hints": [
+    "Welches Feld kann kein schwarzer Bauer mehr angreifen?"
+   ],
+   "success": "e5: Die schwarzen Bauern d5 und f5 sind schon vorbeigezogen. Ein weißer Springer auf e5 ist nur durch Figuren zu vertreiben."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
+  "level": "auto",
+  "text": "Spiele gegen den Stonewall. Bring einen Springer ins Loch auf e5 und tausche wenn möglich die schwarzfeldrigen Läufer – dann bleibt Schwarz der schlechte Läufer c8.",
+  "task": "Springer nach e5, schwarzfeldrige Läufer tauschen.",
+  "goals": [
+   {
+    "kind": "square",
+    "piece": "n",
+    "squares": [
+     "e5"
+    ],
+    "text": "Ein Springer steht auf e5"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}

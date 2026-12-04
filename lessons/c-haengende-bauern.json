@@ -1,0 +1,182 @@
+{
+ "id": "c-haengende-bauern",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Hängende Bauern",
+ "goals": [
+  "Hängende Bauern erkennen",
+  "Wissen, wie man gegen sie und mit ihnen spielt"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Hängende Bauern sind zwei Bauern nebeneinander, meist auf c5 und d5, ohne eigene Bauern auf den Linien daneben. Beide Nachbarlinien sind halboffen.",
+    "Hier hat Schwarz sie: Auf der b- und der e-Linie steht kein schwarzer Bauer mehr."
+   ],
+   "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16",
+   "marks": [
+    "c5",
+    "d5"
+   ]
+  },
+  {
+   "text": [
+    "Ihre Stärke: Sie beherrschen die Felder b4, c4, d4 und e4 und geben den Figuren Raum. Rücken sie im richtigen Moment vor, entsteht Initiative.",
+    "Ihre Schwäche: Kein Bauer kann sie decken. Rückt einer vor, wird das Feld vor ihm zum Blockadefeld, und der andere kann zurückbleiben."
+   ],
+   "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16",
+   "arrows": [
+    [
+     "c5",
+     "b4"
+    ],
+    [
+     "c5",
+     "d4"
+    ],
+    [
+     "d5",
+     "c4"
+    ],
+    [
+     "d5",
+     "e4"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Gegen hängende Bauern: mit Figuren Druck machen, bis einer vorrücken muss – dann das Feld vor ihm besetzen.",
+    "Mit hängenden Bauern: aktiv bleiben, die Figuren dahinter aufstellen und erst vorrücken, wenn es etwas bringt."
+   ],
+   "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16"
+  }
+ ],
+ "demo": {
+  "intro": "Fischer – Spasski, Weltmeisterschaft Reykjavík 1972, 6. Partie. Schwarz hat hängende Bauern auf c5 und d5.",
+  "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16",
+  "moves": [
+   {
+    "san": "O-O",
+    "text": ""
+   },
+   {
+    "san": "Ra7",
+    "text": ""
+   },
+   {
+    "san": "Be2",
+    "text": ""
+   },
+   {
+    "san": "Nd7",
+    "text": ""
+   },
+   {
+    "san": "Nd4",
+    "text": "Der Springer steht vor dem Bauern d5 und greift den Läufer e6 an, einen Verteidiger von d5."
+   },
+   {
+    "san": "Qf8",
+    "text": ""
+   },
+   {
+    "san": "Nxe6",
+    "text": "Weiß tauscht den Verteidiger ab."
+   },
+   {
+    "san": "fxe6",
+    "text": "Jetzt deckt der Bauer e6 den Bauern d5."
+   },
+   {
+    "san": "e4",
+    "text": "Weiß greift d5 sofort an."
+   },
+   {
+    "san": "d4",
+    "text": "Schwarz zieht vorbei. Laut Engine ist das ungenau: Der Bauer ist nun festgelegt, die Bewertung steigt für Weiß deutlich."
+   },
+   {
+    "san": "f4",
+    "text": "Die weiße Mehrheit am Königsflügel setzt sich in Bewegung."
+   },
+   {
+    "san": "Qe7",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": "Weiß gewinnt Raum am Königsflügel."
+   },
+   {
+    "san": "Rb8",
+    "text": ""
+   },
+   {
+    "san": "Bc4",
+    "text": "Der Läufer steht vor dem Bauern c5 – auf dem Blockadefeld – und zielt auf e6. Fischer gewann die Partie im 41. Zug."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16",
+   "targets": [
+    "c5",
+    "d5"
+   ],
+   "prompt": "Weiß am Zug. Klicke die hängenden Bauern an.",
+   "hints": [
+    "Zwei Bauern nebeneinander – und daneben keine eigenen Bauern."
+   ],
+   "success": "c5 und d5: nebeneinander, ohne schwarze Bauern auf der b- und der e-Linie."
+  },
+  {
+   "type": "choice",
+   "fen": "2r2qk1/r2n2p1/p3p2p/2pp4/8/Q3P3/PP2BPPP/2R2RK1 w - - 0 20",
+   "options": [
+    "e4",
+    "h4",
+    "Dd3"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Mit welchem Zug greift Weiß das schwarze Zentrum an?",
+   "hints": [
+    "Welcher weiße Bauer kann d5 angreifen?"
+   ],
+   "success": "e4 greift d5 an. Schwarz muss sich entscheiden: tauschen oder vorbeiziehen. Laut Engine ist e4 hier der stärkste Zug."
+  },
+  {
+   "type": "choice",
+   "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16",
+   "options": [
+    "Mit Figuren Druck machen, bis einer vorrücken muss, dann das Feld davor besetzen",
+    "Sofort mit allen Figuren am anderen Flügel angreifen",
+    "Die Bauern in Ruhe lassen, bis das Endspiel kommt"
+   ],
+   "answer": 0,
+   "prompt": "Wie spielt man gegen hängende Bauern?",
+   "success": "Druck, bis einer vorrücken muss. Dann entstehen Blockadefelder, und der zurückgebliebene Bauer wird zur Zielscheibe."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R1K2R w K - 0 16",
+  "level": "auto",
+  "text": "Spiele die Stellung aus Fischer – Spasski selbst. Setze die hängenden Bauern mit Figuren unter Druck. Rückt einer vor, besetze das Feld vor ihm.",
+  "task": "Druck auf c5 und d5 – rückt ein Bauer vor, das Feld davor besetzen.",
+  "goals": [
+   {
+    "kind": "gain",
+    "target": 1,
+    "text": "Mindestens einen Bauern gewonnen"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}

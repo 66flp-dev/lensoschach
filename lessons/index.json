@@ -374,6 +374,62 @@
   ]
  },
  {
+  "id": "c-ungleichgewichte",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Ungleichgewichte erkennen",
+  "goals": [
+   "Die Unterschiede einer Stellung (Ungleichgewichte) benennen",
+   "Aus den Ungleichgewichten den passenden Plan ableiten"
+  ]
+ },
+ {
+  "id": "c-karlsbad",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Karlsbader Struktur und Minoritätsangriff",
+  "goals": [
+   "Die Karlsbader Struktur erkennen",
+   "Den Minoritätsangriff als Plan einsetzen"
+  ]
+ },
+ {
+  "id": "c-haengende-bauern",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Hängende Bauern",
+  "goals": [
+   "Hängende Bauern erkennen",
+   "Wissen, wie man gegen sie und mit ihnen spielt"
+  ]
+ },
+ {
+  "id": "c-maroczy-igel",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Maróczy-Aufbau und Igel",
+  "goals": [
+   "Den Maróczy-Aufbau und den Igel erkennen",
+   "Die Befreiungszüge … b5 und … d5 kennen und verhindern"
+  ]
+ },
+ {
+  "id": "c-bauernketten",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Bauernketten und Stonewall",
+  "goals": [
+   "Spitze und Basis einer Bauernkette erkennen",
+   "Auf dem Flügel spielen, zu dem die eigene Kette zeigt",
+   "Stärken und Schwächen des Stonewall kennen"
+  ]
+ },
+ {
   "id": "e-lucena",
   "block": "E",
   "stage": "aufbau",

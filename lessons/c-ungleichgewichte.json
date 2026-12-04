@@ -1,0 +1,199 @@
+{
+ "id": "c-ungleichgewichte",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Ungleichgewichte erkennen",
+ "goals": [
+  "Die Unterschiede einer Stellung (Ungleichgewichte) benennen",
+  "Aus den Ungleichgewichten den passenden Plan ableiten"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Material zählen reicht selten. Vergleiche, worin sich die beiden Seiten unterscheiden – diese Unterschiede heißen Ungleichgewichte. Bekannt gemacht hat diese Denkweise der Schachautor Jeremy Silman.",
+    "Die wichtigsten: Läufer gegen Springer, Bauernstruktur, Raum, Material, Kontrolle über Linien und Felder, Entwicklung und Initiative, Königssicherheit."
+   ],
+   "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5"
+  },
+  {
+   "text": [
+    "In der Abtauschvariante der Spanischen Partie hat Schwarz das Läuferpaar. Weiß hat dafür die bessere Bauernstruktur.",
+    "Am Königsflügel stehen vier weiße gegen drei schwarze Bauern. Im reinen Bauernendspiel kann Weiß dort einen Freibauern bilden – Schwarz mit seiner Mehrheit am Damenflügel wegen des Doppelbauern c7/c5 nicht."
+   ],
+   "fen": "r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9",
+   "marks": [
+    "e4",
+    "f2",
+    "g2",
+    "h2",
+    "c7",
+    "c5"
+   ]
+  },
+  {
+   "text": [
+    "Aus den Ungleichgewichten folgt der Plan:",
+    "Bessere Bauernstruktur → Figuren tauschen und ins Endspiel gehen.",
+    "Läuferpaar → die Stellung öffnen und den Tausch eines Läufers vermeiden.",
+    "Mehr Raum → den Gegner einengen, seine Befreiungszüge verhindern, Tausche meiden.",
+    "Entwicklungsvorsprung → schnell Linien öffnen, bevor der Gegner aufholt."
+   ],
+   "fen": "r3kbnr/1pp3pp/p3bp2/2p5/4P3/1N3P2/PPP3PP/RNBR2K1 w kq - 1 11"
+  }
+ ],
+ "demo": {
+  "intro": "Spanische Partie, Abtauschvariante: Weiß tauscht früh Läufer gegen Springer.",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "Nc6",
+    "text": ""
+   },
+   {
+    "san": "Bb5",
+    "text": ""
+   },
+   {
+    "san": "a6",
+    "text": ""
+   },
+   {
+    "san": "Bxc6",
+    "text": "Weiß gibt den Läufer für den Springer: Schwarz bekommt das Läuferpaar."
+   },
+   {
+    "san": "dxc6",
+    "text": "Schwarz nimmt mit dem d-Bauern. Der Läufer c8 bekommt freie Bahn, dafür entsteht ein Doppelbauer auf der c-Linie."
+   },
+   {
+    "san": "O-O",
+    "text": ""
+   },
+   {
+    "san": "f6",
+    "text": "Deckt e5."
+   },
+   {
+    "san": "d4",
+    "text": "Weiß öffnet das Zentrum."
+   },
+   {
+    "san": "exd4",
+    "text": ""
+   },
+   {
+    "san": "Nxd4",
+    "text": "Jetzt steht die Struktur fest: Am Königsflügel hat Weiß vier Bauern gegen drei."
+   },
+   {
+    "san": "c5",
+    "text": ""
+   },
+   {
+    "san": "Nb3",
+    "text": ""
+   },
+   {
+    "san": "Qxd1",
+    "text": ""
+   },
+   {
+    "san": "Rxd1",
+    "text": "Die Damen sind vom Brett. Weiß hofft auf ein Endspiel, in dem seine Mehrheit am Königsflügel zählt."
+   },
+   {
+    "san": "Bg4",
+    "text": "Schwarz setzt auf das Läuferpaar und aktive Figuren."
+   },
+   {
+    "san": "f3",
+    "text": ""
+   },
+   {
+    "san": "Be6",
+    "text": "Laut Engine ist die Stellung ausgeglichen: Bauernstruktur gegen Läuferpaar."
+   }
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+   "options": [
+    "Das Läuferpaar",
+    "Die bessere Bauernstruktur",
+    "Mehr Material"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welches Ungleichgewicht spricht hier für Schwarz?",
+   "hints": [
+    "Zähle die Läufer beider Seiten."
+   ],
+   "success": "Schwarz hat beide Läufer, Weiß nur noch einen. Die bessere Struktur hat Weiß, das Material ist gleich."
+  },
+  {
+   "type": "mark",
+   "fen": "r1b1kbnr/1pp3pp/p4p2/2p5/4P3/1N6/PPP2PPP/RNBR2K1 b kq - 0 9",
+   "targets": [
+    "c5",
+    "c7"
+   ],
+   "prompt": "Schwarz am Zug. Welche Bauern entwerten die schwarze Mehrheit am Damenflügel? Klicke sie an.",
+   "hints": [
+    "Auf welcher Linie stehen zwei schwarze Bauern?"
+   ],
+   "success": "Der Doppelbauer c7/c5: Die vier schwarzen Bauern am Damenflügel können gegen die drei weißen keinen Freibauern erzwingen."
+  },
+  {
+   "type": "choice",
+   "fen": "r3kbnr/1pp3pp/p3bp2/2p5/4P3/1N3P2/PPP3PP/RNBR2K1 w kq - 1 11",
+   "options": [
+    "Figuren tauschen und am Königsflügel einen Freibauern bilden",
+    "Die Stellung mit c4 und b4 öffnen",
+    "Mit g4, g5 und h4 den König angreifen"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welcher Plan passt zu den weißen Ungleichgewichten?",
+   "hints": [
+    "Was hat Weiß, was Schwarz nicht hat – und in welcher Spielphase zählt es am meisten?"
+   ],
+   "success": "Weiß hat die bessere Struktur. Also: Figuren tauschen und die Mehrheit am Königsflügel vorrücken. Offene Linien würden dagegen dem schwarzen Läuferpaar helfen."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r3kbnr/1pp3pp/p3bp2/2p5/4P3/1N3P2/PPP3PP/RNBR2K1 w kq - 1 11",
+  "level": "auto",
+  "text": "Spiele diese Stellung gegen den Computer. Weiß hat die bessere Bauernstruktur: Tausche Figuren und bilde am Königsflügel einen Freibauern.",
+  "task": "Struktur nutzen: Figuren tauschen, Freibauer am Königsflügel bilden.",
+  "goals": [
+   {
+    "kind": "passed",
+    "files": [
+     "e",
+     "f",
+     "g",
+     "h"
+    ],
+    "text": "Freibauer am Königsflügel gebildet"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}
