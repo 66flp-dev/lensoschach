@@ -1,0 +1,141 @@
+{
+ "id": "c-qualitaetsopfer",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Das positionelle Qualitätsopfer",
+ "goals": [
+  "Verstehen, wann sich ein Turm gegen eine Leichtfigur lohnt",
+  "Die Ausgleiche für die Qualität erkennen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Wer einen Turm gegen einen Läufer oder Springer gibt, opfert die Qualität – nach dem Punktwert zwei Bauerneinheiten.",
+    "Beim positionellen Qualitätsopfer geht es nicht um einen schnellen Mattangriff, sondern um dauerhafte Vorteile: einen übermächtigen Läufer oder Springer, schwache Felder beim Gegner, eine zerstörte Bauernstruktur oder ein starkes Zentrum."
+   ],
+   "fen": "r2q1rk1/pp2ppbp/4b1p1/n7/3PP3/3BBP2/P3N1PP/R2Q1RK1 w - - 1 14"
+  },
+  {
+   "text": [
+    "Großmeister wie Tigran Petrosjan haben das Qualitätsopfer zur Kunst gemacht. Die Frage ist immer: Ist die Leichtfigur nach dem Opfer stärker als der Turm?",
+    "Türme brauchen offene Linien. Solange die Stellung geschlossen ist, sind sie oft weniger wert als eine aktive Leichtfigur."
+   ],
+   "fen": "r2q1rk1/pp2ppbp/4b1p1/n7/3PP3/3BBP2/P3N1PP/R2Q1RK1 w - - 1 14"
+  },
+  {
+   "text": [
+    "In der Grünfeld-Verteidigung, Abtauschvariante, opfert Weiß mit 14. d5 die Qualität: Der Läufer g7 darf den Turm a1 schlagen.",
+    "Dafür verschwindet der beste schwarze Verteidiger der dunklen Felder, und Weiß behält ein starkes Zentrum."
+   ],
+   "fen": "r2q1rk1/pp2ppbp/4b1p1/n7/3PP3/3BBP2/P3N1PP/R2Q1RK1 w - - 1 14",
+   "arrows": [
+    [
+     "d4",
+     "d5"
+    ],
+    [
+     "g7",
+     "a1"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Grünfeld-Verteidigung, Abtauschvariante nach 11… Sa5. Weiß am Zug.",
+  "fen": "r2q1rk1/pp2ppbp/6p1/n1p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 w - - 1 12",
+  "moves": [
+   {
+    "san": "Bd3",
+    "text": "Der Läufer weicht aus."
+   },
+   {
+    "san": "cxd4",
+    "text": ""
+   },
+   {
+    "san": "cxd4",
+    "text": ""
+   },
+   {
+    "san": "Be6",
+    "text": "Der Läufer greift a2 an und kontrolliert d5."
+   },
+   {
+    "san": "d5",
+    "text": "Weiß vertreibt den Läufer und öffnet dafür die lange Diagonale: Der Turm a1 hängt."
+   },
+   {
+    "san": "Bxa1",
+    "text": "Schwarz nimmt die Qualität."
+   },
+   {
+    "san": "Qxa1",
+    "text": "Die Dame steht auf der langen Diagonale und zielt auf g7 – dort fehlt jetzt der Läufer."
+   },
+   {
+    "san": "f6",
+    "text": "… f6 schließt die Diagonale. Weiß hat die Qualität weniger, dafür starke Läufer, das Zentrum d5/e4 und schwache dunkle Felder bei Schwarz. Laut Engine ist die Stellung ausgeglichen."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r2q1rk1/pp2ppbp/4b1p1/n7/3PP3/3BBP2/P3N1PP/R2Q1RK1 w - - 1 14",
+   "options": [
+    "d5",
+    "e5",
+    "g4"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Einer dieser Züge ist viel stärker als die anderen, obwohl danach der Turm a1 verloren geht. Welcher?",
+   "hints": [
+    "Welcher Bauernzug greift den Läufer e6 an?"
+   ],
+   "success": "d5! Nach … Lxa1 Dxa1 fehlt Schwarz der Läufer g7, und die dunklen Felder um seinen König werden schwach. Laut Engine gehört d5 hier zu den besten Zügen."
+  },
+  {
+   "type": "choice",
+   "fen": "r2q1rk1/pp2p2p/4bpp1/n2P4/4P3/3BBP2/P3N1PP/Q4RK1 w - - 0 16",
+   "options": [
+    "Ein starkes Zentrum und schwache dunkle Felder um den schwarzen König",
+    "Einen Bauern mehr",
+    "Ein erzwungenes Matt"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Was hat Weiß für die geopferte Qualität bekommen?",
+   "success": "Schwarz hat keinen Läufer mehr für die dunklen Felder, und d5/e4 beherrschen die Mitte. Einen Mehrbauern hat Weiß nicht – die Bauernzahl ist gleich."
+  },
+  {
+   "type": "choice",
+   "fen": "r2q1rk1/pp2p2p/4bpp1/n2P4/4P3/3BBP2/P3N1PP/Q4RK1 w - - 0 16",
+   "options": [
+    "Wenn die Leichtfigur danach stärker ist als der Turm – etwa durch feste Felder, Angriff oder eine zerstörte Bauernstruktur beim Gegner",
+    "Immer, wenn ein Turm angegriffen ist",
+    "Nur im Endspiel"
+   ],
+   "answer": 0,
+   "prompt": "Wann lohnt sich ein positionelles Qualitätsopfer?",
+   "success": "Entscheidend ist, was danach auf dem Brett steht: Eine aktive Leichtfigur in geschlossener Stellung kann mehr wert sein als ein Turm ohne offene Linien."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r2q1rk1/pp2p2p/4bpp1/n2P4/4P3/3BBP2/P3N1PP/Q4RK1 w - - 0 16",
+  "level": "auto",
+  "text": "Spiele die Stellung nach dem Qualitätsopfer selbst. Nutze die dunklen Felder und dein Zentrum – ein Läufer nach h6 oder c5 und der Vorstoß f4 sind typische Ideen.",
+  "task": "Ausgleich für die Qualität nutzen: dunkle Felder, Zentrum.",
+  "goals": [
+   {
+    "kind": "gain",
+    "target": 2,
+    "text": "Die Qualität zurückgewonnen (mindestens 2 Punkte)"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}

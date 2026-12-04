@@ -1,0 +1,141 @@
+{
+ "id": "c-blockade",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Blockade",
+ "goals": [
+  "Freibauern und Isolani blockieren",
+  "Den Springer als besten Blockadeur einsetzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Aaron Nimzowitsch verglich den Freibauern mit einem Verbrecher, den man hinter Schloss und Riegel bringen muss: Erst blockieren, dann angreifen.",
+    "Blockieren heißt: Eine Figur stellt sich direkt vor den Bauern. Hier steht der Springer d6 vor dem weißen Freibauern d5."
+   ],
+   "fen": "2r3k1/pp3ppp/3n4/3P4/8/8/PP3PPP/2R3K1 w - - 0 1",
+   "marks": [
+    "d5",
+    "d6"
+   ]
+  },
+  {
+   "text": [
+    "Warum der Springer? Er wirkt vom Blockadefeld aus weiter in alle Richtungen, der Bauer vor ihm stört ihn nicht.",
+    "Ein Läufer kann zwar auch blockieren, kontrolliert aber nur Felder einer Farbe; eine Dame oder ein Turm sind als Blockadeur zu wertvoll."
+   ],
+   "fen": "2r3k1/pp3ppp/3n4/3P4/8/8/PP3PPP/2R3K1 w - - 0 1"
+  },
+  {
+   "text": [
+    "Auch gegen den Isolani hilft die Blockade: Ein Springer auf d5 hält den Bauern d4 fest. Danach greift man ihn in Ruhe mit den anderen Figuren an."
+   ],
+   "fen": "r2q1rk1/pb2bppp/1p2pn2/3nN3/3P4/2N2Q2/PP3PPP/RBB1R1K1 b - - 3 5",
+   "marks": [
+    "d4",
+    "d5"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Isolani-Stellung: Weiß hat einen Isolani auf d4. Schwarz am Zug.",
+  "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
+  "moves": [
+   {
+    "san": "Nb4",
+    "text": "Der Springer macht sich auf den Weg nach d5."
+   },
+   {
+    "san": "Bb1",
+    "text": ""
+   },
+   {
+    "san": "Nbd5",
+    "text": "Das Blockadefeld ist besetzt: Der Bauer d4 kommt nicht mehr vorwärts."
+   },
+   {
+    "san": "Ne5",
+    "text": ""
+   },
+   {
+    "san": "b6",
+    "text": "Platz für den Läufer."
+   },
+   {
+    "san": "Re1",
+    "text": ""
+   },
+   {
+    "san": "Bb7",
+    "text": "Der Läufer b7 unterstützt den Springer d5. Laut Engine ist die Stellung ausgeglichen."
+   },
+   {
+    "san": "Qf3",
+    "text": ""
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "mark",
+   "fen": "2r3k1/pp3ppp/8/3P4/8/8/PP3PPP/2R3K1 b - - 0 1",
+   "targets": [
+    "d6"
+   ],
+   "prompt": "Schwarz am Zug. Auf welches Feld gehört der Blockadeur? Klicke es an.",
+   "hints": [
+    "Welcher weiße Bauer ist ein Freibauer – und welches Feld liegt direkt vor ihm?"
+   ],
+   "success": "d6, direkt vor dem Freibauern d5. Am besten kommt ein Springer dorthin."
+  },
+  {
+   "type": "choice",
+   "fen": "2r3k1/pp3ppp/8/1n1P4/8/3B4/PP3PPP/2R3K1 b - - 0 1",
+   "options": [
+    "Sd6",
+    "Sc7",
+    "h6"
+   ],
+   "answer": 0,
+   "prompt": "Schwarz am Zug. Der Springer b5 ist angegriffen. Wohin gehört er?",
+   "hints": [
+    "Stell ihn vor den Freibauern."
+   ],
+   "success": "Sd6 blockiert den Freibauern d5 und steht dort fest."
+  },
+  {
+   "type": "choice",
+   "fen": "2r3k1/pp3ppp/3n4/3P4/8/8/PP3PPP/2R3K1 w - - 0 1",
+   "options": [
+    "Er wirkt vom Blockadefeld aus weiter in alle Richtungen",
+    "Ein Springer ist mehr wert als ein Läufer",
+    "Ein Springer kann nicht angegriffen werden"
+   ],
+   "answer": 0,
+   "prompt": "Warum gilt der Springer als bester Blockadeur?",
+   "success": "Der Springer springt über den Bauern hinweg und bleibt aktiv. Ein Läufer deckt nur Felder einer Farbe, und Läufer und Springer sind im Durchschnitt gleich viel wert."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
+  "level": "auto",
+  "text": "Spiele mit Schwarz gegen den Isolani. Bring einen Springer auf das Blockadefeld d5 und greif den Bauern d4 danach mit den anderen Figuren an.",
+  "task": "Isolani blockieren: Springer nach d5.",
+  "goals": [
+   {
+    "kind": "square",
+    "piece": "n",
+    "squares": [
+     "d5"
+    ],
+    "text": "Ein Springer blockiert auf d5"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}

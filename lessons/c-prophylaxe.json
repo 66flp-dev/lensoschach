@@ -1,0 +1,124 @@
+{
+ "id": "c-prophylaxe",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Prophylaxe: Was will der Gegner?",
+ "goals": [
+  "Vor jedem Zug fragen, was der Gegner vorhat",
+  "Drohungen und Pläne des Gegners mit einem Vorbeugezug verhindern"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Prophylaxe heißt Vorbeugen: Bevor du deinen eigenen Plan verfolgst, fragst du, was der Gegner spielen würde, wenn er jetzt am Zug wäre – und verhinderst es.",
+    "Den Begriff prägte Aaron Nimzowitsch. Meister des Vorbeugens waren Tigran Petrosjan und Anatoli Karpow."
+   ],
+   "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9"
+  },
+  {
+   "text": [
+    "Das einfachste Beispiel: Luft für den König. Wäre Schwarz hier am Zug, setzte er mit … Ta1+ matt: Nach Tc1 Txc1 hat der weiße König kein Fluchtfeld.",
+    "Ein Bauernzug wie h3 gibt ihm Luft."
+   ],
+   "fen": "r5k1/5ppp/8/8/8/8/2R2PPP/6K1 w - - 0 1",
+   "arrows": [
+    [
+     "a8",
+     "a1"
+    ]
+   ],
+   "marks": [
+    "h3"
+   ]
+  },
+  {
+   "text": [
+    "Vorbeugen gibt es auch im Großen: a4 gegen … b5 im Maróczy-Aufbau, h3 gegen … Lg4 in der Spanischen Partie.",
+    "Die Gewohnheit, die zählt: Vor jedem Zug kurz in die Schuhe des Gegners schlüpfen."
+   ],
+   "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+   "arrows": [
+    [
+     "c8",
+     "g4"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Spanische Partie, geschlossenes System nach 8… 0-0. Weiß möchte bald d2–d4 spielen.",
+  "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+  "moves": [
+   {
+    "san": "h3",
+    "text": "Ein Vorbeugezug: h3 nimmt dem Läufer c8 das Feld g4. Sonst könnte … Lg4 den Springer f3 fesseln, der d4 unterstützen soll."
+   },
+   {
+    "san": "Na5",
+    "text": "Schwarz greift den Läufer b3 an."
+   },
+   {
+    "san": "Bc2",
+    "text": "Der Läufer weicht nach c2 aus und zielt weiter auf den Königsflügel."
+   },
+   {
+    "san": "c5",
+    "text": ""
+   },
+   {
+    "san": "d4",
+    "text": "Jetzt kommt d4 – ohne lästige Fesselung."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r5k1/5ppp/8/8/8/8/2R2PPP/6K1 w - - 0 1",
+   "options": [
+    "… Ta1+",
+    "… h5",
+    "… Kf8"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Stell dir vor, Schwarz dürfte jetzt ziehen. Was würde er spielen?",
+   "hints": [
+    "Wohin kann der weiße König ausweichen, wenn ein Turm auf der Grundreihe Schach bietet?"
+   ],
+   "success": "… Ta1+ wäre matt – nach Tc1 Txc1 hat der König kein Fluchtfeld. Diese Frage zuerst zu stellen, ist Prophylaxe."
+  },
+  {
+   "type": "choice",
+   "fen": "r5k1/5ppp/8/8/8/8/2R2PPP/6K1 w - - 0 1",
+   "options": [
+    "h3",
+    "Kh1",
+    "Tc7"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Welcher Zug beugt der Drohung vor?",
+   "hints": [
+    "Der König braucht ein Fluchtfeld."
+   ],
+   "success": "h3 gibt dem König Luft: Nach … Ta1+ kann er nach h2. Kh1 und Tc7 ändern nichts an der Drohung."
+  },
+  {
+   "type": "choice",
+   "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+   "options": [
+    "Was will mein Gegner, wenn er jetzt am Zug wäre?",
+    "Wie kann ich sofort angreifen?",
+    "Welche Figur ist am meisten wert?"
+   ],
+   "answer": 0,
+   "prompt": "Welche Frage steht am Anfang jeder Prophylaxe?",
+   "success": "Erst die Absicht des Gegners erkennen, dann vorbeugen – oft mit einem unscheinbaren Zug wie h3 oder a4."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "level": "auto",
+  "text": "Spiele eine Partie gegen den Computer auf deiner aktuellen Stufe. Frag dich vor jedem Zug: Was würde mein Gegner spielen, wenn er jetzt am Zug wäre?"
+ }
+}

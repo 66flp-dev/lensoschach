@@ -1,0 +1,182 @@
+{
+ "id": "c-springer-laeufer",
+ "block": "C",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Springer gegen Läufer, Läuferpaar",
+ "goals": [
+  "Erkennen, wann der Läufer und wann der Springer stärker ist",
+  "Den Wert des Läuferpaars einschätzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Läufer und Springer sind im Durchschnitt gleich viel wert. Welche Figur besser ist, entscheidet die Stellung:",
+    "Der Läufer liebt offene Stellungen und Bauern auf beiden Flügeln – er wirkt auf weite Entfernung.",
+    "Der Springer liebt geschlossene Stellungen, feste Vorposten und Bauern auf nur einem Flügel."
+   ],
+   "fen": "4k3/3b4/4p3/3pPp2/3P1P2/8/3N1K2/8 w - - 0 1",
+   "marks": [
+    "d2",
+    "d7"
+   ]
+  },
+  {
+   "text": [
+    "Zwei Läufer gegen Läufer und Springer – das Läuferpaar – sind ein echter Vorteil: Sie decken Felder beider Farben.",
+    "Nach einer statistischen Untersuchung von Larry Kaufman (Chess Life, 1999) ist es im Durchschnitt etwa einen halben Bauern wert, in offenen Stellungen mehr."
+   ],
+   "fen": "r2q1rk1/pp2ppbp/6p1/n1p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 w - - 1 12"
+  },
+  {
+   "text": [
+    "Fischer – Petrosjan, Kandidatenfinale Buenos Aires 1971, 7. Partie: Der weiße Springer steht stark auf c5, der schwarze Läufer d7 wirkt passiv.",
+    "Die Stellung ist offen, und auf beiden Flügeln stehen Bauern. Was würdest du tun?"
+   ],
+   "fen": "r4k2/r2b1ppp/p4n2/2NpR3/1P6/3B1P2/P5PP/R5K1 w - - 3 22",
+   "marks": [
+    "c5",
+    "d7"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Fischer – Petrosjan, Buenos Aires 1971. Weiß am Zug.",
+  "fen": "r4k2/r2b1ppp/p4n2/2NpR3/1P6/3B1P2/P5PP/R5K1 w - - 3 22",
+  "moves": [
+   {
+    "san": "Nxd7+",
+    "text": "Fischer tauscht den starken Springer gegen den passiven Läufer! Es bleibt Läufer gegen Springer – in dieser offenen Stellung mit Bauern auf beiden Flügeln ist der Läufer die stärkere Figur."
+   },
+   {
+    "san": "Rxd7",
+    "text": "Eine Analyse von Karsten Müller (ChessBase, 2020) kommt allerdings zum Ergebnis, dass 22. a4 noch stärker gewesen wäre. Auch Stockfish zieht a4 vor."
+   },
+   {
+    "san": "Rc1",
+    "text": "Der Turm geht auf die offene c-Linie …"
+   },
+   {
+    "san": "Rd6",
+    "text": ""
+   },
+   {
+    "san": "Rc7",
+    "text": "… und dringt auf der 7. Reihe ein."
+   },
+   {
+    "san": "Nd7",
+    "text": ""
+   },
+   {
+    "san": "Re2",
+    "text": ""
+   },
+   {
+    "san": "g6",
+    "text": ""
+   },
+   {
+    "san": "Kf2",
+    "text": "Der König kommt ins Spiel."
+   },
+   {
+    "san": "h5",
+    "text": ""
+   },
+   {
+    "san": "f4",
+    "text": "f4 nimmt dem Springer die Felder e5 und g5."
+   },
+   {
+    "san": "h4",
+    "text": ""
+   },
+   {
+    "san": "Kf3",
+    "text": ""
+   },
+   {
+    "san": "f5",
+    "text": ""
+   },
+   {
+    "san": "Ke3",
+    "text": ""
+   },
+   {
+    "san": "d4+",
+    "text": ""
+   },
+   {
+    "san": "Kd2",
+    "text": ""
+   },
+   {
+    "san": "Nb6",
+    "text": ""
+   },
+   {
+    "san": "Ree7",
+    "text": "Beide Türme stehen auf der 7. Reihe. Petrosjan gab nach dem 34. Zug auf."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "r4k2/r2b1ppp/p4n2/2NpR3/1P6/3B1P2/P5PP/R5K1 w - - 3 22",
+   "options": [
+    "In dieser offenen Stellung mit Bauern auf beiden Flügeln ist der Läufer stärker als der Springer",
+    "Der Springer c5 war angegriffen und musste weg",
+    "Fischer wollte ein Remis erzwingen"
+   ],
+   "answer": 0,
+   "prompt": "Weiß am Zug. Warum tauscht Fischer mit 22. Sxd7+ seinen starken Springer gegen den passiven Läufer?",
+   "success": "Nach dem Tausch hat Weiß Läufer gegen Springer – in offener Stellung mit Bauern auf beiden Flügeln ist das ein Vorteil. Der Springer c5 war übrigens gar nicht angegriffen."
+  },
+  {
+   "type": "mark",
+   "fen": "4k3/3b4/4p3/3pPp2/3P1P2/8/3N1K2/8 w - - 0 1",
+   "targets": [
+    "d7"
+   ],
+   "prompt": "Weiß am Zug. Klicke den schlechten Läufer an.",
+   "hints": [
+    "Auf welcher Feldfarbe stehen die schwarzen Bauern d5, e6 und f5?"
+   ],
+   "success": "Der Läufer d7 steht wie seine Bauern d5, e6 und f5 auf hellen Feldern. Gegen ihn ist ein Springer, der auf den dunklen Feldern Halt findet, oft die bessere Figur."
+  },
+  {
+   "type": "choice",
+   "fen": "r2q1rk1/pp2ppbp/6p1/n1p5/2BPP1b1/2P1BP2/P3N1PP/R2Q1RK1 w - - 1 12",
+   "options": [
+    "In offenen Stellungen mit Bauern auf beiden Flügeln",
+    "In geschlossenen Stellungen mit festen Bauernketten",
+    "Wenn alle Bauern auf einem Flügel stehen"
+   ],
+   "answer": 0,
+   "prompt": "Wann ist das Läuferpaar am stärksten?",
+   "success": "In offenen Stellungen: Dann wirken beide Läufer weit, und Bauern auf beiden Flügeln geben ihnen Ziele."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r4k2/3r1ppp/p4n2/3pR3/1P6/3B1P2/P5PP/R5K1 w - - 0 23",
+  "level": "auto",
+  "text": "Spiele die Stellung aus Fischer – Petrosjan nach 22… Txd7 selbst. Bring deine Türme auf die c-Linie und die 7. Reihe, und halte den Springer mit Bauern auf dunklen Feldern in Schach.",
+  "task": "Läufer gegen Springer: Türme aktivieren, 7. Reihe besetzen.",
+  "goals": [
+   {
+    "kind": "rank",
+    "rank": 7,
+    "piece": "r",
+    "text": "Ein Turm dringt auf der 7. Reihe ein"
+   },
+   {
+    "kind": "hold",
+    "text": "Partie nicht verloren"
+   }
+  ]
+ }
+}

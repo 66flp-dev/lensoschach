@@ -430,6 +430,61 @@
   ]
  },
  {
+  "id": "c-springer-laeufer",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Springer gegen Läufer, Läuferpaar",
+  "goals": [
+   "Erkennen, wann der Läufer und wann der Springer stärker ist",
+   "Den Wert des Läuferpaars einschätzen"
+  ]
+ },
+ {
+  "id": "c-qualitaetsopfer",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Das positionelle Qualitätsopfer",
+  "goals": [
+   "Verstehen, wann sich ein Turm gegen eine Leichtfigur lohnt",
+   "Die Ausgleiche für die Qualität erkennen"
+  ]
+ },
+ {
+  "id": "c-prophylaxe",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Prophylaxe: Was will der Gegner?",
+  "goals": [
+   "Vor jedem Zug fragen, was der Gegner vorhat",
+   "Drohungen und Pläne des Gegners mit einem Vorbeugezug verhindern"
+  ]
+ },
+ {
+  "id": "c-blockade",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Blockade",
+  "goals": [
+   "Freibauern und Isolani blockieren",
+   "Den Springer als besten Blockadeur einsetzen"
+  ]
+ },
+ {
+  "id": "c-zwei-schwaechen",
+  "block": "C",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Zwei Schwächen und der richtige Abtausch",
+  "goals": [
+   "Das Prinzip der zwei Schwächen anwenden",
+   "Wissen, wann man Figuren tauscht und ins Endspiel geht"
+  ]
+ },
+ {
   "id": "e-lucena",
   "block": "E",
   "stage": "aufbau",
