@@ -1,0 +1,164 @@
+{
+ "id": "e-vancura",
+ "block": "E",
+ "stage": "vertiefung",
+ "area": "R",
+ "title": "Die Vančura-Stellung",
+ "goals": [
+  "Die Vančura-Stellung gegen den a-Bauern kennen",
+  "Mit dem Turm von der Seite verteidigen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Turm und a-Bauer gegen Turm: Der weiße Turm steht vor seinem Bauern auf a8, der Bauer schon auf a6. Hinter dem Bauern hilft der schwarze Turm hier nicht mehr.",
+    "Die Rettung ist die Vančura-Stellung, benannt nach Josef Vančura: Der schwarze Turm greift den Bauern von der Seite an, von f6 aus."
+   ],
+   "fen": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 0 1",
+   "marks": [
+    "a6",
+    "f6"
+   ],
+   "arrows": [
+    [
+     "f6",
+     "a6"
+    ]
+   ]
+  },
+  {
+   "text": [
+    "Der schwarze König bleibt auf g7 oder h7. Kommt der weiße König näher, gibt der Turm Schach von der Seite und kehrt danach auf die 6. Reihe zurück.",
+    "Zieht der Bauer nach a7, stellt sich der Turm mit … Ta6 hinter ihn."
+   ],
+   "fen": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 0 1",
+   "orientation": "b"
+  }
+ ],
+ "demo": {
+  "intro": "Die Vančura-Stellung. Weiß am Zug versucht, mit dem König zu helfen.",
+  "fen": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 0 1",
+  "moves": [
+   {
+    "san": "Kb5",
+    "text": "Der weiße König will seinem Bauern helfen."
+   },
+   {
+    "san": "Rf5+",
+    "text": "Schach von der Seite."
+   },
+   {
+    "san": "Kc6",
+    "text": ""
+   },
+   {
+    "san": "Rf6+",
+    "text": ""
+   },
+   {
+    "san": "Kd5",
+    "text": ""
+   },
+   {
+    "san": "Rf5+",
+    "text": ""
+   },
+   {
+    "san": "Ke6",
+    "text": ""
+   },
+   {
+    "san": "Rf6+",
+    "text": ""
+   },
+   {
+    "san": "Ke5",
+    "text": "Der König greift den Turm an."
+   },
+   {
+    "san": "Rb6",
+    "text": "Der Turm weicht aus und bleibt auf der 6. Reihe – er greift den Bauern weiter an."
+   },
+   {
+    "san": "Kd5",
+    "text": ""
+   },
+   {
+    "san": "Rf6",
+    "text": "Zurück nach f6."
+   },
+   {
+    "san": "Kd4",
+    "text": ""
+   },
+   {
+    "san": "Rb6",
+    "text": ""
+   },
+   {
+    "san": "Kc5",
+    "text": ""
+   },
+   {
+    "san": "Rf6",
+    "text": ""
+   },
+   {
+    "san": "Ra7+",
+    "text": ""
+   },
+   {
+    "san": "Kg6",
+    "text": ""
+   },
+   {
+    "san": "Ra8",
+    "text": ""
+   },
+   {
+    "san": "Kg7",
+    "text": "Weiß kommt nicht weiter. Laut Endspieltabelle ist die Ausgangsstellung remis, was Weiß auch zieht."
+   }
+  ],
+  "orientation": "b"
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "…Tf6 – von der Seite",
+    "…Ta1 – hinter den Bauern",
+    "…Tb1+ – sofort Schach"
+   ],
+   "prompt": "Schwarz am Zug. Nur einer dieser Züge hält das Remis. Welcher?",
+   "hints": [
+    "Von wo greift der Turm den Bauern a6 an, ohne dass der weiße König ihn bedrängt?"
+   ],
+   "success": "Laut Endspieltabelle hält …Tf6 (ebenso …Tf4+). Nach …Ta1 oder …Tb1+ gewinnt Weiß."
+  },
+  {
+   "type": "choice",
+   "fen": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "Von der Seite greift er a6 an und kann dem weißen König Schach von der Seite geben",
+    "Auf f6 schützt er seinen König vor einem Matt",
+    "Auf f6 kann ihn der weiße Turm nicht angreifen"
+   ],
+   "prompt": "Warum steht der schwarze Turm auf f6?",
+   "success": "Der Turm bindet den weißen Turm an den Bauern und schickt den weißen König mit Schachs zurück, sobald er sich nähert."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
+  "orientation": "b",
+  "goal": "hold",
+  "limit": 15,
+  "text": "Schwarz am Zug. Stell den Turm in die Vančura-Stellung und halte 15 Züge lang das Remis."
+ }
+}

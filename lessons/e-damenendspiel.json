@@ -1,0 +1,106 @@
+{
+ "id": "e-damenendspiel",
+ "block": "E",
+ "stage": "vertiefung",
+ "area": "R",
+ "title": "Dame gegen Bauer auf der 7. Reihe",
+ "goals": [
+  "Die Dame gegen einen Bauern kurz vor der Umwandlung führen",
+  "Die Remisausnahmen mit Läufer- und Turmbauern kennen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Ein Bauer kurz vor der Umwandlung gegen die Dame: Meist gewinnt die Dame, auch wenn ihr König weit weg ist.",
+    "Die Methode: Mit Schachs und Angriffen auf den Bauern zwingt die Dame den König vor seinen Bauern. Dann ist das Umwandlungsfeld besetzt, und der weiße König gewinnt ein Tempo, um heranzukommen."
+   ],
+   "fen": "K7/7Q/8/8/8/8/3pk3/8 w - - 0 1",
+   "marks": [
+    "d1"
+   ]
+  },
+  {
+   "text": [
+    "Ausnahmen sind der Läuferbauer (c- und f-Bauer) und der Turmbauer (a- und h-Bauer), wenn der weiße König zu weit weg ist.",
+    "Beim c-Bauern flüchtet der schwarze König in die Ecke nach a1: Schlägt die Dame dann den Bauern, ist Schwarz patt. Beim a-Bauern steht der König im Eck vor seinem Bauern und ist ebenfalls schnell patt."
+   ],
+   "fen": "K7/7Q/8/8/8/8/1kp5/8 w - - 0 1"
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der weiße König ist weit weg.",
+  "fen": "K7/7Q/8/8/8/8/3pk3/8 w - - 0 1",
+  "moves": [
+   {
+    "san": "Qe4+",
+    "text": "Die Dame nähert sich mit Schach."
+   },
+   {
+    "san": "Kf2",
+    "text": ""
+   },
+   {
+    "san": "Qd3",
+    "text": "Die Dame greift den Bauern an."
+   },
+   {
+    "san": "Ke1",
+    "text": "Der König muss den Bauern decken."
+   },
+   {
+    "san": "Qe3+",
+    "text": "Schach – der König muss vor seinen Bauern."
+   },
+   {
+    "san": "Kd1",
+    "text": "Der König steht auf d1, der Bauer kann nicht umwandeln."
+   },
+   {
+    "san": "Kb7",
+    "text": "Jetzt hat Weiß Zeit: Der König kommt einen Schritt näher."
+   },
+   {
+    "san": "Kc1",
+    "text": "Das Muster wiederholt sich, bis der weiße König heran ist. Laut Engine gewinnt Weiß."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "K7/7Q/8/8/8/8/3pk3/8 w - - 0 1",
+   "solutions": [
+    "h7e4",
+    "h7c2",
+    "h7h2",
+    "h7h5",
+    "h7e7"
+   ],
+   "prompt": "Weiß am Zug. Finde einen Zug, der gewinnt.",
+   "hints": [
+    "Gib Schach oder greif den Bauern an – lass dem König keine Zeit."
+   ],
+   "success": "Laut Endspieltabelle gewinnen De4+, Dc2, Dh2+, Dh5+ und De7+. Alle anderen Züge geben den Gewinn aus der Hand."
+  },
+  {
+   "type": "choice",
+   "fen": "K7/7Q/8/8/8/8/1kp5/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Der c-Bauer (Läuferbauer)",
+    "Der d-Bauer (Mittelbauer)",
+    "Gegen jeden Bauern gewinnt die Dame"
+   ],
+   "prompt": "Weiß am Zug, der König ist weit weg. Gegen welchen Bauern auf der 7. Reihe hält Schwarz hier remis?",
+   "success": "Laut Endspieltabelle ist diese Stellung mit dem c-Bauern remis, die mit dem d-Bauern gewonnen. Der Grund ist das Patt in der Ecke."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "K7/7Q/8/8/8/8/3pk3/8 w - - 0 1",
+  "goal": "gain",
+  "target": 1,
+  "limit": 30,
+  "text": "Weiß am Zug. Zwing den König vor seinen Bauern, hol deinen König heran und gewinne den Bauern."
+ }
+}

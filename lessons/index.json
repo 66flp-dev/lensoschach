@@ -540,6 +540,39 @@
   ]
  },
  {
+  "id": "e-vancura",
+  "block": "E",
+  "stage": "vertiefung",
+  "area": "R",
+  "title": "Die Vančura-Stellung",
+  "goals": [
+   "Die Vančura-Stellung gegen den a-Bauern kennen",
+   "Mit dem Turm von der Seite verteidigen"
+  ]
+ },
+ {
+  "id": "e-kurze-seite",
+  "block": "E",
+  "stage": "vertiefung",
+  "area": "R",
+  "title": "Kurze und lange Seite",
+  "goals": [
+   "Kurze und lange Seite unterscheiden",
+   "Mit dem Turm von der langen Seite Schach geben"
+  ]
+ },
+ {
+  "id": "e-damenendspiel",
+  "block": "E",
+  "stage": "vertiefung",
+  "area": "R",
+  "title": "Dame gegen Bauer auf der 7. Reihe",
+  "goals": [
+   "Die Dame gegen einen Bauern kurz vor der Umwandlung führen",
+   "Die Remisausnahmen mit Läufer- und Turmbauern kennen"
+  ]
+ },
+ {
   "id": "f-themen-taktik",
   "block": "F",
   "stage": "aufbau",

@@ -1,0 +1,128 @@
+{
+ "id": "e-kurze-seite",
+ "block": "E",
+ "stage": "vertiefung",
+ "area": "R",
+ "title": "Kurze und lange Seite",
+ "goals": [
+  "Kurze und lange Seite unterscheiden",
+  "Mit dem Turm von der langen Seite Schach geben"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Der Bauer teilt das Brett in zwei Seiten. Beim e-Bauern ist die Königsseite mit den Linien f bis h die kurze Seite, die Damenseite mit den Linien a bis d die lange.",
+    "Kann der Verteidiger die Philidor-Stellung nicht mehr einnehmen, gilt: König auf die kurze Seite, Turm auf die lange."
+   ],
+   "fen": "3K4/4Pk2/8/8/8/8/6R1/r7 b - - 0 1",
+   "orientation": "b",
+   "marks": [
+    "e7"
+   ]
+  },
+  {
+   "text": [
+    "Der Turm braucht Abstand zum Bauern – mindestens vier Linien. Sonst greift der weiße König ihn an, und die Schachs hören auf. Diesen Abstand hat er nur auf der langen Seite.",
+    "Hier steht alles richtig: der schwarze König auf f7, der Turm auf a1. Stünde der König auf der langen Seite, verstellte er seinem Turm die Schachs."
+   ],
+   "fen": "3K4/4Pk2/8/8/8/8/6R1/r7 b - - 0 1",
+   "orientation": "b",
+   "arrows": [
+    [
+     "a1",
+     "a8"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Schwarz am Zug. Der König steht auf der kurzen Seite (f7), der Turm auf der langen (a1).",
+  "fen": "3K4/4Pk2/8/8/8/8/6R1/r7 b - - 0 1",
+  "moves": [
+   {
+    "san": "Ra8+",
+    "text": "Schach von der langen Seite."
+   },
+   {
+    "san": "Kd7",
+    "text": ""
+   },
+   {
+    "san": "Ra7+",
+    "text": "Der Turm verfolgt den König."
+   },
+   {
+    "san": "Kd6",
+    "text": ""
+   },
+   {
+    "san": "Ra6+",
+    "text": ""
+   },
+   {
+    "san": "Kd5",
+    "text": ""
+   },
+   {
+    "san": "Ra5+",
+    "text": ""
+   },
+   {
+    "san": "Kc6",
+    "text": ""
+   },
+   {
+    "san": "Ra6+",
+    "text": ""
+   },
+   {
+    "san": "Kb7",
+    "text": "Der König greift den Turm an."
+   },
+   {
+    "san": "Re6",
+    "text": "Der Turm weicht nach e6 aus und greift den Bauern an. Gemeinsam mit dem König gewinnt er ihn – remis."
+   }
+  ],
+  "orientation": "b"
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "3K4/4Pk2/8/8/8/8/6R1/r7 b - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "…Ta8+ – Schach von der langen Seite",
+    "…Th1 – Turm auf die kurze Seite",
+    "…Kf6 – König vom Bauern weg"
+   ],
+   "prompt": "Schwarz am Zug. Nur einer dieser Züge hält das Remis. Welcher?",
+   "hints": [
+    "Der weiße König droht, mit dem Bauern zu marschieren. Was hält ihn auf?"
+   ],
+   "success": "Laut Endspieltabelle hält …Ta8+ (ebenso …Td1+). Nach …Th1 oder …Kf6 gewinnt Weiß."
+  },
+  {
+   "type": "choice",
+   "fen": "3K4/4Pk2/8/8/8/8/6R1/r7 b - - 0 1",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "König auf die kurze Seite, Turm auf die lange",
+    "König auf die lange Seite, Turm auf die kurze",
+    "König und Turm auf dieselbe Seite"
+   ],
+   "prompt": "Wohin gehören beim Verteidigen König und Turm?",
+   "success": "Der König geht auf die kurze Seite, damit der Turm von der langen Seite mit genug Abstand Schach geben kann."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "3K4/4Pk2/8/8/8/8/6R1/r7 b - - 0 1",
+  "orientation": "b",
+  "goal": "hold",
+  "limit": 15,
+  "text": "Schwarz am Zug. Verteidige von der langen Seite und halte 15 Züge lang das Remis."
+ }
+}
