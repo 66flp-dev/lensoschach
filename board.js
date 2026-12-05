@@ -88,7 +88,7 @@ export class Board {
     const list = this.screenSquares();
     [...this.sqLayer.children].forEach((d, i) => {
       const sq = list[i];
-      const light = (FILES.indexOf(sq[0]) + Number(sq[1])) % 2 === 1;
+      const light = (FILES.indexOf(sq[0]) + Number(sq[1])) % 2 === 0; // a1 dunkel, h1 hell
       d.className = 'b-sq ' + (light ? 'light' : 'dark');
       d.dataset.sq = sq;
       d.innerHTML = '';

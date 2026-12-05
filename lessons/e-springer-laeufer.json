@@ -1,0 +1,146 @@
+{
+ "id": "e-springer-laeufer",
+ "block": "E",
+ "stage": "vertiefung",
+ "area": "R",
+ "title": "Springer gegen Läufer im Endspiel",
+ "goals": [
+  "Erkennen, wann im Endspiel der Läufer und wann der Springer stärker ist",
+  "Einen schlechten Läufer gezielt ausnutzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Freibauer am Rand und Bauern auf beiden Flügeln: Der Läufer unterstützt den a-Bauern aus der Ferne und hilft zugleich am Königsflügel.",
+    "Laut Engine gewinnt Weiß hier klar."
+   ],
+   "fen": "5k2/5pp1/2n4p/8/P7/2K4P/4BPP1/8 w - - 0 1",
+   "marks": [
+    "a4",
+    "e2"
+   ]
+  },
+  {
+   "text": [
+    "Dieselben Bauern, aber mit Springer gegen Läufer: Der Springer kann nicht gleichzeitig hier und dort sein. Laut Engine hat Weiß kaum noch Vorteil."
+   ],
+   "fen": "5k2/5pp1/2b4p/8/P7/2K4P/4NPP1/8 w - - 0 1",
+   "marks": [
+    "a4",
+    "e2"
+   ]
+  },
+  {
+   "text": [
+    "Umgekehrt ist der Springer stärker gegen einen schlechten Läufer: Alle schwarzen Bauern stehen auf hellen Feldern, genau wie der Läufer. Der weiße König kann über die dunklen Felder eindringen, denn dort kann ihn der Läufer nie angreifen."
+   ],
+   "fen": "2b5/4k3/4p1p1/3pP1P1/3P4/4K3/2N5/8 w - - 0 1",
+   "marks": [
+    "c8",
+    "d5",
+    "e6",
+    "g6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Springer gegen schlechten Läufer.",
+  "fen": "2b5/4k3/4p1p1/3pP1P1/3P4/4K3/2N5/8 w - - 0 1",
+  "moves": [
+   {
+    "san": "Kd2",
+    "text": ""
+   },
+   {
+    "san": "Bd7",
+    "text": "Der Läufer findet keine Ziele."
+   },
+   {
+    "san": "Ne1",
+    "text": "Der Springer wechselt nach d3."
+   },
+   {
+    "san": "Kd8",
+    "text": ""
+   },
+   {
+    "san": "Kc3",
+    "text": "Der König geht über die dunklen Felder c3, b4 und a5 nach vorn."
+   },
+   {
+    "san": "Kc7",
+    "text": ""
+   },
+   {
+    "san": "Nd3",
+    "text": ""
+   },
+   {
+    "san": "Be8",
+    "text": ""
+   },
+   {
+    "san": "Kb4",
+    "text": ""
+   },
+   {
+    "san": "Kc6",
+    "text": ""
+   },
+   {
+    "san": "Ka5",
+    "text": "Weiß dringt ein."
+   },
+   {
+    "san": "Bf7",
+    "text": "Laut Engine steht Weiß klar auf Gewinn."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "2b5/4k3/4p1p1/3pP1P1/3P4/4K3/2N5/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Auf den dunklen Feldern",
+    "Auf den hellen Feldern",
+    "Nur am Brettrand"
+   ],
+   "prompt": "Weiß am Zug. Wo ist der weiße König vor dem schwarzen Läufer sicher?",
+   "success": "Der Läufer c8 läuft nur auf hellen Feldern. Auf dunklen Feldern kann er den weißen König nie angreifen."
+  },
+  {
+   "type": "choice",
+   "fen": "5k2/5pp1/2n4p/8/P7/2K4P/4BPP1/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Bei Freibauern und Bauern auf beiden Flügeln",
+    "Wenn alle Bauern auf einem Flügel stehen und festgelegt sind",
+    "Wenn die eigenen Bauern auf der Farbe des Läufers stehen"
+   ],
+   "prompt": "Wann ist der Läufer im Endspiel meist stärker als der Springer?",
+   "success": "Der Läufer wirkt auf große Entfernung. Mit Freibauern und Bauern auf beiden Flügeln spielt er diese Stärke aus – der Springer ist zu langsam."
+  },
+  {
+   "type": "choice",
+   "fen": "2b5/4k3/4p1p1/3pP1P1/3P4/4K3/2N5/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Wenn die gegnerischen Bauern auf der Farbe des Läufers festgelegt sind",
+    "Wenn die Stellung offen ist und Bauern auf beiden Flügeln stehen",
+    "Wenn der Gegner einen Freibauern am Rand hat"
+   ],
+   "prompt": "Wann ist der Springer im Endspiel meist stärker als der Läufer?",
+   "success": "Gegen einen schlechten Läufer: Die Bauern des Gegners sind dann Ziele, die der Läufer nicht verteidigen kann, und der eigene König findet sichere Felder."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "2b5/4k3/4p1p1/3pP1P1/3P4/4K3/2N5/8 w - - 0 1",
+  "goal": "gain",
+  "target": 1,
+  "limit": 30,
+  "text": "Weiß am Zug. Nutze den schlechten Läufer aus: König über die dunklen Felder, Springer gegen die schwachen Bauern. Gewinne Material."
+ }
+}

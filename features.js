@@ -10,7 +10,7 @@ const other = (c) => (c === 'w' ? 'b' : 'w');
 const SIDE = { w: 'Weiß', b: 'Schwarz' };
 const fileIdx = (sq) => FILES.indexOf(sq[0]);
 const rank = (sq) => Number(sq[1]);
-const sqColor = (sq) => (fileIdx(sq) + rank(sq)) % 2; // 0 = dunkel, 1 = hell
+const sqColor = (sq) => (fileIdx(sq) + rank(sq)) % 2; // 1 = dunkel (a1), 0 = hell (h1); nur für Vergleiche benutzt
 
 function pieces(c) {
   const out = [];

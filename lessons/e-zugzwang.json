@@ -1,0 +1,130 @@
+{
+ "id": "e-zugzwang",
+ "block": "E",
+ "stage": "vertiefung",
+ "area": "B",
+ "title": "Zugzwang, Reservetempi, Dreiecksmanöver",
+ "goals": [
+  "Zugzwang erkennen und ausnutzen",
+  "Reservetempi zählen und aufsparen",
+  "Mit dem Dreiecksmanöver das Zugrecht abgeben"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Zugzwang: Jeder Zug verschlechtert die eigene Stellung – man würde am liebsten passen. Im Bauernendspiel entscheidet oft, wer am Zug ist.",
+    "Wäre hier Schwarz am Zug, verlöre er laut Endspieltabelle mit jedem Zug: Sein König muss weichen."
+   ],
+   "fen": "8/1p1k4/8/1PPK4/8/8/8/8 b - - 0 1"
+  },
+  {
+   "text": [
+    "Reservetempi sind Bauernzüge, die man aufspart, um im richtigen Moment das Zugrecht abzugeben.",
+    "Hier hält Weiß mit a3 das Remis und behält a4 für später. Zieht er gleich a4, sind seine Bauernzüge verbraucht – laut Endspieltabelle verliert Weiß dann."
+   ],
+   "fen": "8/p7/3k4/4p3/4P3/3K4/P7/8 w - - 0 1",
+   "marks": [
+    "a2",
+    "a7"
+   ]
+  },
+  {
+   "text": [
+    "Gibt es keine Bauernzüge mehr, kann der König ein Tempo verlieren: Er zieht im Dreieck über drei Felder und steht wieder auf seinem Ausgangsfeld. Kann der gegnerische König nur zwischen zwei Feldern pendeln, ist danach er am Zug.",
+    "Hier bildet der weiße König das Dreieck d5–e5–d4."
+   ],
+   "fen": "8/1p1k4/8/1PPK4/8/8/8/8 w - - 0 1",
+   "arrows": [
+    [
+     "d5",
+     "e5"
+    ],
+    [
+     "e5",
+     "d4"
+    ],
+    [
+     "d4",
+     "d5"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der direkte Versuch c6+ führt nur zum Remis.",
+  "fen": "8/1p1k4/8/1PPK4/8/8/8/8 w - - 0 1",
+  "moves": [
+   {
+    "san": "Ke5",
+    "text": "Erster Schritt des Dreiecks."
+   },
+   {
+    "san": "Kc7",
+    "text": "Der schwarze König pendelt."
+   },
+   {
+    "san": "Kd4",
+    "text": "Zweiter Schritt."
+   },
+   {
+    "san": "Kd7",
+    "text": "Schwarz geht zurück nach d7."
+   },
+   {
+    "san": "Kd5",
+    "text": "Dieselbe Stellung wie am Anfang – aber jetzt ist Schwarz am Zug. Laut Endspieltabelle verliert er mit jedem Zug. Hier gewinnt Weiß übrigens auch mit dem Durchbruch b6; in anderen Stellungen ist das Dreieck oft der einzige Weg."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "8/1p1k4/8/1PPK4/8/8/8/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Ke5 – das Dreiecksmanöver beginnt",
+    "c6+ – sofort vorwärts"
+   ],
+   "prompt": "Weiß am Zug. Welcher Zug gewinnt?",
+   "hints": [
+    "Weiß möchte dieselbe Stellung mit Schwarz am Zug erreichen."
+   ],
+   "success": "Laut Endspieltabelle gewinnt Ke5, c6+ dagegen nur remis."
+  },
+  {
+   "type": "choice",
+   "fen": "8/p7/3k4/4p3/4P3/3K4/P7/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "a3",
+    "a4",
+    "Ke3"
+   ],
+   "prompt": "Weiß am Zug. Nur einer dieser Züge hält das Remis. Welcher?",
+   "hints": [
+    "Spar dir einen Bauernzug auf."
+   ],
+   "success": "a3 hält laut Endspieltabelle das Remis und lässt a4 als Reservetempo übrig. Nach a4 oder Ke3 verliert Weiß."
+  },
+  {
+   "type": "choice",
+   "fen": "8/1p1k4/8/1PPK4/8/8/8/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Der König kehrt nach drei Zügen auf sein Feld zurück – nun ist der Gegner am Zug",
+    "Der König greift drei Bauern nacheinander an",
+    "Der König weicht drei Schachs aus"
+   ],
+   "prompt": "Was bewirkt das Dreiecksmanöver?",
+   "success": "Es kostet den eigenen König drei Züge, den gegnerischen nur zwei – so wechselt das Zugrecht."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/1p1k4/8/1PPK4/8/8/8/8 w - - 0 1",
+  "goal": "promote",
+  "limit": 25,
+  "text": "Weiß am Zug. Gewinne die Stellung und bring einen Bauern zur Dame. Tipp: das Dreiecksmanöver.",
+  "tbWin": true
+ }
+}

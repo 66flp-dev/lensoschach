@@ -573,6 +573,41 @@
   ]
  },
  {
+  "id": "e-zugzwang",
+  "block": "E",
+  "stage": "vertiefung",
+  "area": "B",
+  "title": "Zugzwang, Reservetempi, Dreiecksmanöver",
+  "goals": [
+   "Zugzwang erkennen und ausnutzen",
+   "Reservetempi zählen und aufsparen",
+   "Mit dem Dreiecksmanöver das Zugrecht abgeben"
+  ]
+ },
+ {
+  "id": "e-springer-laeufer",
+  "block": "E",
+  "stage": "vertiefung",
+  "area": "R",
+  "title": "Springer gegen Läufer im Endspiel",
+  "goals": [
+   "Erkennen, wann im Endspiel der Läufer und wann der Springer stärker ist",
+   "Einen schlechten Läufer gezielt ausnutzen"
+  ]
+ },
+ {
+  "id": "e-festungen",
+  "block": "E",
+  "stage": "vertiefung",
+  "area": "R",
+  "title": "Festungen: falscher Läufer, ungleichfarbige Läufer",
+  "goals": [
+   "Wissen, was eine Festung ist",
+   "Den falschen Läufer erkennen",
+   "Mit ungleichfarbigen Läufern trotz Minusbauern remis halten"
+  ]
+ },
+ {
   "id": "f-themen-taktik",
   "block": "F",
   "stage": "aufbau",

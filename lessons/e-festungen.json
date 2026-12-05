@@ -1,0 +1,115 @@
+{
+ "id": "e-festungen",
+ "block": "E",
+ "stage": "vertiefung",
+ "area": "R",
+ "title": "Festungen: falscher Läufer, ungleichfarbige Läufer",
+ "goals": [
+  "Wissen, was eine Festung ist",
+  "Den falschen Läufer erkennen",
+  "Mit ungleichfarbigen Läufern trotz Minusbauern remis halten"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Eine Festung ist eine Stellung, in der die stärkere Seite trotz Mehrmaterial nicht durchkommt.",
+    "Das bekannteste Beispiel ist der falsche Läufer: Läufer und Randbauer gewinnen nicht, wenn der Läufer das Umwandlungsfeld nicht beherrscht und der gegnerische König in der Ecke steht. Hier ist h8 dunkel, der Läufer hell – laut Endspieltabelle remis, was Weiß auch zieht."
+   ],
+   "fen": "7k/8/5K2/7P/8/8/8/3B4 w - - 0 1",
+   "marks": [
+    "h8",
+    "d1"
+   ]
+  },
+  {
+   "text": [
+    "Mit dem schwarzfeldrigen Läufer gewinnt Weiß dieselbe Stellung laut Endspieltabelle mit jedem Zug."
+   ],
+   "fen": "7k/8/5K2/7P/8/8/8/4B3 w - - 0 1",
+   "marks": [
+    "h8",
+    "e1"
+   ]
+  },
+  {
+   "text": [
+    "Ungleichfarbige Läufer: Weiß hat zwei Mehrbauern, trotzdem ist es remis. Der schwarze König blockiert auf e7, der Läufer hält f6 – beide Felder kann der weißfeldrige Läufer nicht angreifen."
+   ],
+   "fen": "3b4/4k3/4P3/5P2/4K3/3B4/8/8 b - - 0 1",
+   "marks": [
+    "e7",
+    "f6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug. Der falsche Läufer: Der weißfeldrige Läufer kann h8 nicht beherrschen.",
+  "fen": "7k/8/5K2/7P/8/8/8/3B4 w - - 0 1",
+  "moves": [
+   {
+    "san": "h6",
+    "text": "Der Bauer rückt vor."
+   },
+   {
+    "san": "Kg8",
+    "text": "Der König verlässt die Ecke kurz."
+   },
+   {
+    "san": "h7+",
+    "text": "Schach – zurück in die Ecke."
+   },
+   {
+    "san": "Kh8",
+    "text": "Jetzt wäre 3. Kg6 patt. Ohne Kontrolle über h8 vertreibt Weiß den König nie aus der Ecke."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "7k/8/5K2/7P/8/8/8/3B4 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "Mit einem schwarzfeldrigen Läufer – er beherrscht h8",
+    "Mit einem weißfeldrigen Läufer",
+    "Mit beiden gleich gut"
+   ],
+   "prompt": "Mit welchem Läufer gewinnt Weiß, wenn der schwarze König in der Ecke h8 vor dem h-Bauern steht?",
+   "success": "Nur mit dem Läufer, der das Umwandlungsfeld beherrscht. Mit dem weißfeldrigen ist es laut Endspieltabelle remis."
+  },
+  {
+   "type": "choice",
+   "fen": "3b4/4k3/8/4PP2/4K3/3B4/8/8 w - - 0 1",
+   "answer": 0,
+   "options": [
+    "f6+",
+    "e6"
+   ],
+   "prompt": "Weiß am Zug, zwei Mehrbauern. Welcher Zug gewinnt – und welcher erlaubt Schwarz eine Festung?",
+   "hints": [
+    "Auf welches Feld zielt der schwarze Läufer?"
+   ],
+   "success": "Laut Endspieltabelle gewinnt f6+. Nach e6? blockiert der König auf e7, der Läufer hält f6 – Festung, remis."
+  },
+  {
+   "type": "choice",
+   "fen": "3b4/4k3/4P3/5P2/4K3/3B4/8/8 b - - 0 1",
+   "answer": 0,
+   "options": [
+    "Eine Stellung, in der die stärkere Seite trotz Mehrmaterial nicht durchkommt",
+    "Ein König, der sich hinter seinen Bauern versteckt",
+    "Ein Turm auf der 7. Reihe"
+   ],
+   "prompt": "Was ist eine Festung?",
+   "success": "Genau: Die Verteidigung steht so fest, dass Mehrmaterial nicht reicht."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "3b4/4k3/4P3/5P2/4K3/3B4/8/8 b - - 0 1",
+  "orientation": "b",
+  "goal": "hold",
+  "limit": 15,
+  "text": "Schwarz am Zug, zwei Bauern weniger. Halte die Festung 15 Züge lang: König vor dem e-Bauern, Läufer gegen f6."
+ }
+}
