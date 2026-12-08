@@ -1,0 +1,220 @@
+{
+ "id": "f-oper",
+ "block": "F",
+ "stage": "vertiefung",
+ "area": "B",
+ "title": "Morphys Opernpartie (Paris 1858)",
+ "goals": [
+  "Erleben, wie Entwicklungsvorsprung und offene Linien gewinnen",
+  "Fesselung und Opfer im Angriff auf den König in der Mitte"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Paris, Herbst 1858: Paul Morphy spielt in einer Loge der Oper gegen den Herzog Karl von Braunschweig und den Grafen Isouard, die gemeinsam beraten.",
+    "Die Partie ist kurz und eine der bekanntesten überhaupt – ein Lehrstück über Entwicklung und Angriff."
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  },
+  {
+   "text": [
+    "Achte beim Nachspielen auf drei Dinge: Morphy entwickelt seine Figuren, statt Bauern zu schlagen. Er öffnet Linien gegen den schwarzen König, der in der Mitte bleibt. Und er nutzt Fesselungen, bis die schwarzen Figuren sich nicht mehr bewegen können."
+   ],
+   "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 2 12",
+   "marks": [
+    "d7",
+    "f6",
+    "e8"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Morphy – Herzog Karl / Graf Isouard, Paris 1858. Morphy hat Weiß.",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "moves": [
+   {
+    "san": "e4",
+    "text": ""
+   },
+   {
+    "san": "e5",
+    "text": ""
+   },
+   {
+    "san": "Nf3",
+    "text": ""
+   },
+   {
+    "san": "d6",
+    "text": "Die Philidor-Verteidigung."
+   },
+   {
+    "san": "d4",
+    "text": ""
+   },
+   {
+    "san": "Bg4",
+    "text": "Gilt seit Langem als schwach – Bobby Fischer nannte ihn einen schwachen Zug. Laut Engine ist etwa … Sd7 besser."
+   },
+   {
+    "san": "dxe5",
+    "text": ""
+   },
+   {
+    "san": "Bxf3",
+    "text": ""
+   },
+   {
+    "san": "Qxf3",
+    "text": ""
+   },
+   {
+    "san": "dxe5",
+    "text": ""
+   },
+   {
+    "san": "Bc4",
+    "text": "Läufer und Dame zielen auf f7."
+   },
+   {
+    "san": "Nf6",
+    "text": "Ein natürlicher Zug, der aber f7 nicht deckt. Besser war … Df6 oder … Dd7."
+   },
+   {
+    "san": "Qb3",
+    "text": "Doppelangriff auf b7 und f7."
+   },
+   {
+    "san": "Qe7",
+    "text": "Die einzige vernünftige Verteidigung."
+   },
+   {
+    "san": "Nc3",
+    "text": "Morphy entwickelt lieber, als den Bauern b7 zu nehmen."
+   },
+   {
+    "san": "c6",
+    "text": ""
+   },
+   {
+    "san": "Bg5",
+    "text": "Fesselung: Der Springer f6 ist an die Dame gebunden."
+   },
+   {
+    "san": "b5",
+    "text": "Vertreibt den Läufer, erlaubt aber ein Opfer."
+   },
+   {
+    "san": "Nxb5",
+    "text": "Das erste Opfer. Laut Engine der mit Abstand stärkste Zug."
+   },
+   {
+    "san": "cxb5",
+    "text": ""
+   },
+   {
+    "san": "Bxb5+",
+    "text": "Schach, und der Läufer fesselt den Springer d7."
+   },
+   {
+    "san": "Nbd7",
+    "text": ""
+   },
+   {
+    "san": "O-O-O",
+    "text": "Der Turm kommt auf die offene d-Linie. Der Springer d7 ist jetzt doppelt gefesselt."
+   },
+   {
+    "san": "Rd8",
+    "text": ""
+   },
+   {
+    "san": "Rxd7",
+    "text": "Das zweite Opfer."
+   },
+   {
+    "san": "Rxd7",
+    "text": ""
+   },
+   {
+    "san": "Rd1",
+    "text": "Wieder ein Angriff auf den gefesselten Turm d7."
+   },
+   {
+    "san": "Qe6",
+    "text": "Die Dame löst die Fesselung des Springers f6."
+   },
+   {
+    "san": "Bxd7+",
+    "text": ""
+   },
+   {
+    "san": "Nxd7",
+    "text": ""
+   },
+   {
+    "san": "Qb8+",
+    "text": "Das Damenopfer!"
+   },
+   {
+    "san": "Nxb8",
+    "text": ""
+   },
+   {
+    "san": "Rd8#",
+    "text": "Matt: Der Turm d8 ist vom Läufer g5 gedeckt."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+   "solutions": [
+    "c3b5"
+   ],
+   "prompt": "Weiß am Zug. Schwarz hat gerade … b5 gespielt. Wie reagiert Morphy?",
+   "hints": [
+    "Ein Opfer öffnet Linien gegen den König in der Mitte."
+   ],
+   "success": "Sxb5! Nach … cxb5 Lxb5+ ist der schwarze König in der Mitte schutzlos."
+  },
+  {
+   "type": "move",
+   "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+   "solutions": [
+    "d1d7"
+   ],
+   "prompt": "Weiß am Zug. Der Springer d7 ist doppelt gefesselt. Was spielt Morphy?",
+   "hints": [
+    "Schlag auf d7 – auch wenn es einen Turm kostet."
+   ],
+   "success": "Txd7! Nach … Txd7 kommt der zweite Turm nach d1 und greift den gefesselten Turm erneut an."
+  },
+  {
+   "type": "move",
+   "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+   "solutions": [
+    "b3b8"
+   ],
+   "prompt": "Weiß am Zug. Matt in zwei Zügen – mit einem Damenopfer.",
+   "hints": [
+    "Lenk den Springer d7 ab."
+   ],
+   "success": "Db8+! Sxb8 Td8#. Der Springer musste d7 verlassen, und der Läufer g5 deckt d8."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+  "level": "auto",
+  "text": "Spiele die Stellung nach 11… Sbd7 gegen den Computer und gewinne sie wie Morphy: Öffne Linien gegen den König in der Mitte.",
+  "task": "Angriff auf den König in der Mitte – gewinne die Partie.",
+  "goals": [
+   {
+    "kind": "win",
+    "text": "Partie gewonnen"
+   }
+  ]
+ }
+}

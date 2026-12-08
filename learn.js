@@ -16,7 +16,7 @@ const BLOCKS = [
   ['C', 'Strategie', 'Figurenaktivität, Läufer, offene Linien, Vorposten, Bauernschwächen, Königssicherheit', 'Ungleichgewichte, Bauernstrukturen wie Karlsbad und Igel, Prophylaxe, Blockade', 17],
   ['D', 'Eröffnungen', 'Startrepertoire: Damengambit, 1. … e5, abgelehntes Damengambit', 'Kompendium mit rund 30 Eröffnungen', 0],
   ['E', 'Endspiel', 'Lucena, Philidor, aktiver Turm, Turm hinter dem Freibauern, Bauernmehrheit', 'Vančura-Stellung, kurze und lange Seite, Dame gegen Bauer, Zugzwang und Dreiecksmanöver, Springer gegen Läufer, Festungen', 11],
-  ['F', 'Anwendung', 'Themenpartien, Analyse eigener Partien', 'Kommentierte Meisterpartien', 8],
+  ['F', 'Anwendung', 'Themenpartien, Analyse eigener Partien', 'Kommentierte Meisterpartien: Morphy, Fischer, Nimzowitsch; Saavedra-Studie', 8],
 ];
 const PASS = 0.8;
 

@@ -650,5 +650,49 @@
    "Eine eigene Partie in drei Schritten auswerten",
    "Fehler einordnen und daraus ein Lernziel ableiten"
   ]
+ },
+ {
+  "id": "f-oper",
+  "block": "F",
+  "stage": "vertiefung",
+  "area": "B",
+  "title": "Morphys Opernpartie (Paris 1858)",
+  "goals": [
+   "Erleben, wie Entwicklungsvorsprung und offene Linien gewinnen",
+   "Fesselung und Opfer im Angriff auf den König in der Mitte"
+  ]
+ },
+ {
+  "id": "f-jahrhundert",
+  "block": "F",
+  "stage": "vertiefung",
+  "area": "B",
+  "title": "Die Partie des Jahrhunderts: Byrne – Fischer 1956",
+  "goals": [
+   "Opfer gegen einen König in der Mitte verstehen",
+   "Die Windmühle mit Abzugsschachs kennen"
+  ]
+ },
+ {
+  "id": "f-zugzwang",
+  "block": "F",
+  "stage": "vertiefung",
+  "area": "S",
+  "title": "Die unsterbliche Zugzwangpartie: Sämisch – Nimzowitsch 1923",
+  "goals": [
+   "Raumgewinn und Opfer für dauerhafte Aktivität verstehen",
+   "Zugzwang im Mittelspiel erkennen"
+  ]
+ },
+ {
+  "id": "f-saavedra",
+  "block": "F",
+  "stage": "vertiefung",
+  "area": "R",
+  "title": "Die Saavedra-Stellung",
+  "goals": [
+   "Eine berühmte Endspielstudie nachvollziehen",
+   "Unterverwandlung gegen eine Pattfalle einsetzen"
+  ]
  }
 ]

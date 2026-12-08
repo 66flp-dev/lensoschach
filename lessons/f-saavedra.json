@@ -1,0 +1,128 @@
+{
+ "id": "f-saavedra",
+ "block": "F",
+ "stage": "vertiefung",
+ "area": "R",
+ "title": "Die Saavedra-Stellung",
+ "goals": [
+  "Eine berühmte Endspielstudie nachvollziehen",
+  "Unterverwandlung gegen eine Pattfalle einsetzen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Die Saavedra-Stellung geht auf eine Partie Fenton – Potter aus dem Jahr 1875 zurück. Georges Barbier veröffentlichte die Stellung 1895 in seiner Schachspalte im „Glasgow Weekly Citizen“ – allerdings falsch erinnert: So kam sie in der Partie nie vor.",
+    "Fernando Saavedra fand daraufhin den Gewinn mit einer Unterverwandlung."
+   ],
+   "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1"
+  },
+  {
+   "text": [
+    "Weiß am Zug gewinnt laut Endspieltabelle nur mit c7. Der schwarze Turm jagt den weißen König mit Schachs, bis der König nach c2 entkommt.",
+    "Dann stellt Schwarz eine Pattfalle – und Weiß muss sich für die richtige Figur entscheiden."
+   ],
+   "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+   "arrows": [
+    [
+     "c6",
+     "c7"
+    ]
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Weiß am Zug gewinnt.",
+  "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+  "moves": [
+   {
+    "san": "c7",
+    "text": "Der einzige Gewinnzug."
+   },
+   {
+    "san": "Rd6+",
+    "text": "Schach von der Seite."
+   },
+   {
+    "san": "Kb5",
+    "text": ""
+   },
+   {
+    "san": "Rd5+",
+    "text": ""
+   },
+   {
+    "san": "Kb4",
+    "text": ""
+   },
+   {
+    "san": "Rd4+",
+    "text": ""
+   },
+   {
+    "san": "Kb3",
+    "text": ""
+   },
+   {
+    "san": "Rd3+",
+    "text": ""
+   },
+   {
+    "san": "Kc2",
+    "text": "Der König entkommt den Schachs."
+   },
+   {
+    "san": "Rd4",
+    "text": "Die Pattfalle: Nach 6. c8=D? Tc4+ 7. Dxc4 wäre Schwarz patt."
+   },
+   {
+    "san": "c8=R",
+    "text": "Die Unterverwandlung in einen Turm! Jetzt droht Ta8+ mit Matt im nächsten Zug."
+   },
+   {
+    "san": "Ra4",
+    "text": "Schwarz verhindert das."
+   },
+   {
+    "san": "Kb3",
+    "text": "Weiß droht Tc1 matt. Schwarz kann nur den Turm aufgeben – Weiß gewinnt."
+   }
+  ]
+ },
+ "practice": [
+  {
+   "type": "choice",
+   "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+   "answer": 0,
+   "options": [
+    "c8=T",
+    "c8=D",
+    "c8=S"
+   ],
+   "prompt": "Weiß am Zug. In welche Figur wandelt Weiß um?",
+   "hints": [
+    "Mit der Dame droht nach … Tc4+ ein Patt."
+   ],
+   "success": "c8=T! Laut Endspieltabelle gewinnt nur das (mit dem Königszug Kb3 oder Kc3 gewinnt Weiß auch, aber langsamer). c8=D ist wegen … Tc4+ remis, c8=S verliert sogar."
+  },
+  {
+   "type": "choice",
+   "fen": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+   "answer": 0,
+   "options": [
+    "Nach … Tc4+ Dxc4 wäre Schwarz patt",
+    "Eine Dame kann man in dieser Stellung nicht bekommen",
+    "Der Turm ist im Endspiel mehr wert als die Dame"
+   ],
+   "prompt": "Warum wandelt Weiß nicht in eine Dame um?",
+   "success": "Der schwarze König auf a1 hätte nach Dxc4 kein Feld mehr – patt. Mit dem Turm gibt es kein Patt, und Weiß droht Ta8+ mit Matt."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+  "goal": "gain",
+  "target": 5,
+  "limit": 12,
+  "text": "Weiß am Zug. Gewinne den schwarzen Turm – denk an die Pattfalle."
+ }
+}

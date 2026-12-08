@@ -1,0 +1,156 @@
+{
+ "id": "f-zugzwang",
+ "block": "F",
+ "stage": "vertiefung",
+ "area": "S",
+ "title": "Die unsterbliche Zugzwangpartie: Sämisch – Nimzowitsch 1923",
+ "goals": [
+  "Raumgewinn und Opfer für dauerhafte Aktivität verstehen",
+  "Zugzwang im Mittelspiel erkennen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "Kopenhagen, März 1923: Aron Nimzowitsch spielt mit Schwarz gegen Friedrich Sämisch eine Damenindische Verteidigung.",
+    "Die Partie heißt „unsterbliche Zugzwangpartie“: Am Ende hat Weiß noch alle Figuren, aber keinen brauchbaren Zug mehr."
+   ],
+   "fen": "6k1/3q2p1/p2bp2p/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK w - - 0 26",
+   "orientation": "b"
+  },
+  {
+   "text": [
+    "Achte auf Nimzowitschs Plan: Raum gewinnen am Königsflügel (… Sh5, … f5) und am Damenflügel (… b5–b4), dann eine Figur opfern, um mit beiden Türmen auf die f-Linie und die 2. Reihe zu kommen."
+   ],
+   "fen": "r4rk1/3q2pp/p2bp3/1b1p1p1n/1p1PP3/6PP/PP1B1PBK/1NRQ2R1 b - - 0 20",
+   "orientation": "b"
+  }
+ ],
+ "demo": {
+  "intro": "Sämisch – Nimzowitsch, Kopenhagen 1923. Nimzowitsch hat Schwarz.",
+  "fen": "r4rk1/3qbppp/p1b1pn2/1p1p4/3P1B2/1QN3PP/PP2PPBK/2R2R2 b - - 2 15",
+  "moves": [
+   {
+    "san": "Nh5",
+    "text": "Der Springer geht nach h5 und bereitet … f5 vor."
+   },
+   {
+    "san": "Bd2",
+    "text": ""
+   },
+   {
+    "san": "f5",
+    "text": "Schwarz gewinnt Raum am Königsflügel."
+   },
+   {
+    "san": "Qd1",
+    "text": ""
+   },
+   {
+    "san": "b4",
+    "text": "Auch am Damenflügel: Der Springer c3 wird vertrieben."
+   },
+   {
+    "san": "Nb1",
+    "text": ""
+   },
+   {
+    "san": "Bb5",
+    "text": "Der Läufer besetzt die Diagonale b5–f1."
+   },
+   {
+    "san": "Rg1",
+    "text": ""
+   },
+   {
+    "san": "Bd6",
+    "text": ""
+   },
+   {
+    "san": "e4",
+    "text": "Weiß öffnet das Zentrum."
+   },
+   {
+    "san": "fxe4",
+    "text": "Nimzowitsch gibt den Springer h5 auf! Laut Engine der mit Abstand stärkste Zug."
+   },
+   {
+    "san": "Qxh5",
+    "text": "Weiß nimmt den Springer."
+   },
+   {
+    "san": "Rxf2",
+    "text": "Für die Figur hat Schwarz zwei Bauern und einen Turm auf der 2. Reihe."
+   },
+   {
+    "san": "Qg5",
+    "text": ""
+   },
+   {
+    "san": "Raf8",
+    "text": "Beide schwarzen Türme stehen auf der f-Linie."
+   },
+   {
+    "san": "Kh1",
+    "text": ""
+   },
+   {
+    "san": "R8f5",
+    "text": ""
+   },
+   {
+    "san": "Qe3",
+    "text": ""
+   },
+   {
+    "san": "Bd3",
+    "text": "Der Läufer d3 schneidet die weißen Figuren voneinander ab."
+   },
+   {
+    "san": "Rce1",
+    "text": ""
+   },
+   {
+    "san": "h6",
+    "text": "Ein ruhiger Zug – und Weiß hat keinen guten Zug mehr: Laut Engine verliert jeder weiße Zug mindestens 5 Bauerneinheiten. Schwarz könnte notfalls mit dem König hin- und herziehen. Sämisch gab auf. Manche Autoren, etwa Andrew Soltis, sehen hier eher eine Drohung (… T5f3) als echten Zugzwang."
+   }
+  ],
+  "orientation": "b"
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "r4rk1/3q2pp/p2bp3/1b1p1p1n/1p1PP3/6PP/PP1B1PBK/1NRQ2R1 b - - 0 20",
+   "orientation": "b",
+   "solutions": [
+    "f5e4"
+   ],
+   "prompt": "Schwarz am Zug. Weiß hat gerade 20. e4 gespielt. Der Springer h5 hängt. Was spielt Nimzowitsch?",
+   "hints": [
+    "Öffne die f-Linie für deine Türme – auch wenn der Springer verloren geht."
+   ],
+   "success": "fxe4! Nach Dxh5 Txf2 hat Schwarz für die Figur zwei Bauern und einen Turm auf der 2. Reihe – laut Engine klar besser."
+  },
+  {
+   "type": "choice",
+   "fen": "6k1/3q2p1/p2bp2p/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK w - - 0 26",
+   "orientation": "b",
+   "answer": 0,
+   "options": [
+    "Jeder Zug verschlechtert die eigene Stellung – man würde lieber passen",
+    "Der König steht im Schach und muss ziehen",
+    "Man hat mehr Material, aber keine Zeit"
+   ],
+   "prompt": "Weiß am Zug in der Schlussstellung. Was bedeutet Zugzwang?",
+   "success": "Genau: Weiß müsste passen dürfen. Jeder weiße Zug verliert hier Material oder Stellung."
+  }
+ ],
+ "apply": {
+  "type": "play",
+  "fen": "6k1/3q2pp/p2bp3/3p1r2/1p1Pp3/3bQ1PP/PP1B1rB1/1N2R1RK b - - 7 25",
+  "orientation": "b",
+  "goal": "gain",
+  "target": 2,
+  "limit": 15,
+  "text": "Schwarz am Zug – die Stellung nach 25. Tce1. Halte den Druck aufrecht und gewinne Material (mindestens 2 Punkte)."
+ }
+}

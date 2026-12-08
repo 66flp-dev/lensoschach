@@ -1,0 +1,201 @@
+{
+ "id": "f-jahrhundert",
+ "block": "F",
+ "stage": "vertiefung",
+ "area": "B",
+ "title": "Die Partie des Jahrhunderts: Byrne – Fischer 1956",
+ "goals": [
+  "Opfer gegen einen König in der Mitte verstehen",
+  "Die Windmühle mit Abzugsschachs kennen"
+ ],
+ "explain": [
+  {
+   "text": [
+    "New York, 17. Oktober 1956, Rosenwald-Gedenkturnier im Marshall Chess Club: Der 13-jährige Bobby Fischer spielt mit Schwarz gegen Donald Byrne.",
+    "Die Partie wurde als „Partie des Jahrhunderts“ berühmt."
+   ],
+   "fen": "r2q1rk1/pp2ppbp/1np2np1/2Q5/3PPBb1/2N2N2/PP3PPP/3RKB1R w K - 5 11",
+   "orientation": "b"
+  },
+  {
+   "text": [
+    "Die Themen: Weiß verzögert die Rochade, und Fischer öffnet die Stellung mit Opfern. Höhepunkt ist das Damenopfer 17… Le6!! mit anschließender Windmühle – einer Folge von Abzugsschachs, mit der Schwarz Material einsammelt."
+   ],
+   "fen": "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+   "orientation": "b",
+   "marks": [
+    "f1",
+    "b6"
+   ]
+  }
+ ],
+ "demo": {
+  "intro": "Byrne – Fischer, New York 1956. Fischer hat Schwarz.",
+  "fen": "r1bq1rk1/pp2ppbp/1np2np1/2Q5/3PPB2/2N2N2/PP3PPP/3RKB1R b K - 4 10",
+  "moves": [
+   {
+    "san": "Bg4",
+    "text": "Weiß stellt die Dame nach c5."
+   },
+   {
+    "san": "Bg5",
+    "text": "Fischer entwickelt den Läufer."
+   },
+   {
+    "san": "Na4",
+    "text": "Laut dem Wikipedia-Artikel ein Fehler; viele Autoren empfehlen 11. Le2."
+   },
+   {
+    "san": "Qa3",
+    "text": "Ein Springeropfer, das Weiß vor schwierige Entscheidungen stellt. Laut Engine der mit Abstand stärkste Zug."
+   },
+   {
+    "san": "Nxc3",
+    "text": ""
+   },
+   {
+    "san": "bxc3",
+    "text": ""
+   },
+   {
+    "san": "Nxe4",
+    "text": ""
+   },
+   {
+    "san": "Bxe7",
+    "text": "Wieder schlägt der Springer – der weiße König steht noch in der Mitte."
+   },
+   {
+    "san": "Qb6",
+    "text": ""
+   },
+   {
+    "san": "Bc4",
+    "text": ""
+   },
+   {
+    "san": "Nxc3",
+    "text": ""
+   },
+   {
+    "san": "Bc5",
+    "text": ""
+   },
+   {
+    "san": "Rfe8+",
+    "text": "Der Läufer greift die Dame an."
+   },
+   {
+    "san": "Kf1",
+    "text": "Schach – der weiße König muss nach f1."
+   },
+   {
+    "san": "Be6",
+    "text": ""
+   },
+   {
+    "san": "Bxb6",
+    "text": "Fischer lässt die Dame stehen! Laut Engine der einzige gute Zug."
+   },
+   {
+    "san": "Bxc4+",
+    "text": "Weiß nimmt die Dame. Laut dem Wikipedia-Artikel wäre 18. Lxe6 noch schlechter gewesen – es hätte zu einem erstickten Matt geführt."
+   },
+   {
+    "san": "Kg1",
+    "text": "Jetzt beginnt die Windmühle."
+   },
+   {
+    "san": "Ne2+",
+    "text": ""
+   },
+   {
+    "san": "Kf1",
+    "text": "Schach durch den Springer …"
+   },
+   {
+    "san": "Nxd4+",
+    "text": ""
+   },
+   {
+    "san": "Kg1",
+    "text": "… und Abzugsschach durch den Läufer c4: Der Springer schlägt dabei d4."
+   },
+   {
+    "san": "Ne2+",
+    "text": ""
+   },
+   {
+    "san": "Kf1",
+    "text": ""
+   },
+   {
+    "san": "Nc3+",
+    "text": "Noch ein Abzugsschach."
+   },
+   {
+    "san": "Kg1",
+    "text": ""
+   },
+   {
+    "san": "axb6",
+    "text": "Für die Dame hat Schwarz schon zwei Läufer und einen Bauern, und der Turm d1 fällt wenig später auch noch. Fischer setzte im 41. Zug matt."
+   }
+  ],
+  "orientation": "b"
+ },
+ "practice": [
+  {
+   "type": "move",
+   "fen": "r2q1rk1/pp2ppbp/1np2np1/2Q3B1/3PP1b1/2N2N2/PP3PPP/3RKB1R b K - 6 11",
+   "orientation": "b",
+   "solutions": [
+    "b6a4"
+   ],
+   "prompt": "Schwarz am Zug. Weiß hat gerade 11. Lg5 gespielt. Was spielt Fischer?",
+   "hints": [
+    "Ein Springeropfer am Damenflügel."
+   ],
+   "success": "Sa4!! Der Springer greift c3 an. Laut Engine der mit Abstand stärkste Zug."
+  },
+  {
+   "type": "move",
+   "fen": "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+   "orientation": "b",
+   "solutions": [
+    "g4e6"
+   ],
+   "prompt": "Schwarz am Zug. Die schwarze Dame ist angegriffen. Was spielt Fischer?",
+   "hints": [
+    "Die Dame ist nicht so wichtig wie der Angriff auf den König."
+   ],
+   "success": "Le6!! Fischer opfert die Dame. Nach Lxb6 folgt die Windmühle mit Abzugsschachs."
+  },
+  {
+   "type": "move",
+   "fen": "r3r1k1/pp3pbp/1Bp3p1/8/2bP4/Q1n2N2/P4PPP/3R2KR b - - 1 19",
+   "orientation": "b",
+   "solutions": [
+    "c3e2"
+   ],
+   "prompt": "Schwarz am Zug. Wie beginnt die Windmühle?",
+   "hints": [
+    "Ein Springerschach – danach kann der Läufer c4 Abzugsschach geben."
+   ],
+   "success": "Se2+! Der Springer pendelt mit Schach und Abzugsschach und sammelt dabei Material ein."
+  }
+ ],
+ "apply": {
+  "type": "game",
+  "fen": "4r1k1/1p3pbp/1Qp3p1/8/r1b5/2n2N2/P4PPP/3R2KR b - - 0 25",
+  "level": "auto",
+  "text": "Spiele die Stellung nach 25. Dxb6 mit Schwarz gegen den Computer. Verwerte den Materialvorteil wie Fischer.",
+  "task": "Materialvorteil verwerten – gewinne die Partie.",
+  "goals": [
+   {
+    "kind": "win",
+    "text": "Partie gewonnen"
+   }
+  ]
+ }
+}
