@@ -16,6 +16,8 @@ const INTERVALS = [1, 3, 7, 14, 30]; // Tage, wie bei „Meine Fehler wiederhole
 const LINES_PER_SESSION = 5;
 const START_BOARD = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
 export const STATUS = { haupt: 'Hauptrepertoire', probe: 'Zum Ausprobieren' };
+// Gruppen der Liste in Block D: Startrepertoire, dann das Kompendium (F290) nach erstem Zug
+const GROUPS = { start: 'Startrepertoire', e4e5: 'Kompendium: 1. e4 e5', e4: 'Kompendium: 1. e4, andere Antworten', d4: 'Kompendium: 1. d4', flank: 'Kompendium: Flankeneröffnungen' };
 
 const turnOf = (n) => n.fen.split(' ')[1];
 // „5. Lg5“ bzw. „5… Le7“
@@ -41,12 +43,18 @@ export class Openings {
     if (this.loading) return this.loading;
     this.loading = (async () => {
       this.index = await (await fetch('openings/index.json')).json();
-      for (const o of this.index) this.data[o.id] = await (await fetch(`openings/${o.id}.json`)).json();
+      // Startrepertoire und alles, was im Repertoire steht, sofort laden; das übrige Kompendium erst beim Öffnen
+      for (const o of this.needed()) await this.ensure(o.id);
       return true;
     })().catch((e) => { console.error(e); this.loading = null; return false; });
     return this.loading;
   }
-  ready() { return !!this.index && this.index.every((o) => this.data[o.id]); }
+  needed() { return (this.index || []).filter((o) => (o.group || 'start') === 'start' || this.status(o.id)); }
+  async ensure(id) {
+    if (!this.data[id]) this.data[id] = await (await fetch(`openings/${id}.json`)).json();
+    return this.data[id];
+  }
+  ready() { return !!this.index && this.needed().every((o) => this.data[o.id]); }
 
   // ---------- Hilfen zum Baum ----------
   path(O, key) { const out = []; let k = key; while (k) { out.unshift(k); k = O.nodes[k].parent; } return out; }
@@ -89,10 +97,13 @@ export class Openings {
   listItems(locked) {
     if (!this.index) return '<li><p class="fine">Eröffnungen werden geladen …</p></li>';
     const group = { w: 'Mit Weiß', b: 'Mit Schwarz' };
+    let prev = null;
     return this.index.map((o) => {
+      const g = o.group || 'start';
+      const sep = g !== prev ? `<li class="stage-sep" aria-hidden="true">${esc(GROUPS[g] || g)}</li>` : ''; prev = g;
       const st = this.status(o.id);
       const tag = locked ? '<span class="lock" aria-hidden="true">🔒</span>' : st ? `<span class="chip ${st === 'haupt' ? 'okc' : ''}">${esc(STATUS[st])}</span>` : '';
-      return `<li><button type="button" class="lesson-link${locked ? ' locked' : ''}" data-opening="${o.id}"${locked ? ' data-locked="Wird frei, sobald Block A geschafft ist – bestanden oder im Diagnosetest als sicher erkannt."' : ''}>
+      return `${sep}<li><button type="button" class="lesson-link${locked ? ' locked' : ''}" data-opening="${o.id}"${locked ? ' data-locked="Wird frei, sobald Block A geschafft ist – bestanden oder im Diagnosetest als sicher erkannt."' : ''}>
         <span>${esc(o.title)}<small class="op-sub">${esc(group[o.color])} · ${esc(o.sub.replace(/^mit (Weiß|Schwarz):? ?/, ''))}</small>${locked ? '<small class="sr-only"> – noch gesperrt</small>' : ''}</span>${tag}</button></li>`;
     }).join('');
   }
@@ -116,11 +127,13 @@ export class Openings {
   async open(id, tab = 'ueberblick') {
     if (!(await this.load())) return;
     this.stopDrill(); this.returnTo = null;
-    this.O = this.data[id]; if (!this.O) return;
+    try { this.O = await this.ensure(id); } catch (e) { console.error(e); return; }
+    if (!this.O) return;
     for (const s of ['#learn-overview', '#lesson', '#diagnose']) $(s).hidden = true;
     $('#opening').hidden = false;
     $('#op-tabs').hidden = false;
-    $('#op-kicker').textContent = `Block D · Startrepertoire · ${this.O.color === 'w' ? 'mit Weiß' : 'mit Schwarz'} · ECO ${this.O.eco}`;
+    const g = (this.index.find((o) => o.id === id) || {}).group || 'start';
+    $('#op-kicker').textContent = `Block D · ${g === 'start' ? 'Startrepertoire' : 'Kompendium'} · ${this.O.color === 'w' ? 'mit Weiß' : 'mit Schwarz'} · ECO ${this.O.eco}`;
     $('#op-title').textContent = this.O.title;
     this.board.setOrientation(this.O.color);
     this.cur = this.homeKey(this.O);
@@ -163,6 +176,7 @@ export class Openings {
     $('#op-body').innerHTML = `<div class="explain">${O.intro.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
       <h2 class="sub">Grundideen</h2>${list(O.ideas)}
       <h2 class="sub">Typische Pläne</h2>${list(O.plans)}
+      ${O.structure ? `<h2 class="sub">Typische Bauernstrukturen</h2>${list(O.structure)}` : ''}
       <div class="proscons"><div><h3>Vorzüge</h3>${list(O.pros)}</div><div><h3>Nachteile</h3>${list(O.cons)}</div></div>
       ${lessons ? `<h2 class="sub">Passende Lektionen</h2><div class="chips">${lessons}</div>` : ''}
       <h2 class="sub">In deinem Repertoire</h2>

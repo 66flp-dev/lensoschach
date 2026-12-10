@@ -4,23 +4,71 @@
   "color": "w",
   "title": "Damengambit",
   "sub": "mit Weiß: 1. d4 d5 2. c4",
-  "eco": "A40–D46",
-  "lines": 9
+  "eco": "D09–D46",
+  "lines": 9,
+  "group": "start"
  },
  {
   "id": "rep-e5",
   "color": "b",
   "title": "1… e5",
   "sub": "mit Schwarz gegen 1. e4",
-  "eco": "B00–C92",
-  "lines": 14
+  "eco": "C20–C92",
+  "lines": 14,
+  "group": "start"
  },
  {
   "id": "rep-qgd",
   "color": "b",
   "title": "Abgelehntes Damengambit",
   "sub": "mit Schwarz gegen 1. d4",
-  "eco": "A40–E06",
-  "lines": 9
+  "eco": "D02–E05",
+  "lines": 9,
+  "group": "start"
+ },
+ {
+  "id": "comp-italienisch",
+  "color": "w",
+  "title": "Italienische Partie",
+  "sub": "mit Weiß: 1. e4 e5 2. Sf3 Sc6 3. Lc4",
+  "eco": "C50–C55",
+  "lines": 5,
+  "group": "e4e5"
+ },
+ {
+  "id": "comp-spanisch",
+  "color": "w",
+  "title": "Spanische Partie",
+  "sub": "mit Weiß: 1. e4 e5 2. Sf3 Sc6 3. Lb5",
+  "eco": "C64–C97",
+  "lines": 9,
+  "group": "e4e5"
+ },
+ {
+  "id": "comp-schottisch",
+  "color": "w",
+  "title": "Schottische Partie",
+  "sub": "mit Weiß: 1. e4 e5 2. Sf3 Sc6 3. d4",
+  "eco": "C45",
+  "lines": 6,
+  "group": "e4e5"
+ },
+ {
+  "id": "comp-russisch",
+  "color": "b",
+  "title": "Russische Verteidigung",
+  "sub": "mit Schwarz: 1. e4 e5 2. Sf3 Sf6",
+  "eco": "C27–C43",
+  "lines": 7,
+  "group": "e4e5"
+ },
+ {
+  "id": "comp-koenigsgambit",
+  "color": "w",
+  "title": "Königsgambit",
+  "sub": "mit Weiß: 1. e4 e5 2. f4",
+  "eco": "C30–C39",
+  "lines": 6,
+  "group": "e4e5"
  }
 ]
