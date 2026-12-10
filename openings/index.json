@@ -70,5 +70,59 @@
   "eco": "C30–C39",
   "lines": 6,
   "group": "e4e5"
+ },
+ {
+  "id": "comp-najdorf",
+  "color": "b",
+  "title": "Sizilianisch: Najdorf-Variante",
+  "sub": "mit Schwarz: 1. e4 c5 2. Sf3 d6 … 5. Sc3 a6",
+  "eco": "B87–B99",
+  "lines": 5,
+  "group": "e4"
+ },
+ {
+  "id": "comp-drache",
+  "color": "b",
+  "title": "Sizilianisch: Drachenvariante",
+  "sub": "mit Schwarz: 1. e4 c5 2. Sf3 d6 … 5. Sc3 g6",
+  "eco": "B74–B78",
+  "lines": 3,
+  "group": "e4"
+ },
+ {
+  "id": "comp-scheveningen",
+  "color": "b",
+  "title": "Sizilianisch: Scheveninger Variante",
+  "sub": "mit Schwarz: 1. e4 c5 2. Sf3 d6 … 5. Sc3 e6",
+  "eco": "B81–B90",
+  "lines": 4,
+  "group": "e4"
+ },
+ {
+  "id": "comp-sweschnikow",
+  "color": "b",
+  "title": "Sizilianisch: Sweschnikow-Variante",
+  "sub": "mit Schwarz: 1. e4 c5 2. Sf3 Sc6 … 5. Sc3 e5",
+  "eco": "B33",
+  "lines": 5,
+  "group": "e4"
+ },
+ {
+  "id": "comp-taimanow",
+  "color": "b",
+  "title": "Sizilianisch: Taimanow-Variante",
+  "sub": "mit Schwarz: 1. e4 c5 2. Sf3 e6 … 4… Sc6",
+  "eco": "B44–B48",
+  "lines": 4,
+  "group": "e4"
+ },
+ {
+  "id": "comp-alapin",
+  "color": "w",
+  "title": "Sizilianisch: Alapin-Variante",
+  "sub": "mit Weiß: 1. e4 c5 2. c3",
+  "eco": "B22–C09",
+  "lines": 6,
+  "group": "e4"
  }
 ]
