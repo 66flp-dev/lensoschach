@@ -14,7 +14,7 @@ const BLOCKS = [
   ['A', 'Fundament', 'Kontrollblick, Grundtaktik, Mattbilder, Eröffnungsgrundsätze, Bauernendspiele', 'entfällt – Block A frischt auf', 12],
   ['B', 'Taktik', 'Ablenkung, Hinlenkung, Überlastung, Grundreihenmatt, Zwischenzug, Matt in zwei und drei Zügen', 'Räumung, Verstellung, Röntgenangriff, stille Züge, typische Opfer, Desperado und Pattfalle, Visualisierung', 15],
   ['C', 'Strategie', 'Figurenaktivität, Läufer, offene Linien, Vorposten, Bauernschwächen, Königssicherheit', 'Ungleichgewichte, Bauernstrukturen wie Karlsbad und Igel, Prophylaxe, Blockade', 17],
-  ['D', 'Eröffnungen', 'Startrepertoire: Damengambit, 1. … e5, abgelehntes Damengambit', 'Kompendium mit rund 30 Eröffnungen', 0],
+  ['D', 'Eröffnungen', 'Startrepertoire: Damengambit, 1. … e5, abgelehntes Damengambit', 'Kompendium mit 29 Eröffnungen und Eröffnungssuche', 0],
   ['E', 'Endspiel', 'Lucena, Philidor, aktiver Turm, Turm hinter dem Freibauern, Bauernmehrheit', 'Vančura-Stellung, kurze und lange Seite, Dame gegen Bauer, Zugzwang und Dreiecksmanöver, Springer gegen Läufer, Festungen', 11],
   ['F', 'Anwendung', 'Themenpartien, Analyse eigener Partien', 'Kommentierte Meisterpartien: Morphy, Fischer, Nimzowitsch; Saavedra-Studie', 8],
 ];
@@ -127,12 +127,14 @@ export class Learn {
       }).join('');
       return `<article class="block panel">
         <div class="block-head"><span class="letter">${l}</span><h3>${esc(t)}</h3></div>
+        ${l === 'D' ? '<div class="op-search-slot"></div>' : ''}
         ${items ? `<ul class="lesson-list">${items}</ul>` : ''}
         <div class="stage"><p class="stage-name">Aufbau</p><p>${esc(a)}</p></div>
         <div class="stage"><p class="stage-name">Vertiefung</p><p>${esc(v)}</p></div>
-        <p class="count">${l === 'D' ? `${this.openings?.index?.length || 0} von rund 33 Eröffnungen verfügbar` : `${ls.length} von rund ${n} Lektionen verfügbar`}</p>
+        <p class="count">${l === 'D' ? `${this.openings?.index?.length || 0} Eröffnungen: Startrepertoire und Kompendium` : `${ls.length} von rund ${n} Lektionen verfügbar`}</p>
       </article>`;
     }).join('');
+    this.opsearch?.mount($('#blocks .op-search-slot'));
   }
 
   // Freischaltung (Abschnitt 5.1, F275): In Block A schaltet jede bestandene Lektion die nächste frei;

@@ -5,6 +5,7 @@ import { EngineController } from './engine.js';
 import { LEVELS, levelById, MAX_LEVEL, OLD_TO_NEW, ADAPT_KEY, adaptDefaults, adaptAfterGame, adaptStatus } from './levels.js';
 import { Learn } from './learn.js';
 import { Openings, STATUS } from './openings.js';
+import { OpSearch } from './opsearch.js';
 import { evalGoals, goalsHtml } from './goals.js';
 import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
 import { EvalBar } from './evalbar.js';
@@ -578,9 +579,15 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     lessonTitle: (id) => (learn.index || []).find((x) => x.id === id)?.title || null,
   });
   learn.openings = openings;
+  // Eröffnungssuche in Block D (F295); ihre Daten dienen auch dem Theorieabgleich nach der Partie (F294)
+  const opsearch = new OpSearch({ openings, newBoard, startGame: ({ color, moves, task }) => { newGame({ color, level: adapt.level, moves, task }); location.hash = 'spielen'; } });
+  openings.search = opsearch; learn.opsearch = opsearch;
+  opsearch.mount(document.querySelector('#blocks .op-search-slot'));
+  opsearch.onLoad = () => { analysis.theoryFor = null; if (analysis.P) analysis.renderOpening(); };
   openings.load().then(() => {
     learn.renderOverview();
     if (currentView === 'ueben') renderRepMode();
+    analysis.theoryFor = null;
     if (analysis.P) analysis.renderOpening();
   });
   // Karte „Repertoire-Training“ in Üben (F292)

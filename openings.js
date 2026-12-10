@@ -124,7 +124,7 @@ export class Openings {
 
   leave() { this.stopDrill(); const r = this.returnTo; this.returnTo = null; if (r) location.hash = r; else this.onLeave(); }
 
-  async open(id, tab = 'ueberblick') {
+  async open(id, tab = 'ueberblick', key = null) {
     if (!(await this.load())) return;
     this.stopDrill(); this.returnTo = null;
     try { this.O = await this.ensure(id); } catch (e) { console.error(e); return; }
@@ -136,7 +136,7 @@ export class Openings {
     $('#op-kicker').textContent = `Block D · ${g === 'start' ? 'Startrepertoire' : 'Kompendium'} · ${this.O.color === 'w' ? 'mit Weiß' : 'mit Schwarz'} · ECO ${this.O.eco}`;
     $('#op-title').textContent = this.O.title;
     this.board.setOrientation(this.O.color);
-    this.cur = this.homeKey(this.O);
+    this.cur = key != null && this.O.nodes[key] ? key : this.homeKey(this.O);
     this.showTab(tab);
     window.scrollTo(0, 0);
   }
@@ -469,15 +469,19 @@ export class Openings {
   }
 
   // ---------- Theorieabgleich nach der Partie (F294) ----------
-  // Vergleicht die Partie mit den Eröffnungen, die der Nutzer für seine Farbe gewählt hat.
+  // Vergleicht die Partie mit den Eröffnungen, die der Nutzer für seine Farbe gewählt hat, und mit der Sammlung D050
+  // (Name der erreichten Eröffnung, Zug, mit dem eine Seite die bekannten Zugfolgen verließ; opsearch.js).
   theoryHtml(game) {
-    if (!this.ready()) return '';
     if (!game.startFen || !game.startFen.startsWith(START_BOARD) || !Array.isArray(game.moves) || game.moves.length < 2) return '';
+    const rep = this.ready() ? this.repTheory(game) : '';
+    const col = this.search ? this.search.theoryHtml(game) : '';
+    return rep || col ? `<h2 class="sub">Theorieabgleich</h2>${rep}${col}` : '';
+  }
+  repTheory(game) {
     const mine = this.index.filter((o) => o.color === game.color);
     if (!mine.length) return '';
     const ids = mine.map((o) => o.id).filter((id) => this.status(id));
-    const head = '<h2 class="sub">Theorieabgleich</h2>';
-    if (!ids.length) return `${head}<p class="fine">Wähle in Lernen → Block D eine Eröffnung für ${game.color === 'w' ? 'Weiß' : 'Schwarz'} als Repertoire, dann zeigt dir der Trainer hier, wo die Partie davon abwich.</p>`;
+    if (!ids.length) return `<p class="fine">Wähle in Lernen → Block D eine Eröffnung für ${game.color === 'w' ? 'Weiß' : 'Schwarz'} als Repertoire, dann zeigt dir der Trainer hier auch, wo die Partie davon abwich.</p>`;
     let best = null;
     for (const id of ids) {
       const O = this.data[id]; let key = ''; let d = 0;
@@ -503,6 +507,6 @@ export class Openings {
       else if (youMoved) msg = `Bis ${esc(moveLabel(O.nodes[key]))} folgte die Partie deinem Repertoire „${esc(O.title)}“${nm}. Dann bist du mit <b>${esc(played)}</b> abgewichen – im Repertoire steht <b>${esc(moveLabel(exp[0]))}</b>${exp[0].comment ? ': ' + esc(exp[0].comment) : '.'}${sideTxt}`;
       else msg = `Bis ${esc(moveLabel(O.nodes[key]))} folgte die Partie deinem Repertoire „${esc(O.title)}“${nm}. Dann verließ der Computer mit <b>${esc(played)}</b> die Theorie deines Repertoires; es behandelt hier ${exp.map((x) => esc(moveLabel(x))).join(', ')}.${sideTxt} Gegen unbekannte Züge helfen die Eröffnungsgrundsätze oben.`;
     }
-    return `${head}<p class="an-theory">${msg}</p><p class="fine">Abgleich mit deinem Repertoire aus Block D (${ids.map((id) => esc(this.data[id].title)).join(', ')}).</p>`;
+    return `<p class="an-theory">${msg}</p><p class="fine">Abgleich mit deinem Repertoire aus Block D (${ids.map((id) => esc(this.data[id].title)).join(', ')}).</p>`;
   }
 }

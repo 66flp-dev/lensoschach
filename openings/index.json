@@ -169,5 +169,122 @@
   "eco": "B02–B05",
   "lines": 11,
   "group": "e4"
+ },
+ {
+  "id": "comp-dga",
+  "color": "b",
+  "title": "Angenommenes Damengambit",
+  "sub": "mit Schwarz: 1. d4 d5 2. c4 dxc4",
+  "eco": "D20–D29",
+  "lines": 6,
+  "group": "d4"
+ },
+ {
+  "id": "comp-slawisch",
+  "color": "b",
+  "title": "Slawische Verteidigung",
+  "sub": "mit Schwarz: 1. d4 d5 2. c4 c6",
+  "eco": "D12–D19",
+  "lines": 6,
+  "group": "d4"
+ },
+ {
+  "id": "comp-katalanisch",
+  "color": "w",
+  "title": "Katalanische Eröffnung",
+  "sub": "mit Weiß: 1. d4 Sf6 2. c4 e6 3. g3",
+  "eco": "A62–E11",
+  "lines": 7,
+  "group": "d4"
+ },
+ {
+  "id": "comp-nimzo",
+  "color": "b",
+  "title": "Nimzoindische Verteidigung",
+  "sub": "mit Schwarz: 1. d4 Sf6 2. c4 e6 3. Sc3 Lb4",
+  "eco": "E20–E59",
+  "lines": 6,
+  "group": "d4"
+ },
+ {
+  "id": "comp-damenindisch",
+  "color": "b",
+  "title": "Damenindische Verteidigung",
+  "sub": "mit Schwarz: 1. d4 Sf6 2. c4 e6 3. Sf3 b6",
+  "eco": "E12–E19",
+  "lines": 5,
+  "group": "d4"
+ },
+ {
+  "id": "comp-koenigsindisch",
+  "color": "b",
+  "title": "Königsindische Verteidigung",
+  "sub": "mit Schwarz: 1. d4 Sf6 2. c4 g6 3. Sc3 Lg7 4. e4 d6",
+  "eco": "A69–E98",
+  "lines": 7,
+  "group": "d4"
+ },
+ {
+  "id": "comp-gruenfeld",
+  "color": "b",
+  "title": "Grünfeld-Indische Verteidigung",
+  "sub": "mit Schwarz: 1. d4 Sf6 2. c4 g6 3. Sc3 d5",
+  "eco": "D80–D97",
+  "lines": 6,
+  "group": "d4"
+ },
+ {
+  "id": "comp-hollaendisch",
+  "color": "b",
+  "title": "Holländische Verteidigung",
+  "sub": "mit Schwarz: 1. d4 f5",
+  "eco": "A80–A87",
+  "lines": 6,
+  "group": "d4"
+ },
+ {
+  "id": "comp-benoni",
+  "color": "b",
+  "title": "Moderne Benoni-Verteidigung",
+  "sub": "mit Schwarz: 1. d4 Sf6 2. c4 c5 3. d5 e6",
+  "eco": "A31–A79",
+  "lines": 4,
+  "group": "d4"
+ },
+ {
+  "id": "comp-benkoe",
+  "color": "b",
+  "title": "Benkö-Gambit",
+  "sub": "mit Schwarz: 1. d4 Sf6 2. c4 c5 3. d5 b5",
+  "eco": "A57–A59",
+  "lines": 4,
+  "group": "d4"
+ },
+ {
+  "id": "comp-london",
+  "color": "w",
+  "title": "Londoner System",
+  "sub": "mit Weiß: 1. d4 und 2. Lf4",
+  "eco": "A40–D02",
+  "lines": 6,
+  "group": "d4"
+ },
+ {
+  "id": "comp-englisch",
+  "color": "w",
+  "title": "Englische Eröffnung",
+  "sub": "mit Weiß: 1. c4",
+  "eco": "A11–D37",
+  "lines": 8,
+  "group": "flank"
+ },
+ {
+  "id": "comp-reti",
+  "color": "w",
+  "title": "Réti-Eröffnung",
+  "sub": "mit Weiß: 1. Sf3 d5 2. c4",
+  "eco": "A09–A15",
+  "lines": 5,
+  "group": "flank"
  }
 ]

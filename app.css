@@ -638,3 +638,19 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
 .goal-list li.ok > span[aria-hidden] { color: var(--good); }
 .goal-list li.no > span[aria-hidden] { color: var(--bad); }
 .goal-list li.open > span[aria-hidden] { color: var(--muted); }
+
+/* ---------- Eröffnungssuche in Block D (F295) ---------- */
+.op-search { margin: 0 0 12px; }
+.op-search .kicker { display: block; margin-bottom: 4px; }
+.op-search input[type=search] { width: 100%; min-height: 44px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 16px var(--body); }
+.op-search .fine { margin: 4px 0 8px; }
+.op-q-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 8px 0 12px; } /* Block D ist eine schmale Spalte: Brett über den Angaben */
+.op-q-detail[hidden] { display: none; }
+.op-q-board { width: 100%; max-width: 280px; }
+.op-q-info p { margin: 0 0 8px; }
+.op-q-info .q-seq { font-weight: 600; font-variant-numeric: tabular-nums; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.q-actions .btn { flex: 1 1 auto; }
+.op-q-list .lesson-list, .op-q-info .lesson-list { margin-bottom: 10px; }
+.q-row .q-moves { font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .op-q-board { max-width: 300px; margin: 0 auto; } }
