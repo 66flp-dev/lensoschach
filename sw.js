@@ -1,6 +1,6 @@
 // LensoSchach – Service Worker: hält alle Dateien für den Offline-Betrieb vor.
-// Version 87f4c6b3808a (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
-const CACHE = 'lensoschach-87f4c6b3808a';
+// Version 5dd97a8504c1 (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
+const CACHE = 'lensoschach-5dd97a8504c1';
 const FILES = [
  "./",
  "analysis.js",
@@ -117,13 +117,18 @@ const FILES = [
  "lib/LICENSE-chess.js.txt",
  "lib/chess.js",
  "openings/comp-alapin.json",
+ "openings/comp-aljechin.json",
+ "openings/comp-carokann.json",
  "openings/comp-drache.json",
+ "openings/comp-franzoesisch.json",
  "openings/comp-italienisch.json",
  "openings/comp-koenigsgambit.json",
  "openings/comp-najdorf.json",
+ "openings/comp-pirc.json",
  "openings/comp-russisch.json",
  "openings/comp-scheveningen.json",
  "openings/comp-schottisch.json",
+ "openings/comp-skandinavisch.json",
  "openings/comp-spanisch.json",
  "openings/comp-sweschnikow.json",
  "openings/comp-taimanow.json",
