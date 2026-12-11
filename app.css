@@ -654,3 +654,81 @@ dialog { max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: c
 .op-q-list .lesson-list, .op-q-info .lesson-list { margin-bottom: 10px; }
 .q-row .q-moves { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .op-q-board { max-width: 300px; margin: 0 auto; } }
+
+/* ---------- Speicherung (D020) ---------- */
+.sync-line { margin: 4px 0 8px; }
+.sync-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 16px; padding: 10px 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent, #2b4a7a); }
+.sync-banner[hidden] { display: none; }
+.sync-banner p { margin: 0; flex: 1 1 260px; }
+
+/* ---------- Neue Partie: Ausgangsstellung und Bedenkzeit ---------- */
+#form-new select, .start-fen input, #ed-fen { width: 100%; min-height: 44px; padding: 0 10px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 15px var(--body); }
+.start-fen input, #ed-fen { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+.start-fen { display: grid; gap: 6px; margin: 4px 0 0 30px; }
+.start-fen .btn { justify-self: start; }
+.fine.no, .ed-msg.no { color: var(--bad, #b3261e); }
+.ed-msg.ok { color: var(--muted); }
+
+/* ---------- Stellungseditor (F110) ---------- */
+dialog.wide { width: min(860px, calc(100% - 24px)); }
+.ed { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.ed-board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%; border-radius: 6px; overflow: hidden; user-select: none; touch-action: manipulation; }
+.ed-sq { position: relative; border: 0; padding: 0; margin: 0; aspect-ratio: 1; cursor: pointer; display: grid; place-items: center; }
+.ed-sq.light { background: var(--sq-light); }
+.ed-sq.dark { background: var(--sq-dark); }
+.ed-sq img { width: 88%; height: 88%; pointer-events: none; }
+.ed-sq:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.ed-cr, .ed-cf { position: absolute; font: 600 10px var(--body); opacity: .75; pointer-events: none; }
+.ed-cr { left: 3px; top: 2px; } .ed-cf { right: 3px; bottom: 1px; }
+.ed-sq.light .ed-cr, .ed-sq.light .ed-cf { color: var(--sq-dark); } .ed-sq.dark .ed-cr, .ed-sq.dark .ed-cf { color: var(--sq-light); }
+.ed-palette { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.ed-pc { aspect-ratio: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--sq-light); cursor: pointer; display: grid; place-items: center; padding: 2px; font: 700 18px var(--body); color: var(--ink); }
+.ed-pc img { width: 90%; height: 90%; }
+.ed-pc[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ed-erase { background: var(--panel); }
+.ed-palette .ed-pc:nth-child(7) { grid-column: 1; }
+.ed-side fieldset.ed-row { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 8px 0; }
+.ed-side fieldset.ed-row legend { width: 100%; }
+.ed-side .opt { padding: 4px 0; }
+.ed-side .actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 700px) { .ed { grid-template-columns: 1fr; } .ed-board { max-width: 420px; margin: 0 auto; } }
+
+/* ---------- Schachuhr (F350) ---------- */
+.clockbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.clockbar[hidden] { display: none; }
+.clock { display: flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); min-width: 120px; justify-content: space-between; }
+.clock .ck-who { font-size: 13px; color: var(--muted); }
+.clock .ck-time { font: 700 22px var(--body); font-variant-numeric: tabular-nums; }
+.clock.on { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.clock.on.low .ck-time { color: var(--bad, #b3261e); }
+.ck-tc { text-align: center; flex: 1; }
+
+/* ---------- Spielbewertung und PGN ---------- */
+.an-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 8px 0 10px; padding: 10px 12px; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.an-score[hidden] { display: none; }
+.an-score strong { font: 700 30px var(--display, var(--body)); font-variant-numeric: tabular-nums; }
+.an-score .an-score-label { font-weight: 600; }
+.an-score .an-score-of { color: var(--muted); }
+.an-score .fine { flex-basis: 100%; margin: 0; }
+#pgn-out, #pgn-in { width: 100%; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg, var(--panel)); color: var(--ink); padding: 8px; resize: vertical; }
+#dlg-pgn-out, #dlg-pgn-in { width: min(620px, calc(100% - 24px)); }
+#dlg-pgn-in .actions { margin: 6px 0; }
+#an-pgn { margin: 0 0 8px; }
+.lesson-link.cur { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* ---------- Begriffslexikon (F280) ---------- */
+.term { text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 3px; cursor: help; border-radius: 3px; }
+.term:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.term-tip { position: absolute; z-index: 1000; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: var(--panel); font: 400 14px/1.45 var(--body); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.term-tip[hidden] { display: none; }
+.term-tip b { display: block; margin-bottom: 2px; }
+.term-tip .term-more { margin-top: 6px; display: block; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font: 600 13px var(--body); cursor: pointer; }
+#dlg-lexikon { width: min(640px, calc(100% - 24px)); }
+#lex-q { width: 100%; min-height: 44px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 16px var(--body); margin-bottom: 10px; }
+.lex-list { margin: 0; max-height: 60vh; overflow: auto; }
+.lex-item { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lex-item.focus { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 6px; padding: 8px; }
+.lex-item dt { font-weight: 700; }
+.lex-item dd { margin: 2px 0 0; }
+.lex-item .btn { margin-left: 6px; vertical-align: middle; }

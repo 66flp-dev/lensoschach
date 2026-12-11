@@ -1,4 +1,4 @@
-// LensoSchach – Hauptprogramm (Meilensteine 1 und 2)
+// LensoSchach – Hauptprogramm
 import { Chess } from './lib/chess.js';
 import { Board, germanSan } from './board.js';
 import { EngineController } from './engine.js';
@@ -7,7 +7,10 @@ import { Learn } from './learn.js';
 import { Openings, STATUS } from './openings.js';
 import { OpSearch } from './opsearch.js';
 import { evalGoals, goalsHtml } from './goals.js';
-import { Analysis, whiteValue, fmtEval, evalWords, terminalValue } from './analysis.js';
+import { Analysis, whiteValue, fmtEval, evalWords, terminalValue, fmtScore, gamePositions, judge } from './analysis.js';
+import { exportPgn, splitPgn, readPgn, describe as describePgn } from './pgn.js';
+import { saveFile, copyText } from './files.js';
+import { setupGlossary, renderLexicon } from './glossary.js';
 import { EvalBar } from './evalbar.js';
 import { setupBackup } from './backup.js';
 import { Trainer, cachePut, LEVELS as TRAINER_LEVELS } from './trainer.js';
@@ -16,12 +19,15 @@ import { Rewards, BADGES, DAILY_GOAL, celebrate, RANKS, TIERS } from './reward.j
 import { THEME_DE } from './tasks.js';
 import { getSample, explainWithClaude, noteFailure, claudeDisabled } from './claude.js';
 import { claudeBoxInner, claudeError } from './analysis.js';
+import { Editor, checkFen } from './editor.js';
+import { touched, status as syncStatus, onStatus as onSyncStatus, applyPending } from './sync.js';
 
 {
-  // ---------- Speicher (nur Komfort, Abschnitt 7: dauerhaft ab M5) ----------
+  // ---------- Speicher (Abschnitt 7, D020): Browserspeicher, im Artefakt gespiegelt in die Datenbank (sync.js) ----------
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* ohne Speicher weiter */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); touched(k); } catch (_) { /* ohne Speicher weiter */ } },
+    remove(k) { try { localStorage.removeItem(k); touched(k); } catch (_) { /* ohne Speicher weiter */ } },
   };
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -288,20 +294,94 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   const playersTurn = () => !G.result && G.viewPly === null && !G.thinking && !G.checking && G.chess.turn() === G.color;
 
   // preset: Zahl der vorgegebenen Eröffnungszüge (F293), die nicht zurückgenommen werden; task: Planauftrag
-  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id, preset = 0, task = '', goals = null } = {}) {
+  function makeGame({ color = 'w', level = adapt.level, fen = START, moves = [], result = null, reason = '', id, preset = 0, task = '', goals = null, clock = null } = {}) {
     const chess = new Chess(fen);
     for (const m of moves) { try { chess.move(m); } catch (_) { break; } }
-    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false, preset: Math.min(preset, chess.history().length), task, goals };
+    // Eine gespeicherte Uhr läuft nach dem Neuladen erst weiter, wenn die Partie wieder zu sehen ist
+    const ck = clock && !result ? { ...clock, since: 0, paused: !!clock.run } : clock ? { ...clock, run: null, since: 0 } : null;
+    return { id: id || Date.now(), startFen: fen, chess, color, level: Number(level), result, reason, viewPly: null, token: 0, thinking: false, preset: Math.min(preset, chess.history().length), task, goals, clock: ck };
   }
 
   function saveGame() {
-    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, preset: G.preset, task: G.task, goals: G.goals });
+    store.set('lenso.game', { id: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, preset: G.preset, task: G.task, goals: G.goals, clock: clockSnapshot() });
   }
 
-  async function newGame({ color = 'w', level = adapt.level, fen = START, moves = [], task = '', goals = null } = {}) {
+  // ---------- Schachuhr (F350) ----------
+  // Bedenkzeit in Minuten plus Zuschlag je Zug in Sekunden. Die Uhren laufen ab dem ersten Zug der Partie; jeder Zug
+  // bekommt den Zuschlag gutgeschrieben. Verlässt du die Ansicht „Spielen“ oder die App, hält die Uhr an.
+  const TIME_CONTROLS = { '3+2': [3, 2], '5+3': [5, 3], '10+5': [10, 5], '15+10': [15, 10], '30+0': [30, 0] };
+  const clockFor = (tc) => (TIME_CONTROLS[tc] ? { tc, inc: TIME_CONTROLS[tc][1] * 1000, w: TIME_CONTROLS[tc][0] * 60000, b: TIME_CONTROLS[tc][0] * 60000, run: null, since: 0, paused: false } : null);
+  const clockLeft = (side) => { const c = G.clock; if (!c) return 0; return c[side] - (c.run === side && c.since ? Date.now() - c.since : 0); };
+  function clockSnapshot() {
+    const c = G.clock; if (!c) return null;
+    return { tc: c.tc, inc: c.inc, w: Math.max(0, clockLeft('w')), b: Math.max(0, clockLeft('b')), run: c.run };
+  }
+  function clockSettle() { const c = G.clock; if (c && c.run && c.since) { c[c.run] = clockLeft(c.run); c.since = 0; } }
+  function clockOnMove(mover) {
+    const c = G.clock; if (!c) return;
+    const started = !!c.run;
+    clockSettle();
+    if (started) c[mover] += c.inc;
+    c.run = mover === 'w' ? 'b' : 'w';
+    c.paused = false; c.since = Date.now();
+  }
+  function clockStop() { const c = G.clock; if (!c) return; clockSettle(); c.run = null; }
+  function clockPause(on) {
+    const c = G.clock; if (!c || !c.run || G.result) return;
+    if (on && c.since) { clockSettle(); c.paused = true; saveGame(); }
+    else if (!on && c.paused) { c.paused = false; c.since = Date.now(); }
+    renderClock();
+  }
+  // Ob eine Seite theoretisch noch mattsetzen kann (vereinfachte Regel für die Zeitüberschreitung)
+  function canMate(side) {
+    const pcs = G.chess.board().flat().filter((p) => p && p.color === side).map((p) => p.type);
+    if (pcs.some((t) => t === 'p' || t === 'r' || t === 'q')) return true;
+    const minors = pcs.filter((t) => t === 'b' || t === 'n').length;
+    const opp = G.chess.board().flat().filter((p) => p && p.color !== side && p.type !== 'k').length;
+    return minors >= 2 || (minors === 1 && opp > 0);
+  }
+  function clockFlag(side) {
+    if (G.result) return;
+    G.clock[side] = 0; G.clock.run = null; G.clock.since = 0;
+    G.token++; G.thinking = false; engine.stop();
+    const other = side === 'w' ? 'b' : 'w';
+    if (canMate(other)) { G.result = other === 'w' ? '1-0' : '0-1'; G.reason = 'Zeit überschritten'; }
+    else { G.result = '½-½'; G.reason = 'Zeit überschritten, Gegner kann nicht mattsetzen'; }
+    recordResult(); saveGame(); renderGame(false);
+  }
+  const fmtClock = (ms) => {
+    if (ms > 0 && ms < 10000) return `0:0${Math.floor(ms / 1000)},${Math.floor((ms % 1000) / 100)}`; // unter 10 s mit Zehnteln
+    const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  };
+  function renderClock() {
+    const bar = $('#clockbar'); if (!bar) return;
+    const c = G.clock; bar.hidden = !c;
+    if (!c) return;
+    const opp = G.color === 'w' ? 'b' : 'w';
+    for (const [id, side, who] of [['#clock-opp', opp, 'Computer'], ['#clock-me', G.color, 'Du']]) {
+      const el = $(id); const left = clockLeft(side);
+      el.querySelector('.ck-time').textContent = fmtClock(left);
+      el.querySelector('.ck-who').textContent = who;
+      el.classList.toggle('on', c.run === side && !G.result);
+      el.classList.toggle('low', left < 20000);
+      el.setAttribute('aria-label', `${who}: ${fmtClock(left)} Minuten${c.run === side && !G.result ? (c.paused ? ', angehalten' : ', läuft') : ''}`);
+    }
+    const [mn, inc] = TIME_CONTROLS[c.tc] || [0, 0];
+    $('#clock-tc').textContent = `Bedenkzeit ${mn} Min. + ${inc} s je Zug${c.paused && c.run && !G.result ? ' · angehalten' : ''}`;
+  }
+  setInterval(() => {
+    if (!G || !G.clock) return;
+    const c = G.clock;
+    if (c.run && c.since && !G.result && clockLeft(c.run) <= 0) clockFlag(c.run);
+    renderClock();
+  }, 250);
+  document.addEventListener('visibilitychange', () => { if (G) clockPause(document.visibilityState === 'hidden' || currentView !== 'spielen'); });
+
+  async function newGame({ color = 'w', level = adapt.level, fen = START, moves = [], task = '', goals = null, tc = '' } = {}) {
     const c = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
     if (G) { G.token++; G.thinking = false; }
     G = makeGame({ color: c, level, fen, moves, preset: moves.length, task, goals });
+    G.clock = clockFor(tc);
     trainer.reset(); if (trChoice) trChoice('keep');
     engine.newGame();
     playBoard.setArrows([]);
@@ -313,7 +393,9 @@ import { claudeBoxInner, claudeError } from './analysis.js';
 
   function afterMove() {
     G.viewPly = null;
-    playMove(G.chess.history({ verbose: true }).pop());
+    const mv = G.chess.history({ verbose: true }).pop();
+    playMove(mv);
+    if (mv) clockOnMove(mv.color);
     checkEnd();
     saveGame();
     renderGame(true);
@@ -327,7 +409,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     else if (c.isInsufficientMaterial()) { G.result = '½-½'; G.reason = 'Ungenügendes Material'; }
     else if (c.isThreefoldRepetition()) { G.result = '½-½'; G.reason = 'Dreifache Stellungswiederholung'; }
     else if (c.isDrawByFiftyMoves()) { G.result = '½-½'; G.reason = '50-Züge-Regel'; }
-    if (G.result) recordResult();
+    if (G.result) { clockStop(); recordResult(); }
   }
 
   function outcome() {
@@ -368,7 +450,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   const goalState = () => (G.goals ? evalGoals(G.goals, { startFen: G.startFen, moves: G.chess.history(), color: G.color, outcome: outcome() }) : []);
   // Beendete Partie als Datensatz (auch für die Nachanalyse)
   function gameRecord() {
-    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome(), ...(G.preset ? { preset: G.preset } : {}), ...(G.task ? { task: G.task } : {}), ...(G.goals ? { goals: G.goals } : {}) };
+    return { id: G.id, date: G.id, startFen: G.startFen, moves: G.chess.history(), color: G.color, level: G.level, result: G.result, reason: G.reason, outcome: outcome(), ...(G.clock ? { tc: G.clock.tc } : {}), ...(G.preset ? { preset: G.preset } : {}), ...(G.task ? { task: G.task } : {}), ...(G.goals ? { goals: G.goals } : {}) };
   }
   function unrecord() {
     store.set('lenso.games', store.get('lenso.games', []).filter((g) => g.id !== G.id));
@@ -414,6 +496,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     G.result = null; G.reason = '';
     if (G.chess.history().length > base && G.chess.turn() === G.color) G.chess.undo();
     if (G.chess.history().length > base && G.chess.turn() !== G.color) G.chess.undo();
+    if (G.clock) { clockSettle(); G.clock.run = G.chess.history().length > base ? G.chess.turn() : null; G.clock.since = G.clock.run ? Date.now() : 0; G.clock.paused = false; }
     G.viewPly = null;
     saveGame();
     renderGame(false);
@@ -425,7 +508,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     G.token++; G.thinking = false; engine.stop();
     G.result = G.color === 'w' ? '0-1' : '1-0';
     G.reason = 'Aufgegeben';
-    recordResult(); saveGame(); renderGame(false);
+    clockStop(); recordResult(); saveGame(); renderGame(false);
   }
 
   function goto(ply) {
@@ -463,6 +546,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   }
 
   function renderGame(animate) {
+    renderClock();
     const hist = G.chess.history({ verbose: true });
     const ply = G.viewPly === null ? hist.length : G.viewPly;
     const fen = ply === 0 ? G.startFen : hist[ply - 1].after;
@@ -542,11 +626,24 @@ import { claudeBoxInner, claudeError } from './analysis.js';
       : adaptStatus(adapt);
   };
   $('#form-new').addEventListener('change', renderAdaptNote);
+  // Stellungseditor (F110) und eigene Ausgangsstellung (F320)
+  const newFenMsg = (t, bad) => { const m = $('#new-fen-msg'); m.textContent = t; m.className = `fine ${bad ? 'no' : ''}`; };
+  const editor = new Editor($('#dlg-editor'), { onApply: (fen) => {
+    const f = $('#form-new'); f.fen.value = fen; f.start.value = 'fen'; $('#start-fen').hidden = false;
+    const r = checkFen(fen); newFenMsg(r.warn || 'Stellung aus dem Editor übernommen.');
+  } });
+  $('#btn-editor').onclick = () => { const v = $('#form-new').fen.value.trim(); editor.open(v || G.chess.fen()); };
+  $('#form-new').addEventListener('change', (e) => {
+    if (e.target.name === 'start') { $('#start-fen').hidden = e.target.value !== 'fen'; if (e.target.value === 'fen' && !$('#form-new').fen.value) $('#form-new').fen.value = G.chess.fen(); }
+    if (e.target.name === 'fen') { const r = checkFen(e.target.value); newFenMsg(r.ok ? (r.warn || 'Stellung in Ordnung.') : r.error, !r.ok); }
+  });
   $('#btn-new').onclick = () => {
     const f = $('#form-new');
     f.level.value = String(adapt.level);
     f.auto.checked = adapt.auto;
     f.color.value = G.color;
+    f.clock.value = settings.clock || '';
+    newFenMsg('');
     renderAdaptNote();
     dlgNew.showModal();
     f.querySelector(`input[name=level][value="${adapt.level}"]`)?.scrollIntoView({ block: 'nearest' });
@@ -557,8 +654,15 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     const lv = Number(f.level.value);
     if (lv !== adapt.level) { adapt.level = lv; adapt.wins = 0; adapt.losses = 0; }
     adapt.auto = f.auto.checked; saveAdapt();
+    let fen = START;
+    if (f.start.value === 'fen') {
+      const r = checkFen(f.fen.value);
+      if (!r.ok) { newFenMsg(r.error, true); f.fen.focus(); return; }
+      fen = r.fen;
+    }
+    settings.clock = f.clock.value; store.set('lenso.settings', settings);
     dlgNew.close();
-    newGame({ color: f.color.value, level: lv });
+    newGame({ color: f.color.value, level: lv, fen, tc: f.clock.value });
   });
 
   // ---------- Lernen und Üben (Abschnitt 5) ----------
@@ -647,7 +751,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     $('#lesson-table').innerHTML = done.length ? '<thead><tr><th>Lektion</th><th>Block</th><th>Sterne</th><th>Erster Versuch</th><th>Zuletzt</th></tr></thead><tbody>' +
       done.map((x) => { const p = pr.lessons[x.id]; return `<tr><td>${esc(x.title)}</td><td>${x.block}</td><td>${p.passed ? '★'.repeat(p.stars) + '☆'.repeat(3 - p.stars) : 'noch offen'}</td><td>${esc(p.score)}</td><td>${new Date(p.date).toLocaleDateString('de-DE')}</td></tr>`; }).join('') + '</tbody>' : '';
     $('#lesson-empty').hidden = done.length > 0;
-    $('#lesson-empty').textContent = `Noch keine Lektion abgeschlossen. ${idx.length} Beispiellektionen stehen bereit.`;
+    $('#lesson-empty').textContent = `Noch keine Lektion abgeschlossen. ${idx.length} Lektionen stehen bereit.`;
     // Diagnose
     const d = pr.diagnosis;
     $('#diag-summary').innerHTML = d && learn.diag ? `<p class="bar-note">Stand ${new Date(d.date).toLocaleDateString('de-DE')}</p><div class="bars">` +
@@ -669,15 +773,109 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     $('#adapt-line').textContent = `Aktuelle Stufe: ${adapt.level} (${levelById(adapt.level).name}). ` + adaptStatus(adapt);
     const label = { sieg: 'Sieg', remis: 'Remis', niederlage: 'Niederlage' };
     const nMoves = (g) => (Array.isArray(g.moves) ? Math.ceil(g.moves.length / 2) : g.moves);
-    $('#recent').innerHTML = games.length ? '<thead><tr><th>Datum</th><th>Farbe</th><th>Stufe</th><th>Ergebnis</th><th>Grund</th><th class="num">Züge</th><th>Auswertung</th></tr></thead><tbody>' +
-      games.slice(0, 15).map((g) => `<tr><td data-l="Datum">${new Date(g.date).toLocaleDateString('de-DE')}</td><td data-l="Farbe">${g.color === 'w' ? 'Weiß' : 'Schwarz'}</td><td data-l="Stufe">${g.level}</td><td data-l="Ergebnis">${label[g.outcome]} (${esc(g.result)})</td><td data-l="Grund">${esc(g.reason)}</td><td class="num" data-l="Züge">${nMoves(g)}</td><td data-l="Auswertung">${Array.isArray(g.moves) && g.moves.length ? `<button class="btn small" type="button" data-analyse="${g.id}">Auswerten</button>` : '–'}</td></tr>`).join('') + '</tbody>' : '';
+    const acts = (g, src) => (Array.isArray(g.moves) && g.moves.length ? `<button class="btn small" type="button" data-analyse="${g.id}" data-src="${src}">Auswerten</button> <button class="btn small ghost" type="button" data-pgn="${g.id}" data-src="${src}">PGN</button>` : '–');
+    const score = (g) => (g.score && g.score.me != null ? `<b>${fmtScore(g.score.me)}</b>` : '–');
+    $('#recent').innerHTML = games.length ? '<thead><tr><th>Datum</th><th>Farbe</th><th>Stufe</th><th>Ergebnis</th><th>Grund</th><th class="num">Züge</th><th class="num" title="Spielbewertung 1 bis 10 aus der Auswertung">Bewertung</th><th>Partie</th></tr></thead><tbody>' +
+      games.slice(0, 15).map((g) => `<tr><td data-l="Datum">${new Date(g.date).toLocaleDateString('de-DE')}</td><td data-l="Farbe">${g.color === 'w' ? 'Weiß' : 'Schwarz'}</td><td data-l="Stufe">${g.level}</td><td data-l="Ergebnis">${label[g.outcome] || '–'} (${esc(g.result)})</td><td data-l="Grund">${esc(g.reason)}</td><td class="num" data-l="Züge">${nMoves(g)}</td><td class="num" data-l="Bewertung">${score(g)}</td><td data-l="Partie">${acts(g, 'games')}</td></tr>`).join('') + '</tbody>' : '';
     $('#recent-empty').hidden = games.length > 0;
+    const imps = store.get('lenso.imports', []);
+    $('#imports').innerHTML = imps.length ? '<thead><tr><th>Partie</th><th>Farbe</th><th>Ergebnis</th><th class="num">Züge</th><th class="num">Bewertung</th><th></th></tr></thead><tbody>' +
+      imps.map((g) => `<tr><td data-l="Partie">${esc(`${g.headers?.White || 'Weiß'} – ${g.headers?.Black || 'Schwarz'}`)}${g.headers?.Date && !/\?/.test(g.headers.Date) ? `<small class="op-sub">${esc(g.headers.Date.replace(/^(\d{4})\.(\d{2})\.(\d{2})$/, '$3.$2.$1'))}</small>` : ''}</td><td data-l="Farbe">${g.color === 'w' ? 'Weiß' : 'Schwarz'}</td><td data-l="Ergebnis">${label[g.outcome] || 'offen'} (${esc(g.result)})</td><td class="num" data-l="Züge">${nMoves(g)}</td><td class="num" data-l="Bewertung">${score(g)}</td><td data-l="">${acts(g, 'imports')} <button class="btn small ghost" type="button" data-del-import="${g.id}" aria-label="Partie entfernen">Entfernen</button></td></tr>`).join('') + '</tbody>' : '';
   }
   $('#view-fortschritt').addEventListener('click', (e) => {
     if (e.target.closest('[data-diag-start]')) { location.hash = 'lernen'; learn.startDiagnosis(); }
     const a = e.target.closest('[data-analyse]');
-    if (a) { const g = store.get('lenso.games', []).find((x) => String(x.id) === a.dataset.analyse); if (g) openAnalysis(g, 'fortschritt'); }
+    if (a) { const g = store.get(a.dataset.src === 'imports' ? 'lenso.imports' : 'lenso.games', []).find((x) => String(x.id) === a.dataset.analyse); if (g) openAnalysis(g, 'fortschritt'); }
+    const pg = e.target.closest('[data-pgn]');
+    if (pg) { const g = store.get(pg.dataset.src === 'imports' ? 'lenso.imports' : 'lenso.games', []).find((x) => String(x.id) === pg.dataset.pgn); if (g) showPgn(g); }
+    const del = e.target.closest('[data-del-import]');
+    if (del) { store.set('lenso.imports', store.get('lenso.imports', []).filter((x) => String(x.id) !== del.dataset.delImport)); renderProgress(); }
+    if (e.target.closest('#btn-pgn-import')) openImport();
   });
+
+  // ---------- PGN (F330, D030): Export mit Bewertungen, Import eigener Partien ----------
+  // Urteile je Zug aus einer gespeicherten Auswertung (wie in der Auswertungsansicht)
+  function pgnInfo(game) {
+    const rec = (store.get('lenso.analysis', {}) || {})[game.id];
+    if (!rec || !rec.done || rec.key !== `${game.startFen}|${game.moves.join(' ')}`) return null;
+    const P = gamePositions(game);
+    return (k) => {
+      const m = P.moves[k - 1]; const prev = rec.vals[k - 1]; const next = rec.vals[k];
+      if (!m || prev == null || next == null) return { ready: false };
+      const best = rec.pv[k - 1]?.[0];
+      return { ready: true, next, j: judge(prev, next, m.color), best, isBest: best === m.uci };
+    };
+  }
+  let pgnCur = null;
+  function showPgn(game) {
+    const info = pgnInfo(game);
+    pgnCur = { game, text: exportPgn(game, info) };
+    $('#pgn-out').value = pgnCur.text;
+    $('#pgn-out-note').textContent = info ? 'Mit Bewertungen von Stockfish und den Urteilen des Trainers als Kommentare.' : 'Ohne Bewertungen – werte die Partie zuerst aus, dann enthält die PGN auch Stockfish-Bewertungen und Trainerkommentare.';
+    $('#pgn-out-msg').textContent = '';
+    $('#dlg-pgn-out').showModal();
+  }
+  const pgnName = (g) => `LensoSchach-Partie-${new Date(g.date || g.id).toISOString().slice(0, 10)}.pgn`;
+  $('#pgn-save').onclick = async () => { if (!pgnCur) return; const r = await saveFile(pgnName(pgnCur.game), pgnCur.text, 'application/x-chess-pgn'); $('#pgn-out-msg').textContent = r.msg; };
+  $('#pgn-copy').onclick = async () => { if (!pgnCur) return; $('#pgn-out-msg').textContent = await copyText(pgnCur.text, $('#pgn-out')); };
+  $('#an-pgn').onclick = () => { if (analysis.game) showPgn(analysis.game); };
+
+  let pgnRead = [];
+  const pgnMsg = (t, bad) => { const m = $('#pgn-in-msg'); m.textContent = t; m.className = `fine ${bad ? 'no' : ''}`; };
+  function openImport() {
+    $('#pgn-in').value = ''; pgnRead = []; $('#pgn-pick').hidden = true; $('#pgn-color-set').hidden = true; $('#pgn-import-go').disabled = true; pgnMsg('');
+    $('#dlg-pgn-in').showModal();
+  }
+  function pgnPickColor() {
+    const r = pgnRead[Number($('#pgn-game').value) || 0]; if (!r) return;
+    const h = r.headers || {}; const nm = settings.pgnName;
+    $('#pgn-white').textContent = `Weiß${h.White && h.White !== '?' ? ` (${h.White})` : ''}`;
+    $('#pgn-black').textContent = `Schwarz${h.Black && h.Black !== '?' ? ` (${h.Black})` : ''}`;
+    const guess = nm && h.Black === nm ? 'b' : nm && h.White === nm ? 'w' : settings.pgnColor || 'w';
+    document.querySelector(`input[name=pgn-color][value="${guess}"]`).checked = true;
+  }
+  function pgnParse() {
+    const parts = splitPgn($('#pgn-in').value);
+    pgnRead = []; let firstErr = '';
+    for (const p of parts.slice(0, 200)) { const r = readPgn(p); if (r.ok) pgnRead.push(r); else if (!firstErr) firstErr = r.error; }
+    $('#pgn-import-go').disabled = !pgnRead.length;
+    $('#pgn-color-set').hidden = !pgnRead.length;
+    $('#pgn-pick').hidden = pgnRead.length < 2;
+    $('#pgn-game').innerHTML = pgnRead.map((r, i) => `<option value="${i}">${esc(describePgn(r))}</option>`).join('');
+    if (!parts.length) { pgnMsg(''); return; }
+    if (!pgnRead.length) { pgnMsg(firstErr || 'Keine Partie gefunden.', true); return; }
+    pgnMsg(pgnRead.length === 1 ? `Gelesen: ${describePgn(pgnRead[0])}.` : `${pgnRead.length} Partien gelesen${firstErr ? ' (fehlerhafte übersprungen)' : ''}. Wähle eine aus.`);
+    pgnPickColor();
+  }
+  $('#pgn-in').addEventListener('input', () => { clearTimeout(pgnParse.t); pgnParse.t = setTimeout(pgnParse, 250); });
+  $('#pgn-game').addEventListener('change', pgnPickColor);
+  $('#pgn-file-btn').onclick = () => $('#pgn-file').click();
+  $('#pgn-file').onchange = async (e) => {
+    const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+    if (f.size > 5e6) { pgnMsg('Die Datei ist zu groß (höchstens 5 MB).', true); return; }
+    $('#pgn-in').value = await f.text(); pgnParse();
+  };
+  $('#pgn-import-go').onclick = () => {
+    const r = pgnRead[Number($('#pgn-game').value) || 0]; if (!r) return;
+    const color = document.querySelector('input[name=pgn-color]:checked').value;
+    const h = r.headers || {};
+    settings.pgnColor = color; settings.pgnName = (color === 'w' ? h.White : h.Black) || ''; store.set('lenso.settings', settings);
+    const keep = Object.fromEntries(['Event', 'Site', 'Date', 'White', 'Black', 'WhiteElo', 'BlackElo', 'TimeControl', 'Termination'].filter((k) => h[k] && h[k] !== '?').map((k) => [k, String(h[k]).slice(0, 80)]));
+    const d = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(h.Date || '');
+    const outcomeOf = (res) => (res === '½-½' ? 'remis' : res === '1-0' || res === '0-1' ? ((res === '1-0') === (color === 'w') ? 'sieg' : 'niederlage') : null);
+    const game = { id: Date.now(), date: d ? new Date(`${d[1]}-${d[2]}-${d[3]}T12:00:00`).getTime() : Date.now(), startFen: r.startFen, moves: r.moves, color, level: null,
+      result: r.result, reason: r.reason || (h.Termination && !/normal/i.test(h.Termination) ? String(h.Termination).slice(0, 60) : ''), outcome: outcomeOf(r.result), source: 'pgn', headers: keep };
+    store.set('lenso.imports', [game, ...store.get('lenso.imports', [])].slice(0, 30));
+    $('#dlg-pgn-in').close();
+    openAnalysis(game, 'fortschritt');
+  };
+  // Spielbewertung nach der Auswertung im Partiedatensatz festhalten (Fortschritt → Bewertung)
+  analysis.onScore = (id, sc) => {
+    for (const key of ['lenso.games', 'lenso.imports']) {
+      const list = store.get(key, []); const g = list.find((x) => x.id === id);
+      if (g && (!g.score || g.score.me !== sc.me || g.score.opp !== sc.opp)) { g.score = sc; store.set(key, list); }
+    }
+  };
 
   // ---------- Navigation über den Hash ----------
   const VIEWS = ['lernen', 'ueben', 'spielen', 'fortschritt', 'analyse'];
@@ -692,6 +890,7 @@ import { claudeBoxInner, claudeError } from './analysis.js';
     document.querySelectorAll('.nav a').forEach((a) => { if (a.dataset.view === currentView) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (currentView === 'fortschritt') renderProgress();
     if (currentView === 'ueben') { learn.enterTrain(); renderRepMode(); }
+    if (G) clockPause(currentView !== 'spielen' || document.visibilityState === 'hidden');
   }
   window.addEventListener('hashchange', route);
 
@@ -729,6 +928,29 @@ import { claudeBoxInner, claudeError } from './analysis.js';
   $('#sound-toggle').onclick = () => { settings.sound = !settings.sound; applySettings(); if (settings.sound) playMove({ san: 'e4', flags: 'b' }); };
   $('#show-licenses').onclick = () => $('#dlg-licenses').showModal();
   setupBackup();
+
+  // ---------- Begriffslexikon (F280) ----------
+  const dlgLex = $('#dlg-lexikon');
+  const openLexicon = (id = null) => { $('#lex-q').value = ''; if (!dlgLex.open) dlgLex.showModal(); renderLexicon($('#lex-list'), '', id); };
+  $('#btn-lexikon').onclick = () => openLexicon();
+  $('#lex-q').addEventListener('input', () => renderLexicon($('#lex-list'), $('#lex-q').value));
+  $('#lex-list').addEventListener('click', (e) => { const b = e.target.closest('[data-lex-lesson]'); if (b) { dlgLex.close(); location.hash = 'lernen'; learn.openLesson(b.dataset.lexLesson); } });
+  setupGlossary({ roots: ['#lesson-body', '#trainer-msg', '#an-comment', '#opening', '#train-feedback', '#train-task'].map((s) => $(s)), onOpen: openLexicon });
+
+  // ---------- Speicherstatus (D020) ----------
+  const rel = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'gerade eben' : m === 1 ? 'vor 1 Minute' : m < 60 ? `vor ${m} Minuten` : `um ${new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`; };
+  const renderSync = (st = syncStatus()) => {
+    const txt = st.mode === 'db'
+      ? (st.error || `Gespeichert in deiner privaten Datenbank in Claude${st.last ? `, zuletzt abgeglichen ${rel(st.last)}` : ''}. Der Stand bleibt auch bei geleertem Browserspeicher und auf anderen Rechnern erhalten.`)
+      : 'Gespeichert im Browser dieses Geräts. Übertrage den Stand bei Bedarf mit der Sicherungsdatei.';
+    for (const id of ['#sync-status', '#sync-status-2']) { const el = $(id); if (el) el.textContent = txt; }
+    const ban = $('#sync-banner');
+    if (ban) ban.hidden = !st.pending;
+  };
+  onSyncStatus(renderSync); renderSync();
+  setInterval(() => renderSync(), 60000);
+  $('#sync-load')?.addEventListener('click', () => { if (applyPending()) location.reload(); });
+  $('#sync-dismiss')?.addEventListener('click', () => { $('#sync-banner').hidden = true; });
   document.querySelectorAll('dialog [data-close]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
 
   // ---------- Desktop-App (Abschnitt 3) ----------

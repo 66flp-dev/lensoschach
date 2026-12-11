@@ -1,5 +1,7 @@
-// LensoSchach – Fortschritt sichern und laden (Übergang bis zur Synchronisierung in Meilenstein 5)
+// LensoSchach – Fortschritt sichern und laden (Übertrag zwischen der App in Claude und der Web-App auf dem iPhone)
 // Sichert alle Einträge "lenso.*" außer zwischengespeicherten Auswertungen (lassen sich neu berechnen).
+
+import { touched, flush } from './sync.js';
 
 const SKIP = new Set(['lenso.analysis', 'lenso.analysis.open', 'lenso.pwaHint']);
 const $ = (s) => document.querySelector(s);
@@ -77,11 +79,14 @@ export function setupBackup() {
     offer(await f.text());
   };
 
-  $('#bk-apply').onclick = () => {
+  $('#bk-apply').onclick = async () => {
     if (!pending) return;
-    for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith('lenso.')) localStorage.removeItem(k); }
-    for (const [k, v] of pending) localStorage.setItem(k, v);
+    const keys = new Set();
+    for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith('lenso.')) { localStorage.removeItem(k); keys.add(k); } }
+    for (const [k, v] of pending) { localStorage.setItem(k, v); keys.add(k); }
+    for (const k of keys) touched(k); // die Sicherung ist jetzt der neueste Stand, auch in der Datenbank
     msg('Übernommen. Die App startet neu …');
-    setTimeout(() => location.reload(), 600);
+    await Promise.race([flush(), new Promise((r) => setTimeout(r, 5000))]);
+    setTimeout(() => location.reload(), 300);
   };
 }

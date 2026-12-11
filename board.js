@@ -303,6 +303,7 @@ export class Board {
   setArrows(list = []) {
     // Pfeil: [von, nach] oder [von, nach, 'bad'] für einen roten Pfeil (gespielter Fehler)
     this.marks.arrows = new Set(list.map(([a, b, kind]) => a + b + (kind ? ':' + kind : '')));
+    this.el.dataset.arrows = [...this.marks.arrows].join(' '); // für automatische Tests
     this.marks.circles.clear();
     this.drawMarks();
   }

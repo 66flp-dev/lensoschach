@@ -4,6 +4,7 @@ import { germanSan } from './board.js';
 import { TaskRunner, THEME_DE, puzzleTask } from './tasks.js';
 import { celebrate, starsSvg } from './reward.js';
 import { MOTIFS } from './motifs.js';
+import { ENDGAMES } from './endgames.js';
 import { play, playMove } from './sound.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -78,8 +79,13 @@ export class Learn {
     $('#diag-next').onclick = () => this.nextDiag();
     $('#train-hint').onclick = () => this.trainRunner.hint();
     $('#train-solve').onclick = () => this.trainRunner.solve();
-    $('#train-next').onclick = () => (this.reviewMode ? this.nextReview() : this.nextPuzzle());
-    $('#review-banner').addEventListener('click', (e) => { if (e.target.closest('[data-review]')) this.startReview(); if (e.target.closest('[data-review-end]')) { this.reviewMode = false; this.nextPuzzle(); } });
+    $('#train-next').onclick = () => (this.reviewMode ? this.nextReview() : this.egMode ? this.nextEndgame() : this.nextPuzzle());
+    $('#eg-list')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-eg]'); if (b) this.startEndgame(b.dataset.eg);
+      if (e.target.closest('[data-eg-end]')) { this.nextPuzzle(); $('#train-board').scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }
+    });
+    $('#train-feedback').addEventListener('click', (e) => { const a = e.target.closest('[data-open-lesson]'); if (a) { e.preventDefault(); location.hash = 'lernen'; this.openLesson(a.dataset.openLesson); } });
+    $('#review-banner').addEventListener('click', (e) => { if (e.target.closest('[data-review]')) this.startReview(); if (e.target.closest('[data-review-end]')) { this.reviewMode = false; this.egMode = null; this.nextPuzzle(); } });
     $('#train-theme').onchange = () => this.nextPuzzle();
     $('#train-level').onchange = () => this.nextPuzzle();
     document.querySelectorAll('[data-diag-start]').forEach((b) => { b.onclick = () => { location.hash = 'lernen'; this.startDiagnosis(); }; });
@@ -454,10 +460,52 @@ export class Learn {
       $('#train-theme').value = this.progress.train.theme || '';
       $('#train-level').value = this.progress.train.level || '900-1299';
     }
-    if (!this.current && !this.reviewMode) this.nextPuzzle(); else this.renderReviewBanner();
+    this.renderEndgames();
+    if (!this.current && !this.reviewMode && !this.egMode) this.nextPuzzle(); else this.renderReviewBanner();
   }
+  // ---------- Endspiele ausspielen (Üben) ----------
+  renderEndgames() {
+    const el = $('#eg-list'); if (!el) return;
+    const st = this.store.get('lenso.endgames', {});
+    const done = ENDGAMES.filter((e) => st[e.id]?.done).length;
+    el.innerHTML = `<p class="count">${done} von ${ENDGAMES.length} geschafft</p><ul class="lesson-list eg-list">${ENDGAMES.map((e) => `<li><button type="button" class="lesson-link${this.egMode === e.id ? ' cur' : ''}" data-eg="${e.id}"><span>${e.title}<small class="op-sub">${e.goalText === 'halten' ? 'Remis halten' : 'Gewinnen'} · ${e.task.fen.split(' ')[1] === 'w' ? 'mit Weiß' : 'mit Schwarz'}</small></span>${st[e.id]?.done ? '<span class="chip okc">✓ geschafft</span>' : ''}</button></li>`).join('')}</ul>${this.egMode ? '<button class="btn small" type="button" data-eg-end>Zurück zu den Taktikaufgaben</button>' : ''}`;
+  }
+  startEndgame(id) {
+    const eg = ENDGAMES.find((e) => e.id === id); if (!eg) return;
+    this.reviewMode = false; this.egMode = id; this.renderReviewBanner();
+    $('#train-filters').hidden = true; $('#train-link').hidden = true;
+    $('#train-kicker').textContent = `Endspiel · ${eg.goalText === 'halten' ? 'Remis halten' : 'Gewinnen'} gegen den Computer`;
+    $('#train-task').textContent = eg.task.prompt;
+    $('#train-hint').disabled = false; $('#train-solve').disabled = true;
+    $('#train-next').textContent = 'Nächstes Endspiel'; $('#train-next').classList.remove('primary');
+    this.renderEndgames();
+    $('#train-board').scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    this.trainRunner.run(eg.task, {
+      mode: 'train',
+      onDone: (r) => {
+        const st = this.store.get('lenso.endgames', {});
+        st[id] = { done: !!(st[id]?.done || r.solved), tries: (st[id]?.tries || 0) + 1, last: Date.now() };
+        this.store.set('lenso.endgames', st);
+        const rw = this.rewards.task({ solved: r.solved, firstTry: r.firstTry, themes: [] });
+        if (r.solved) { this.fx($('#train-board').parentElement, false); if (rw.extra) $('#train-feedback').textContent += ' ' + rw.extra; }
+        $('#train-feedback').insertAdjacentHTML('beforeend', ` <a href="#lernen" data-open-lesson="${eg.lesson}">Zur Lektion</a>`);
+        $('#train-hint').disabled = true;
+        $('#train-next').classList.add('primary'); $('#train-next').focus();
+        this.renderEndgames();
+      },
+    });
+  }
+  nextEndgame() {
+    const st = this.store.get('lenso.endgames', {});
+    const i = ENDGAMES.findIndex((e) => e.id === this.egMode);
+    const order = [...ENDGAMES.slice(i + 1), ...ENDGAMES.slice(0, i + 1)];
+    const next = order.find((e) => !st[e.id]?.done) || order[0];
+    this.startEndgame(next.id);
+  }
+
   nextPuzzle() {
     if (this.reviewMode) return;
+    if (this.egMode) { this.egMode = null; $('#train-next').textContent = 'Nächste Aufgabe'; $('#train-solve').disabled = false; this.renderEndgames(); }
     $('#train-filters').hidden = false; $('#train-link').hidden = false;
     this.renderReviewBanner();
     if (!this.puzzles) return;

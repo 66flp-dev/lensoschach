@@ -81,6 +81,10 @@ export function gameAccuracy(vals, startTurn) {
   return res;
 }
 
+// Spielbewertung auf der Skala 1 bis 10 mit zwei Nachkommastellen: linear aus der Genauigkeit (0 % → 1,00; 100 % → 10,00)
+export const gameScore = (acc) => (acc == null ? null : Math.round((1 + 9 * Math.max(0, Math.min(100, acc)) / 100) * 100) / 100);
+export const fmtScore = (x) => (x == null ? '–' : x.toFixed(2).replace('.', ','));
+
 // Wert einer Endstellung (Matt, Patt, Remis nach Regel) oder null
 export function terminalValue(c) {
   if (c.isCheckmate()) return c.turn() === 'w' ? -MATE : MATE;
@@ -258,8 +262,11 @@ export class Analysis {
     this.board.setOrientation(game.color);
     const lv = game.level ? levelById(game.level).name : '';
     const res = { sieg: 'gewonnen', niederlage: 'verloren', remis: 'remis' }[game.outcome] || '';
-    this.$('#an-kicker').textContent = `${new Date(game.date || game.id).toLocaleDateString('de-DE')} · Du mit ${game.color === 'w' ? 'Weiß' : 'Schwarz'} gegen Stufe ${game.level}${lv ? ' (' + lv + ')' : ''}`;
-    this.$('#an-result').textContent = `${game.result}${res ? ' – ' + res : ''}${game.reason ? ' (' + game.reason + ')' : ''} · ${Math.ceil(this.P.moves.length / 2)} Züge`;
+    const h = game.headers || {};
+    this.$('#an-kicker').textContent = game.source === 'pgn'
+      ? `Importierte Partie · ${h.White || 'Weiß'} – ${h.Black || 'Schwarz'} · du mit ${game.color === 'w' ? 'Weiß' : 'Schwarz'}`
+      : `${new Date(game.date || game.id).toLocaleDateString('de-DE')} · Du mit ${game.color === 'w' ? 'Weiß' : 'Schwarz'} gegen Stufe ${game.level}${lv ? ' (' + lv + ')' : ''}`;
+    this.$('#an-result').textContent = `${game.result === '*' ? 'ohne Ergebnis' : game.result}${res ? ' – ' + res : ''}${game.reason ? ' (' + game.reason + ')' : ''} · ${Math.ceil(this.P.moves.length / 2)} Züge`;
     this.renderAll();
     if (!this.rec.done) this.run();
   }
@@ -364,6 +371,15 @@ export class Analysis {
     const done = this.rec.done; const s = this.summary(); const me = this.game.color; const opp = me === 'w' ? 'b' : 'w';
     const acc = done ? gameAccuracy(this.rec.vals, this.P.fens[0].split(' ')[1]) : null;
     const row = (label, c) => `<tr><th scope="row">${label}</th><td class="num">${acc && acc[c] != null ? Math.round(acc[c]) + ' %' : '…'}</td><td class="num j-ungenau">${s[c].ungenau}</td><td class="num j-fehler">${s[c].fehler}</td><td class="num j-patzer">${s[c].patzer}</td></tr>`;
+    const sc = acc ? { me: gameScore(acc[me]), opp: gameScore(acc[opp]) } : null;
+    const scEl = this.$('#an-score');
+    if (scEl) {
+      scEl.hidden = !sc || sc.me == null;
+      if (sc && sc.me != null) {
+        scEl.innerHTML = `<span class="an-score-label">Spielbewertung</span> <strong>${fmtScore(sc.me)}</strong> <span class="an-score-of">von 10</span><span class="fine">Computer: ${fmtScore(sc.opp)} · berechnet aus der Genauigkeit deiner Züge (100 % = 10,00; 0 % = 1,00)</span>`;
+        if (this.onScore) this.onScore(this.game.id, sc);
+      }
+    }
     this.$('#an-summary').innerHTML = `<thead><tr><th></th><th class="num">Genauigkeit</th><th class="num" title="Ungenauigkeiten">?!</th><th class="num" title="Fehler">?</th><th class="num" title="Patzer">??</th></tr></thead>
       <tbody>${row('Du', me)}${row('Computer', opp)}</tbody>`;
     if (done) {

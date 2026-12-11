@@ -1,6 +1,6 @@
 // LensoSchach – Service Worker: hält alle Dateien für den Offline-Betrieb vor.
-// Version c7123ea25b5d (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
-const CACHE = 'lensoschach-c7123ea25b5d';
+// Version e6bb5abf1ae8 (wird beim Bauen aus den Prüfsummen aller Dateien gebildet).
+const CACHE = 'lensoschach-e6bb5abf1ae8';
 const FILES = [
  "./",
  "analysis.js",
@@ -8,11 +8,16 @@ const FILES = [
  "app.js",
  "backup.js",
  "board.js",
+ "boot.js",
  "claude.js",
+ "editor.js",
+ "endgames.js",
  "engine.js",
  "evalbar.js",
  "explain.js",
  "features.js",
+ "files.js",
+ "glossary.js",
  "goals.js",
  "index.html",
  "learn.js",
@@ -21,10 +26,12 @@ const FILES = [
  "motifs.js",
  "openings.js",
  "opsearch.js",
+ "pgn.js",
  "poshash.js",
  "pwa.js",
  "reward.js",
  "sound.js",
+ "sync.js",
  "tasks.js",
  "trainer.js",
  "data/diagnose.json",
@@ -167,7 +174,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  // cache: 'reload' umgeht den HTTP-Zwischenspeicher, damit ein Update wirklich die neuen Dateien lädt
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (e) => {

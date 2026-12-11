@@ -41,9 +41,19 @@
 </header>
 
 <main>
+  <div class="sync-banner" id="sync-banner" role="status" hidden>
+    <p>Auf einem anderen Gerät gibt es einen neueren Stand deines Fortschritts.</p>
+    <button class="btn primary small" type="button" id="sync-load">Neueren Stand laden</button>
+    <button class="btn ghost small" type="button" id="sync-dismiss">Später</button>
+  </div>
   <!-- Spielen -->
   <section class="view play" id="view-spielen" data-view="spielen">
     <div class="board-col">
+      <div class="clockbar" id="clockbar" hidden>
+        <div class="clock" id="clock-opp" role="timer"><span class="ck-who">Computer</span><span class="ck-time">0:00</span></div>
+        <span class="fine ck-tc" id="clock-tc"></span>
+        <div class="clock" id="clock-me" role="timer"><span class="ck-who">Du</span><span class="ck-time">0:00</span></div>
+      </div>
       <div class="boardrow" id="play-boardrow">
         <div id="play-evalbar"></div>
         <div class="board-frame"><div id="play-board"></div></div>
@@ -112,9 +122,11 @@
         <p class="kicker" id="an-kicker"></p>
         <h1 class="an-title">Auswertung <span class="an-evaltext" id="an-evaltext"></span></h1>
         <p class="an-result" id="an-result"></p>
+        <button class="btn small" type="button" id="an-pgn">Als PGN speichern</button>
         <button type="button" class="switch" id="an-bar-switch" role="switch" aria-checked="true" title="Taste B"><span class="track" aria-hidden="true"><span class="knob"></span></span><span>Bewertungsleiste</span></button>
         <div class="progressbar" aria-hidden="true"><span id="an-progress"></span></div>
         <p class="count-txt" id="an-status" aria-live="polite"></p>
+        <p class="an-score" id="an-score" hidden></p>
         <div class="scroll"><table class="data an-summary" id="an-summary"></table></div>
         <div id="an-opening"></div>
         <div class="an-comment" id="an-comment" aria-live="polite"></div>
@@ -138,7 +150,7 @@
         </div>
         <details class="fine an-how">
           <summary>So wird bewertet</summary>
-          <p>Stockfish bewertet jede Stellung. Aus der Bewertung wird die Gewinnwahrscheinlichkeit berechnet (Formel von Lichess). Verliert ein Zug mindestens 5 Prozentpunkte, gilt er als Ungenauigkeit (?!), ab 10 als Fehler (?), ab 15 als Patzer (??). Aus gleicher Stellung entspricht das etwa einem halben, einem und knapp zwei Bauern. Die Genauigkeit fasst alle Züge einer Seite zusammen, ebenfalls nach dem Verfahren von Lichess.</p>
+          <p>Stockfish bewertet jede Stellung. Aus der Bewertung wird die Gewinnwahrscheinlichkeit berechnet (Formel von Lichess). Verliert ein Zug mindestens 5 Prozentpunkte, gilt er als Ungenauigkeit (?!), ab 10 als Fehler (?), ab 15 als Patzer (??). Aus gleicher Stellung entspricht das etwa einem halben, einem und knapp zwei Bauern. Die Genauigkeit fasst alle Züge einer Seite zusammen, ebenfalls nach dem Verfahren von Lichess. Die Spielbewertung rechnet sie linear auf die Skala 1 bis 10 um: 100 % ergeben 10,00, 50 % ergeben 5,50, 0 % ergeben 1,00.</p>
         </details>
       </aside>
     </div>
@@ -150,10 +162,10 @@
       <div class="page-head">
         <h1>Lernen</h1>
         <p class="lead">Sechs Blöcke, jeder mit Aufbau- und Vertiefungsstufe. Empfohlene Reihenfolge: Block A, dann B und C, danach D und E.</p>
+        <button class="btn small" type="button" id="btn-lexikon">Begriffslexikon</button>
       </div>
       <article class="panel diag-banner" id="diag-banner"></article>
       <div class="blocks" id="blocks"></div>
-      <p class="draft-note">Stand Meilenstein 4: Block A vollständig, Aufbau- und Vertiefungsstufen von B, C, E und F, in Block D Startrepertoire, Kompendium mit 29 Eröffnungen und Eröffnungssuche.</p>
     </div>
 
     <div class="lesson" id="lesson" hidden>
@@ -251,7 +263,7 @@
       <div class="mode panel"><h3>Diagnosetest</h3><p>24 Aufgaben bestimmen, welche Teile von Block A du auffrischen solltest.</p><button class="btn" type="button" data-diag-start>Test starten</button></div>
       <div class="mode panel"><h3>Taktik nach Themen</h3><p>2355 ausgewählte Aufgaben aus der Lichess-Sammlung, nach Motiv und Schwierigkeit.</p><p class="soon">oben auf dieser Seite</p></div>
       <div class="mode panel" id="rep-mode"><h3>Repertoire-Training</h3><p>Damengambit, 1. … e5 und abgelehntes Damengambit; Fehler kehren in wachsenden Abständen wieder.</p><div id="rep-mode-state"></div></div>
-      <div class="mode panel"><h3>Endspiele ausspielen</h3><p>Lucena, Philidor und Bauernendspiele gegen den Computer gewinnen oder halten.</p><p class="soon">ab Meilenstein 4</p></div>
+      <div class="mode panel" id="eg-mode"><h3>Endspiele ausspielen</h3><p>Grundendspiele gegen den Computer in voller Stärke gewinnen oder halten: Mattführung, Opposition, Lucena, Philidor und mehr.</p><div id="eg-list"></div></div>
     </div>
   </section>
 
@@ -293,9 +305,95 @@
       <div class="scroll"><table class="data stack" id="recent"></table></div>
       <p class="empty" id="recent-empty">Noch keine beendete Partie. Spiel eine Partie – das Ergebnis erscheint hier.</p>
     </div>
-    <p class="draft-note">Gespeichert nur auf diesem Gerät; dauerhafte Speicherung folgt in Meilenstein 5.</p>
+    <div class="panel">
+      <h2 class="sub">Eigene Partien (PGN)</h2>
+      <p class="fine">Partien von Chess.com, Lichess oder vom Brett: PGN einfügen, die App wertet sie Zug für Zug aus.</p>
+      <button class="btn" type="button" id="btn-pgn-import">Partie importieren …</button>
+      <div class="scroll"><table class="data stack" id="imports"></table></div>
+    </div>
+    <p class="fine sync-line" id="sync-status-2"></p>
   </section>
 </main>
+
+<!-- Begriffslexikon (F280) -->
+<dialog id="dlg-lexikon" aria-labelledby="dlg-lex-title">
+  <h2 id="dlg-lex-title">Begriffslexikon</h2>
+  <input type="search" id="lex-q" placeholder="Begriff suchen" aria-label="Begriff suchen" autocomplete="off">
+  <dl class="lex-list" id="lex-list"></dl>
+  <div class="dlg-actions"><button class="btn" type="button" data-close>Schließen</button></div>
+</dialog>
+
+<!-- PGN-Export (F330) -->
+<dialog id="dlg-pgn-out" aria-labelledby="dlg-pgn-out-title">
+  <h2 id="dlg-pgn-out-title">Partie als PGN</h2>
+  <p class="fine" id="pgn-out-note"></p>
+  <textarea id="pgn-out" rows="10" readonly spellcheck="false" aria-label="PGN der Partie"></textarea>
+  <p class="fine" id="pgn-out-msg" aria-live="polite"></p>
+  <div class="dlg-actions">
+    <button class="btn" type="button" data-close>Schließen</button>
+    <button class="btn" type="button" id="pgn-copy">Kopieren</button>
+    <button class="btn primary" type="button" id="pgn-save">Als Datei speichern</button>
+  </div>
+</dialog>
+
+<!-- PGN-Import -->
+<dialog id="dlg-pgn-in" aria-labelledby="dlg-pgn-in-title">
+  <h2 id="dlg-pgn-in-title">Partie importieren</h2>
+  <p class="fine">PGN hier einfügen – bei Chess.com unter „Teilen“ → „PGN“, bei Lichess unter „Teilen &amp; exportieren“ – oder eine .pgn-Datei wählen.</p>
+  <textarea id="pgn-in" rows="8" spellcheck="false" aria-label="PGN einfügen"></textarea>
+  <div class="actions">
+    <button class="btn small" type="button" id="pgn-file-btn">Datei wählen …</button>
+    <input type="file" id="pgn-file" accept=".pgn,.txt,application/x-chess-pgn,text/plain" hidden>
+  </div>
+  <div id="pgn-pick" hidden>
+    <label class="fine" for="pgn-game">Partie</label>
+    <select id="pgn-game"></select>
+  </div>
+  <fieldset id="pgn-color-set" hidden>
+    <legend>Deine Farbe in dieser Partie</legend>
+    <label class="opt"><input type="radio" name="pgn-color" value="w" checked> <span id="pgn-white">Weiß</span></label>
+    <label class="opt"><input type="radio" name="pgn-color" value="b"> <span id="pgn-black">Schwarz</span></label>
+  </fieldset>
+  <p class="fine" id="pgn-in-msg" aria-live="polite"></p>
+  <div class="dlg-actions">
+    <button class="btn" type="button" data-close>Abbrechen</button>
+    <button class="btn primary" type="button" id="pgn-import-go" disabled>Importieren und auswerten</button>
+  </div>
+</dialog>
+
+<!-- Stellungseditor (F110) -->
+<dialog id="dlg-editor" class="wide" aria-labelledby="dlg-ed-title">
+  <h2 id="dlg-ed-title">Stellungseditor</h2>
+  <div class="ed">
+    <div class="ed-board" role="group" aria-label="Brett: Feld antippen, um die gewählte Figur zu setzen"></div>
+    <div class="ed-side">
+      <div class="ed-palette" role="group" aria-label="Figur zum Setzen"></div>
+      <p class="fine">Figur wählen, dann auf ein Feld tippen. Erneutes Tippen mit derselben Figur oder ✕ entfernt sie; mit der Maus auch per Rechtsklick.</p>
+      <fieldset class="ed-row"><legend>Am Zug</legend>
+        <label class="opt"><input type="radio" name="ed-turn" value="w" checked> Weiß</label>
+        <label class="opt"><input type="radio" name="ed-turn" value="b"> Schwarz</label>
+      </fieldset>
+      <fieldset class="ed-row"><legend>Rochade noch erlaubt</legend>
+        <label class="opt"><input type="checkbox" name="ed-castle" value="K"> Weiß kurz</label>
+        <label class="opt"><input type="checkbox" name="ed-castle" value="Q"> Weiß lang</label>
+        <label class="opt"><input type="checkbox" name="ed-castle" value="k"> Schwarz kurz</label>
+        <label class="opt"><input type="checkbox" name="ed-castle" value="q"> Schwarz lang</label>
+      </fieldset>
+      <div class="actions">
+        <button class="btn small" type="button" data-ed="start">Grundstellung</button>
+        <button class="btn small" type="button" data-ed="clear">Brett leeren</button>
+        <button class="btn small" type="button" data-ed="flip">Brett drehen</button>
+      </div>
+      <label class="fine" for="ed-fen">FEN (zum Kopieren oder Einfügen)</label>
+      <input id="ed-fen" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+      <p class="fine ed-msg" id="ed-msg" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="dlg-actions">
+    <button class="btn" type="button" data-close>Abbrechen</button>
+    <button class="btn primary" type="button" id="ed-apply">Stellung übernehmen</button>
+  </div>
+</dialog>
 
 <!-- Neue Partie -->
 <dialog id="dlg-new" aria-labelledby="dlg-new-title">
@@ -306,6 +404,29 @@
       <label class="opt"><input type="radio" name="color" value="w" checked> Weiß</label>
       <label class="opt"><input type="radio" name="color" value="b"> Schwarz</label>
       <label class="opt"><input type="radio" name="color" value="random"> Zufall</label>
+    </fieldset>
+    <fieldset>
+      <legend>Ausgangsstellung</legend>
+      <label class="opt"><input type="radio" name="start" value="grund" checked> Grundstellung</label>
+      <label class="opt"><input type="radio" name="start" value="fen"> Eigene Stellung</label>
+      <div class="start-fen" id="start-fen" hidden>
+        <label class="fine" for="new-fen">Stellung als FEN</label>
+        <input id="new-fen" name="fen" type="text" spellcheck="false" autocomplete="off" autocapitalize="off">
+        <button class="btn small" type="button" id="btn-editor">Im Stellungseditor bearbeiten …</button>
+        <p class="fine" id="new-fen-msg" aria-live="polite"></p>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><label for="new-clock">Bedenkzeit</label></legend>
+      <select id="new-clock" name="clock">
+        <option value="">Ohne Uhr</option>
+        <option value="3+2">3 Minuten + 2 Sekunden je Zug</option>
+        <option value="5+3">5 Minuten + 3 Sekunden je Zug</option>
+        <option value="10+5">10 Minuten + 5 Sekunden je Zug</option>
+        <option value="15+10">15 Minuten + 10 Sekunden je Zug</option>
+        <option value="30+0">30 Minuten</option>
+      </select>
+      <p class="fine">Die Uhr startet mit dem ersten Zug und hält an, wenn du die Ansicht „Spielen“ verlässt.</p>
     </fieldset>
     <fieldset id="level-options"><legend>Stärke des Computers</legend>
       <label class="opt adapt-opt"><input type="checkbox" name="auto"> <span>Stufe automatisch anpassen<small>Zwei Siege in Folge: eine Stufe höher. Zwei Niederlagen in Folge: eine Stufe tiefer.</small></span></label>
@@ -368,8 +489,9 @@
     </fieldset>
     <p class="fine">Hell oder dunkel folgt der Einstellung deines Systems.</p>
     <fieldset class="backup">
-      <legend>Fortschritt übertragen</legend>
-      <p class="fine">Lektionen, Punkte, Partien und Einstellungen liegen nur auf diesem Gerät. Sichere sie hier und lade sie auf dem anderen Gerät, etwa vom Mac auf das iPhone.</p>
+      <legend>Speicherung und Übertragung</legend>
+      <p class="sync-line" id="sync-status" aria-live="polite"></p>
+      <p class="fine">Mit der Sicherungsdatei überträgst du deinen Stand zwischen der App in Claude und der Web-App auf dem iPhone: hier sichern, auf dem anderen Gerät laden.</p>
       <div class="actions">
         <button class="btn" type="button" id="bk-export">Sichern</button>
         <button class="btn" type="button" id="bk-import">Laden …</button>
@@ -399,6 +521,8 @@
       <li><strong>Figurensatz „cburnett“</strong> (Colin M. L. Burnett) – GPLv2 oder später.</li>
       <li><strong>Schriften</strong> Spectral, Source Sans 3, Inter und Inter Tight – SIL Open Font License 1.1; lokal eingebunden über Fontsource (fonts/).</li>
       <li><strong>Taktikaufgaben</strong> aus der Aufgabendatenbank von Lichess (database.lichess.org) – CC0 (gemeinfrei). Auswahl und deutsche Themennamen: LensoSchach.</li>
+      <li><strong>Eröffnungsnamen und ECO-Codes</strong> aus der Sammlung lichess-org/chess-openings – CC0 (gemeinfrei). Deutsche Namen, Kommentare, Pläne und Fallen: LensoSchach.</li>
+      <li><strong>Gewinnwahrscheinlichkeit und Genauigkeit</strong> nach den von Lichess veröffentlichten Formeln; Spielbewertung 1 bis 10 daraus abgeleitet.</li>
     </ul>
     <p class="fine">Quelltexte: <a href="https://github.com/official-stockfish/Stockfish">Stockfish</a> · <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> · <a href="https://github.com/jhlywa/chess.js">chess.js</a></p>
     <div class="dlg-actions"><button class="btn primary" type="button" data-close>Schließen</button></div>
@@ -407,7 +531,7 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="boot.js"></script>
 <script src="pwa.js" defer></script>
 </body>
 </html>
